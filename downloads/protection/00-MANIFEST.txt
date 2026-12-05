@@ -1,0 +1,12 @@
+THE SEED project - download set (Dec 4, 2026)
+No source files were changed. Account details are not included.
+
+01  Essay - The Seam Where Two Eternities Touch (plain text, full page incl. Twelve Facets, We Are Red Giants, emblem key)
+02  Essay page as HTML (horizons.html, opens in a phone browser)
+03  Logo site zip - index, horizons, bruno pages + logo fix images (17 MB)
+04  THE SEED site zip - full site source (6 MB)
+05  Research notes and articles zip - seed archive, articles, research pages, exports (19 MB)
+06  Images, mandalas and screenshots zip (79 MB)
+07  Anonymous GitHub-ready copy zip - not yet pushed; GitHub sign-in still needed (6 MB)
+08  Working files zip - build scripts, drafts, hosting notes (108 MB)
+09  Backups and IPFS records zip - integrity snapshots, public archive, IPFS CID record (22 MB)

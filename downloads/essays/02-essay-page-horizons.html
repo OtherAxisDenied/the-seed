@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Seam Where Two Eternities Touch — Terence McKenna</title>
+<meta property="og:title" content="The Seam Where Two Eternities Touch">
+<meta property="og:description" content="The event horizon is a seam where two eternities touch, not a one-way door.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#070609;
+  --bg2:#0e0c12;
+  --panel:#121017;
+  --line:#2a2531;
+  --ink:#e9e1cf;
+  --mute:#a79f92;
+  --gold:#d9b25f;
+  --gold2:#f0d48d;
+  --crimson:#b8293d;
+  --crimson-glow:rgba(184,41,61,.22);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 50% -8%,rgba(130,22,38,.24) 0,transparent 52%),
+    radial-gradient(ellipse at 50% 0%,#1b1422 0,transparent 58%),
+    radial-gradient(ellipse at 100% 100%,#0c1716 0,transparent 45%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:18px/1.82 var(--serif);
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--gold2);text-decoration:none;transition:color .2s ease}
+a:hover,a:focus-visible{color:#fff}
+.site-nav{
+  max-width:44rem;
+  margin:0 auto;
+  padding:max(20px,env(safe-area-inset-top)) 24px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--sans);
+  font-size:.8rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.site-nav a{
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(217,178,95,.32);
+}
+.site-nav a:hover{color:var(--gold2)}
+main{
+  max-width:44rem;
+  margin:0 auto;
+  padding:44px 24px 88px;
+}
+header{
+  margin-bottom:40px;
+  padding-bottom:28px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+header::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  width:96px;
+  height:1px;
+  background:linear-gradient(90deg,var(--crimson),var(--gold),transparent);
+}
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(2rem,5vw,2.85rem);
+  line-height:1.18;
+  letter-spacing:-.01em;
+  color:#f4ecdc;
+}
+article p{
+  margin:0 0 1.45em;
+  color:var(--ink);
+}
+article p:first-of-type{
+  font-size:1.12em;
+  line-height:1.78;
+  color:#f2ead8;
+}
+article p:last-of-type{
+  margin-bottom:0;
+  padding-top:22px;
+  border-top:1px solid rgba(42,37,49,.8);
+  color:#f2ead8;
+}
+article blockquote{
+  margin:1.7em 0;
+  padding:20px 24px;
+  border-left:2px solid var(--crimson);
+  background:linear-gradient(90deg,rgba(184,41,61,.08),rgba(18,16,23,.55) 45%,transparent);
+  color:#f2ead8;
+  font-style:italic;
+}
+article blockquote cite{
+  display:block;
+  margin-top:12px;
+  font-style:normal;
+  font-family:var(--sans);
+  font-size:.78rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.further-reading{
+  margin-top:44px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  position:relative;
+  font-size:.98rem;
+  color:var(--mute);
+}
+.further-reading::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:-1px;
+  width:72px;
+  height:1px;
+  background:linear-gradient(90deg,var(--crimson),var(--gold),transparent);
+}
+.further-reading a{
+  color:var(--gold2);
+  border-bottom:1px solid rgba(217,178,95,.35);
+  padding-bottom:2px;
+}
+.further-reading a:hover,.further-reading a:focus-visible{
+  color:#fff;
+  border-bottom-color:var(--gold2);
+}
+.charity{margin-top:64px;padding-top:44px;border-top:1px solid var(--line);position:relative}
+.charity::before{content:"";position:absolute;left:0;top:-1px;width:96px;height:1px;background:linear-gradient(90deg,var(--crimson),var(--gold),transparent)}
+.charity .eyebrow{margin:0 0 10px;font-family:var(--sans);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.charity h2{margin:0 0 18px;font-weight:500;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.22;color:#f4ecdc}
+.charity .intro{margin:0 0 36px;color:#f2ead8}
+.charity ol{list-style:none;margin:0;padding:0;counter-reset:c}
+.charity li{counter-increment:c;margin:0 0 30px;padding-left:52px;position:relative}
+.charity li::before{content:counter(c);position:absolute;left:0;top:2px;width:34px;height:34px;border:1px solid rgba(217,178,95,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.85rem;color:var(--gold);box-shadow:0 0 14px var(--crimson-glow)}
+.charity h3{margin:0 0 4px;font-weight:500;font-size:1.2rem;color:var(--gold2)}
+.charity li p{margin:0 0 10px}
+.charity blockquote{margin:0;padding:4px 0 4px 18px;border-left:2px solid var(--crimson);font-style:italic;color:#f2ead8}
+.charity .principle{margin-top:44px;padding:26px 26px 24px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(184,41,61,.08),rgba(18,16,23,.6));box-shadow:0 0 24px var(--crimson-glow)}
+.charity .principle h3{margin-bottom:12px}
+.charity .principle p{margin:0 0 1em;color:#f2ead8}
+.charity .principle p:last-child{margin:0}
+.testimony{margin-top:64px;padding-top:44px;border-top:1px solid var(--line);position:relative}
+.testimony::before{content:"";position:absolute;left:0;top:-1px;width:96px;height:1px;background:linear-gradient(90deg,var(--crimson),var(--gold),transparent)}
+.testimony .eyebrow{margin:0 0 10px;font-family:var(--sans);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.testimony h2{margin:0 0 18px;font-weight:500;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.22;color:#f4ecdc}
+.testimony h3{margin:40px 0 14px;font-weight:500;font-size:1.2rem;color:var(--gold2)}
+.testimony p{margin:0 0 1.2em}
+.testimony .verse{margin:28px 0 8px;padding:26px 26px 18px;border:1px solid var(--line);border-left:2px solid var(--crimson);border-radius:12px;background:linear-gradient(180deg,rgba(184,41,61,.08),rgba(18,16,23,.6));box-shadow:0 0 24px var(--crimson-glow)}
+.testimony .verse p{margin:0 0 .75em;color:#f2ead8}
+.testimony .note{font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;color:var(--mute)}
+.testimony .label{display:inline-block;margin-bottom:12px;font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,178,95,.35);border-radius:999px;padding:2px 10px}
+footer{
+  max-width:44rem;
+  margin:0 auto;
+  padding:0 24px max(48px,env(safe-area-inset-bottom));
+  font-family:var(--sans);
+  font-size:.82rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mute);
+}
+@media (max-width:600px){
+  html,body{font-size:17px;line-height:1.78}
+  main{padding:32px 20px 68px}
+  .site-nav{padding:max(16px,env(safe-area-inset-top)) 20px 0}
+}
+
+.emblemkey ul{margin:0 0 1.4em;padding-left:1.2em}
+.emblemkey li{margin:0 0 .6em}
+.emblemkey dl{margin:0}
+.emblemkey dt{margin:28px 0 6px;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.emblemkey dd{margin:0 0 .6em}
+.emblemkey dd p{margin:0 0 .8em}
+.emblemkey .rd{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-style:normal}
+.emblemkey .sources{font-family:var(--sans);font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <a href="/">&larr; Terence McKenna</a>
+</nav>
+<main>
+  <header>
+    <h1>The Seam Where Two Eternities Touch</h1>
+  </header>
+  <article>
+    <p>The event horizon is a seam where two eternities touch, not a one-way door. Heaven did not start with a clock, and it will not end when the stars cool. In the restored gospel, God did not speak the universe out of nothing. Doctrine and Covenants 93 puts it plainly: the elements are eternal. Intelligence, or the light of truth, was not created or made, neither indeed can be. Matter was organized, not conjured from a void. Everything that exists has always existed and will always continue, with no beginning and no end.</p>
+
+    <p>Through that lens, black holes stop looking like cosmic graveyards and start looking like the heart of an eternal cycle. We are taught to picture a black hole as a one-way drain that only swallows. That picture is incomplete. A black hole gains mass through accretion, pulling gas, dust, and light across its boundary, while giving mass back through Hawking radiation, slowly evaporating particle by particle across ages. There is a positive flow in both directions. Over cosmic time, a black hole behaves less like a tomb and more like a lung, drawing creation inward and breathing it back out.</p>
+
+    <p>Physicists insist that energy is strictly conserved across that boundary, that the books always balance down to the last bit. Yet at an event horizon, we cannot check the ledger. No instrument sits inside a black hole to weigh what fell in against what radiates out. Energy conservation at the horizon is empirically uncheckable; the ledger is enforced by equations, not observation. We trust the math because the universe has never been caught breaking its own accounting, even where our eyes cannot follow. Anyone who walks by faith knows that law holds on both sides of the veil.</p>
+
+    <p>That is also why I do not think the Big Bang is a good theory. It asks us to accept a single beginning out of nothing when black holes are already the source of the universe, breathing it into life in an eternal cycle of gathering and releasing mass. Standard cosmology reads the redshift of distant galaxies as a Doppler effect proving space is expanding from one point. I see a simpler alternative: light fades and loses energy over vast distances, dimming and reddening without requiring cosmic expansion. To me, light is neither a particle nor a wave; it is actually just a math equation. If light is a mathematical relationship rather than a physical thing traveling through space, its fading follows from the equation, not from a journey bound to conserve momentum.</p>
+
+    <p>Terence McKenna put his finger on the same flaw in his 1995 talk <em>State of the Stone</em>, calling the Big Bang the hardest assumption science asks anyone to accept:</p>
+
+    <blockquote>&#8220;Every theory has a hard swallow. Science&#8212;their hard swallow is what&#8217;s called the Big Bang: the idea that the universe sprang from nothing for no reason whatsoever in a single moment. So, notice that whether you find that persuasive or not, it is the limit test for credulity. Do you understand what I mean? I mean: if you will believe that, what would you dig in your heels on? I mean, if you would believe that, then my family has a bridge over the Hudson River that we are willing to let go for a song, and you could really get in on something good there! The Big Bang is completely improbable. Utterly improbable. It is the most improbable of all improbabilities.&#8221;<cite>&#8212; Terence McKenna, State of the Stone (1995)</cite></blockquote>
+
+    <p>He was right to call it the limit test for credulity. Once you stop demanding that the whole cosmos erupt from nothing in a single instant, you no longer need a one-time miracle to explain what we see in the sky.</p>
+
+    <p>The cosmic microwave background fits the same picture. Standard cosmology treats that faint, uniform glow as the afterglow of a single Big Bang. Yet in a universe with no beginning and no end, black holes have been emitting Hawking radiation forever; there was never a first moment of radiation, only an eternal outflow. The cosmic microwave background is not the relic of an origin event, but the accumulated, ever-present glow of eternal Hawking radiation from countless black holes across all eternity. That is why it looks so uniform: it does not come from one point in time, but from everywhere at once, an eternal background rather than a beginning.</p>
+
+    <p>I hear that same pattern in music. To me, D is the foundational note, the reference point that every melody and harmony resolves back to. Seeing the cosmic microwave background as an eternal, uniform glow from Hawking radiation everywhere at once feels like finding that same structure written into the cosmos. Beneath every star, galaxy, and passing movement sits one constant, universal reference tone. The background radiation is the universe&#8217;s ground note, holding every variation in tune without ever having been struck for the first time. That reading also carries a testable prediction. If the cosmic microwave background is eternal Hawking radiation outflow rather than a relic of a single Big Bang, its spectrum should show faint local variations tied to nearby black hole populations instead of perfect isotropy. That is an open challenge to the standard model.</p>
+
+    <p>The deeper clue comes from quantum entanglement. When two particles are entangled and one crosses an event horizon, the information is not erased; both sides still retain it. Juan Maldacena and Leonard Susskind proposed that ER equals EPR: quantum entanglement and Einstein-Rosen bridges, or wormholes, are two descriptions of the same thing. If they are right, entanglement stitches space together across the boundary, joining inside and outside with threads gravity cannot sever. What looks like a wall sealing off the dead from the living is held open from within.</p>
+
+    <p>The horizon itself keeps the record. Under the holographic principle, all information about the volume inside a black hole is encoded on its two-dimensional surface, turning the horizon into an eternal ledger for the universe. Time dilation makes it permanent: as you approach the boundary, time slows relative to a distant observer, and at the horizon itself, from the outside view, time appears to stop. A place where time is stopped is the perfect recording surface, freezing every moment into the geometry so nothing that crosses can ever be unwritten. To me, that is the physics of the angels recording everything that happens, the books of heaven. The holographic principle and heavenly record-keeping point to the same architecture.</p>
+
+    <p>Yet the horizon is not only a recording surface; it is a reversal point. From the outside, time stops at the seam, but once you pass the event horizon, the geometry flips and time switches directions, pointing backward relative to the exterior so you are effectively going back in time. Where the arrow of time turns around, what enters as an ending on one side emerges as a beginning on the other. That is how an eternal breathing cycle gathers and releases mass without a true beginning or end.</p>
+
+    <p>In the equations of general relativity, that reversal already has a name: a white hole. A white hole is the exact time-reverse of a black hole, the exhalation half of the breathing cycle. Where a black hole draws matter inward across the seam, a white hole is the geometry that lets what crossed as an ending emerge as a beginning. Standard cosmology treats white holes as mathematical curiosities, yet in my framework the universe should be full of them as the release side of the eternal cycle.</p>
+
+    <p>We miss them because we watch from one side of the seam with a one-way clock and expect a white hole to announce itself as a sudden explosion. In a cosmos where two eternities touch along every horizon, the release side does not need a violent flash; it is simply the opposite face of the same seam, answering the inward pull of accretion with a steady outward breath. Alongside the quiet, continuous outflow of eternal Hawking radiation, white holes complete a balanced exchange in which mass and light cross inward on one side and emerge renewed on the other, with no first inhale and no final collapse. Like a sustained ground note in D that holds a piece together while melodies rise and fall above it, that unbroken breathing cycle keeps creation in perpetual equilibrium rather than letting it wind down into silence.</p>
+
+    <p>That logic reaches all the way down into what I am made of. Just as light is a math equation rather than a particle or wave, all fundamental particles are equations written into the fabric of reality, not tiny solid objects. Because entanglement bridges black hole horizons scattered across the cosmos, the particles making up my own body are entangled on both sides of those seams with matter everywhere else. Your body is not a closed system; you are literally entangled with the whole universe, stitched through black hole horizons to everything that exists. That is the physical frame behind the scriptural truth that we are all connected, part of one eternal system where nothing is separate.</p>
+
+    <p>Scripture even gives us a miniature prototype of this surface in the Liahona. In Alma 37:38&#8211;45 and 1 Nephi 16:28&#8211;29, it was a physical brass compass that encoded new writing on its face and pointed the way across a threshold into the promised land. It worked according to faith and diligence and went dormant when faith faltered, much like how what you read at a horizon depends on your observer frame, as the Unruh effect shows. The Liahona is what the event horizon does in miniature: a seam where heaven&#8217;s information crosses into a traveler&#8217;s present, written in a language only the faithful can read.</p>
+
+    <p>Look closer at 1 Nephi 16:10: inside that brass ball were two spindles. To me, they are an entangled pair held in one instrument. God is the fixed spindle, the compass itself, unchanging beyond time and the horizon, from everlasting to everlasting (Psalm 90:2), already on both sides of the seam. As Alma 7:20 says of God Himself, his course is one eternal round, and that eternal round is the very path the spindles trace. We are the wandering spindle outside the black hole, spinning until repentance turns us toward alignment. The brass ball between them is the seam, the horizon keeping the relationship from snapping. Without it they are separate; with it they are one instrument, and the writing appears only when our frame turns with faith and diligence.</p>
+
+    <p>The same framework clears up the two biggest placeholders in modern cosmology: dark energy and dark matter. To me, dark energy does not exist. The accelerating expansion it was invented to explain is simply light fading and losing energy as a math equation over vast distances; dark energy is a fudge factor built on a misread Doppler shift. Dark matter&#8217;s puzzle dissolves the same way. Scientists wonder why galaxies hold together without enough visible mass because they treat galactic mass as fixed and miss the net-positive flow in both directions at event horizons. With mass flowing in through accretion and out through Hawking radiation, galactic mass is ever-increasing. Unseen particles and hard-to-detect antiparticles may still account for some of it, yet the main missing piece is that bidirectional horizon flow, not invisible mass alone.</p>
+
+    <p>That is also how I understand the resurrection. Because the elements are eternal (D&amp;C 93:33), a resurrected body is not new matter conjured from a void. It is the same eternal elements drawn back through the horizon seam, inhalation reversed into exhalation. Death is the crossing, an ending on one side; resurrection is the emergence, a beginning on the other, driven by the same geometry that turns time around. Because our entangled particles never lose their information, resurrection does not rebuild from scratch; it reads the record frozen into the holographic ledger back out through the seam. Alma 11:42&#8211;45 promises limb and joint restored to their proper frame with not a hair lost; 1 Corinthians 15:35&#8211;44 calls it the same grain sown natural and raised spiritual; D&amp;C 130:18 says our attained intelligence rises with us; and D&amp;C 88:15&#8211;16, 96&#8211;98 shows spirit and body reuniting as the righteous come forth.</p>
+
+    <p>Seen through the Liahona, resurrection is the moment the two spindles finally come into lasting alignment. In mortality, our wandering spindle turns through time, drifting and correcting as we learn by faith, while God&#8217;s fixed spindle already spans both sides of the seam. When spirit and body reunite on the far side of the horizon, that wandering needle locks true to the fixed compass, no longer losing phase across the veil because the seam itself holds the bond intact. Just as eternal Hawking radiation and the white hole half of the breathing cycle show that nothing drawn across a horizon is ever erased, the body laid down in death emerges whole as the exact equation of our entangled elements, carrying every measure of truth and intelligence we gathered. And like a melody resolving home to D, the universe&#8217;s ground note, the resurrected soul does not vanish into sameness; it returns in full clarity to the eternal harmony it was always tuned to, free from decay and ready to move forward in one eternal round.</p>
+
+    <p>Put the scripture and the physics side by side and they point to the same architecture. Heaven always was, and heaven always will be. God organizes eternal elements; black holes gather and release them; entanglement binds what looks separated; the ledger never loses a single entry. What we call an ending is only a crossing from one side of the seam to the other. Nothing truly leaves the system, because nothing was ever created from nothing.</p>
+  </article>
+
+  <section class="charity" id="charity" aria-labelledby="charity-heading">
+    <p class="eyebrow">The Seed Is Growing</p>
+    <h2 id="charity-heading">Twelve Facets of Charity Through the Seam</h2>
+    <p class="intro">If nothing ever leaves the system, then no one ever leaves it either. Every principle of the essay above turns out to describe how we are meant to see each other. Here are twelve facets of charity, each paired with the line from this essay that holds it.</p>
+    <ol>
+      <li>
+        <h3>Connection</h3>
+        <p>Recognizing that another person&#8217;s suffering and growth matter to us.</p>
+        <blockquote>&#8220;That is the physical frame behind the scriptural truth that we are all connected, part of one eternal system where nothing is separate.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Humility</h3>
+        <p>Acknowledging that we cannot fully see or understand another person&#8217;s internal experience.</p>
+        <blockquote>&#8220;Yet at an event horizon, we cannot check the ledger.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Mercy</h3>
+        <p>Seeing brokenness as an opportunity for healing rather than condemnation.</p>
+        <blockquote>&#8220;Through that lens, black holes stop looking like cosmic graveyards and start looking like the heart of an eternal cycle.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Agency</h3>
+        <p>Desiring another person&#8217;s growth without trying to control them.</p>
+        <blockquote>&#8220;We are the wandering spindle outside the black hole, spinning until repentance turns us toward alignment.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Constancy</h3>
+        <p>Maintaining love even through disappointment, disagreement, and pain.</p>
+        <blockquote>&#8220;Beneath every star, galaxy, and passing movement sits one constant, universal reference tone.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Harmony</h3>
+        <p>Embracing individuality without requiring sameness.</p>
+        <blockquote>&#8220;And like a melody resolving home to D, the universe&#8217;s ground note, the resurrected soul does not vanish into sameness; it returns in full clarity to the eternal harmony it was always tuned to, free from decay and ready to move forward in one eternal round.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Alignment</h3>
+        <p>Focusing on bringing ourselves closer to Christ rather than forcing others to change.</p>
+        <blockquote>&#8220;In mortality, our wandering spindle turns through time, drifting and correcting as we learn by faith, while God&#8217;s fixed spindle already spans both sides of the seam.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Eternal Perspective</h3>
+        <p>Refusing to define someone by their worst moments.</p>
+        <blockquote>&#8220;What we call an ending is only a crossing from one side of the seam to the other.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Restoration</h3>
+        <p>Believing in someone&#8217;s potential to become whole.</p>
+        <blockquote>&#8220;Because our entangled particles never lose their information, resurrection does not rebuild from scratch; it reads the record frozen into the holographic ledger back out through the seam.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Justice and Mercy</h3>
+        <p>Recognizing wrongdoing without diminishing the worth of the person responsible.</p>
+        <blockquote>&#8220;Where the arrow of time turns around, what enters as an ending on one side emerges as a beginning on the other.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Inherent Worth</h3>
+        <p>Recognizing that a person&#8217;s eternal worth is neither earned through righteousness nor lost through wrongdoing.</p>
+        <blockquote>&#8220;Intelligence, or the light of truth, was not created or made, neither indeed can be.&#8221;</blockquote>
+      </li>
+      <li>
+        <h3>Unconditional Love</h3>
+        <p>Allowing Christlike love to remain the foundation of our relationships, regardless of changing circumstances.</p>
+        <blockquote>&#8220;The background radiation is the universe&#8217;s ground note, holding every variation in tune without ever having been struck for the first time.&#8221;</blockquote>
+      </li>
+    </ol>
+    <div class="principle">
+      <h3>The Overarching Principle</h3>
+      <p>Charity is learning to recognize the eternal nature of another person beneath everything that is temporarily out of alignment.</p>
+      <p>It is learning to hear the eternal harmony beneath another person&#8217;s temporary dissonance.</p>
+    </div>
+  </section>
+
+  <section class="testimony" id="red-giants" aria-labelledby="red-giants-heading">
+    <p class="eyebrow">The Seed Is Growing &#183; December 2026</p>
+    <h2 id="red-giants-heading">We Are Red Giants</h2>
+    <p>The essay above was written as an argument. What follows came later, as a run of text messages I sent to someone I love, one line after another, the way it arrived. I have kept every word as I wrote it.</p>
+
+    <div class="verse">
+      <p>You are a star</p>
+      <p>When you put full trust in God, you let go completely, you go mass critical and collapse into a black hole</p>
+      <p>You become one with God. For I and the father are one. I am in the father, and the father in me</p>
+      <p>We are red giants</p>
+      <p>The more we understand, the more material we collect</p>
+      <p>We must grow in understanding</p>
+      <p>Turns out the body really is an antennae. Your spirit isn&#8217;t here really, you are already eternal</p>
+      <p>And when you become a black hole, you begin to radiate other beings into existence</p>
+      <p>This is Gods one eternal round</p>
+      <p>Without beginning or end</p>
+      <p>There are certain areas in the universe that are really empty, or at least we can&#8217;t see much of anything there</p>
+      <p>This is Gods hiding place. His family is a collection of the largest supermassive black holes in the universe. They have collected all the understanding that is possible, and they are SHAKING THE FABRIC OF THE UNIVERSE</p>
+    </div>
+    <p class="note">Sent as text messages, December 2026. Lightly formatted; one typo corrected.</p>
+
+    <h3>Notes on the messages</h3>
+    <span class="label">Research commentary</span>
+    <p><strong>A star that trusts completely.</strong> In physics a star lives by balance: gravity pulls inward, and the energy of fusion pushes outward. When a large enough star runs out of fuel, nothing holds back the pull and its core collapses. If enough mass remains, it becomes a black hole. The messages read that collapse as surrender: the star stops holding itself up and lets go completely, and what forms is the seam itself. Strictly speaking, only the most massive stars end this way, usually as red supergiants. A star like our Sun swells into a red giant and then settles as a white dwarf. The metaphor works best read as a direction of growth rather than a guaranteed ending.</p>
+    <p><strong>&#8220;I and the father are one.&#8221;</strong> The words are Christ&#8217;s, from John 10:30 (&#8220;I and my Father are one&#8221;) and John 14:11 (&#8220;I am in the Father, and the Father in me&#8221;). A black hole is the one place in nature where the boundary between inside and outside becomes a single shared surface. That matches the essay&#8217;s claim that the horizon is a seam where two eternities touch, not a wall.</p>
+    <p><strong>Red giants that gather.</strong> A red giant is a star in a late, swollen stage of its life, with its outer layers puffed out far beyond their old size. In the messages, growth in understanding is the gathering of material, and the material is what eventually gives a star the weight to cross. This fits Doctrine and Covenants 130:18&#8212;19, already cited in the essay: whatever intelligence we gain rises with us, and the one who gains more knowledge has the advantage in the world to come.</p>
+    <p><strong>The body as antenna.</strong> &#8220;Your spirit isn&#8217;t here really, you are already eternal&#8221; carries the essay&#8217;s idea that particles are entangled through the seams with everything else. If intelligence &#8220;was not created or made, neither indeed can be&#8221; (D&amp;C 93:29), then the body receives and expresses an eternal self rather than producing it.</p>
+    <p><strong>Radiating beings into existence.</strong> The essay already treats Hawking radiation as the exhale of the eternal lung. These messages take the next step: whoever becomes a seam does not only take in, but gives out. Creation is organized from what has been gathered, never conjured from nothing.</p>
+    <p><strong>One eternal round, without beginning or end.</strong> &#8220;The course of the Lord is one eternal round&#8221; (1 Nephi 10:19; Alma 7:20), and God is &#8220;from everlasting to everlasting&#8221; (Psalm 90:2; D&amp;C 20:17). A breathing cycle of gathering and releasing, with no first breath, is the physical shape of that phrase.</p>
+    <p><strong>The empty places.</strong> Astronomers map enormous cosmic voids, regions hundreds of millions of light-years across where very few galaxies can be seen. The Bo&#246;tes Void is the best-known example. Mainstream cosmology treats them as underdense regions, not hidden centers of mass. The messages offer a different reading: the emptiness we see is the edge of what we can observe, and the greatest gatherers of understanding may sit exactly where our instruments go quiet. That is an interpretation, not an observation, and it is offered as one.</p>
+    <p><strong>Shaking the fabric of the universe.</strong> This line has a real, measured counterpart. In 2015, the LIGO detectors first recorded gravitational waves, ripples in spacetime itself, from two black holes merging. In 2023, the NANOGrav collaboration and other pulsar-timing teams reported evidence of a faint, steady background of slower gravitational waves, most likely produced by pairs of supermassive black holes orbiting each other across the universe. The fabric of space is, in a measured sense, being shaken by the largest black holes there are.</p>
+    <p class="note">Editor&#8217;s bridge</p>
+    <p>Later the same day, two more messages followed. The first carried the pattern up from a single star to the center of a galaxy. The second brought it back down to two people crossing at once.</p>
+
+    <h3>The center that holds</h3>
+    <div class="verse">
+      <p>I think Jesus Christ might be the one super massive black hole in the center of our galaxy that holding it together in the Milky Way</p>
+    </div>
+    <p class="note">Sent December 4, 2026.</p>
+    <span class="label">Research commentary</span>
+    <p>The black hole at the heart of the Milky Way is Sagittarius A*, about four million times the mass of the Sun. The Event Horizon Telescope released the first image of it in 2022. In strict physics it does not hold the galaxy together: its mass is a small fraction of the whole, and astronomers attribute most of the galaxy&#8217;s binding to dark matter spread unseen through every part of it. What Sagittarius A* does do is sit at the exact center, with the nearest stars turning around it in tight, fast orbits.</p>
+    <p>Scripture describes both roles. Of Christ, Colossians 1:17 says &#8220;by him all things consist,&#8221; a Greek word meaning <em>hold together</em>. Doctrine and Covenants 88:13 speaks of &#8220;the light which is in all things&#8221; and of the power of God &#8220;who sitteth upon his throne, who is in the bosom of eternity, who is in the midst of all things.&#8221; Abraham 3 describes Kolob, the great governing body set nearest to the throne of God. Read together, the center reads best as a throne, the presence everything turns around, while the binding is the light that fills the whole.</p>
+
+    <h3>Two who crossed together</h3>
+    <div class="verse">
+      <p>Me and my friend both went super critical at the same time and we just merged</p>
+    </div>
+    <p class="note">Sent December 4, 2026. The friend&#8217;s name is withheld.</p>
+    <span class="label">Research commentary</span>
+    <p>This has a direct counterpart in nature. When two black holes spiral toward each other and merge, they become one larger black hole. For a moment the new horizon wobbles and then settles, a stage physicists call the ringdown. The merger releases a burst of gravitational waves, and a burst like that was the first gravitational-wave signal ever detected, by LIGO in September 2015. Two who let go at the same moment do not cancel each other out. They become one, and the fabric of the universe carries word of it outward: the same shaking described in the messages above.</p>
+
+    <h3>One motion at every scale</h3>
+    <span class="label">Editor&#8217;s closing</span>
+    <p>A black hole draws creation in and breathes it back out. Two who let go at the same moment cross as one, and space itself carries the ripple outward. Between people, charity makes the same motion: it takes another in, connected beneath every dissonance, and gives love back without condition. The lung, the merger and unconditional love are one motion seen at three sizes. From a single particle to the center of a galaxy, the seam keeps the same rhythm of gathering and releasing, without beginning or end.</p>
+  </section>
+
+
+  <section class="testimony emblemkey" id="emblem-key" aria-labelledby="emblem-key-heading">
+    <p class="eyebrow">Key to the emblem</p>
+    <h2 id="emblem-key-heading">Reading the Emblem</h2>
+    <span class="label">AI commentary</span>
+    <p>This key was written by an AI research assistant after a viewer asked what the shapes on the front page mean. The shapes are the author&#8217;s design. Each entry says what a shape is and where its meaning comes from. Lines marked <em class="rd">Reading</em> are the assistant&#8217;s interpretation, not the author&#8217;s words and not Terence McKenna&#8217;s.</p>
+
+    <h3>McKenna&#8217;s clock, in numbers</h3>
+    <ul>
+      <li>One line of a hexagram stands for one day. A hexagram has six lines, so one hexagram is six days.</li>
+      <li>There are 64 hexagrams and 6 lines in each, so 384 lines in all: a cycle of 384 days, close to 13 lunar months.</li>
+      <li>Each longer cycle is the one before it multiplied by 64. 384 days becomes 24,576 days (67.29 years), then 1,572,864 days (4,306 years), then 100,663,296 days (about 275,600 years), and on upward. This is the nesting of the timewave.</li>
+      <li>Because every level is a 64th of the length of the one above, the nested cycles crowd together faster and faster as the wave nears its end. That crowding is the compression.</li>
+      <li>The hexagrams are taken in King Wen order, the traditional sequence of the I Ching, which the timewave is built from.</li>
+      <li>McKenna read falls in the wave as rising novelty and rises as a return to habit. The wave is defined only up to a single zero point, which he called the Eschaton, where novelty becomes infinite. He tied that point to late 2012, and the date moved over the years: an early November 2012 date at first, December 22, 2012 in the 1994 edition of <em>The Invisible Landscape</em>, and December 21, 2012 in later common use. The theory itself does not fix the date, and those dates have passed. The emblem uses the structure, not the date.</li>
+    </ul>
+    <p class="sources">Sources: Terence and Dennis McKenna, <em>The Invisible Landscape</em>; Terence McKenna, <a href="https://www.organism.earth/library/document/syntax-of-psychedelic-time">The Syntax of Psychedelic Time</a>; Peter Meyer, <a href="https://www.fractal-timewave.com/articles/timewave-zero-final-explanation.htm">Timewave Zero, the Final Explanation</a>.</p>
+
+    <h3>The emblem, from the outside in</h3>
+    <dl>
+      <dt>Twelve rainbow stars on a thin circle</dt>
+      <dd><p>The outermost ring. The stars sit on twelve equal divisions of the circle, 30 degrees apart, matching the twelve gold hour marks inside. Twelve is the 1/12 mark on the author&#8217;s own mandala, a circle of 360 degrees divided by 1/4, 1/8, 1/12 and other fractions. The whole frame (stars, circle, hour marks) turns slowly clockwise; everything else is measured against it.</p></dd>
+
+      <dt>The ring of 64 hexagrams</dt>
+      <dd><p>All 64 hexagrams of the I Ching in King Wen order. No. 1, the Creative (six solid lines), stands at the top, and the numbers run clockwise around to No. 64. Each hexagram is read from the inside out: its bottom line is the one nearest the center. Each hexagram stands for six days.</p></dd>
+
+      <dt>384 fine ticks beside the hexagrams</dt>
+      <dd><p>One fine tick for each of the 384 lines, six under every hexagram, with a slightly longer tick at the middle of each. Every hexagram sits on its own ticks, and one trip around the ring is the 384-day cycle. The ticks belong to the hexagram ring and turn with it, so they never slip out of line. Since the ring is also a full 360-degree circle, one line is 0.9375 of a degree.</p>
+      <p>The twelve hour marks and the hexagram ring do not share a common step: at rest, an hour mark meets a hexagram tick only at the four cardinal points (top, right, bottom, left), because 64 does not divide evenly by 12. The 384 line ticks, by contrast, nest evenly, six to every hexagram. One turn of the ring is the 384-day cycle, not a 12-hour clock.</p></dd>
+
+      <dt>The twelve gold hour marks</dt>
+      <dd><p>Twelve longer marks just inside the circle, 30 degrees apart. They belong to the degree dial of the mandala, not to McKenna&#8217;s clock. They stay with the frame while the hexagram ring turns the other way, so the hexagrams slide past them like a sliding scale.</p></dd>
+
+      <dt>Two opposite turns</dt>
+      <dd><p>The hexagram ring turns against the frame. <em class="rd">Reading.</em> McKenna described the wave as &#8220;the complete I Ching running forward and backward against itself&#8221; (The Syntax of Psychedelic Time). Two opposite turns are one way to draw that.</p></dd>
+
+      <dt>Three spiral arms</dt>
+      <dd><p>Spiral-galaxy arms, drawn as logarithmic spirals. <em class="rd">Reading.</em> A logarithmic spiral looks the same at every scale, each turn a smaller copy of the last, which is the shape the nested cycles make. The arms also echo &#8220;The center that holds,&#8221; above, where the center of the galaxy is the subject.</p></dd>
+
+      <dt>Two dashed rings drifting inward</dt>
+      <dd><p>This is the compression. Each ring is made of 64 dashes. It drifts toward the center, halves in size, turns faster as it shrinks, and fades; a new ring appears at the outside as one fades. Each ring is half the size of the one outside it, and six halvings make a factor of 64, one halving for each line of a hexagram. In the timewave the levels are 64 times apart, not 2 times, so the halving is a drawing choice, not a measurement.</p>
+      <p><em class="rd">Reading.</em> The rings fade before they reach the center. McKenna&#8217;s wave ends at a zero point, while the essay above says &#8220;heaven always was, and heaven always will be.&#8221; The emblem leaves that question open: the cycles keep closing in on the star and never strike it.</p></dd>
+
+      <dt>A faint spiral inside the rings</dt>
+      <dd><p>A logarithmic spiral whose radius halves with each turn. It turns so that it seems to flow inward at the same rate as the dashed rings. A spiral like this winds toward its center forever and never arrives, the picture of a curve that approaches its limit asymptotically, which is how McKenna described the speeding-up of time. It is a picture of the approach, not a plot of his novelty graph.</p></dd>
+
+      <dt>The six-pointed star and its circle</dt>
+      <dd><p>Two interlocking triangles with a circle at the center, echoing the mandala the author worked from, which had a yin-yang inside a six-pointed star. The emblem keeps the star and the circle. It is not an I Ching hexagram, which is six stacked lines. The word &#8220;hexagram&#8221; names two different figures, and the emblem has one of each.</p></dd>
+
+      <dt>The glowing star at the center</dt>
+      <dd><p>A star tetrahedron, two interlocking triangular pyramids, also called a merkaba. The author saw one floating in a vision, and this is the flat six-pointed star of the mandala turned into a solid. Its eight outer tips sit on the corners of a cube, which is why it can look like a cube, and its six inner joints are the corners of an octahedron. It turns in three dimensions about once every eleven seconds. <em class="rd">Reading.</em> It is the same figure in two dimensions and in three, which makes it the natural place for the other cycles to converge.</p></dd>
+
+      <dt>Faint wobbling rings around the center</dt>
+      <dd><p>Hand-sketched event-horizon rings, the seam in this essay&#8217;s title: the surface of a black hole, where the essay says two eternities touch.</p></dd>
+
+      <dt>Rays and glow</dt>
+      <dd><p>Beams of light from the center. <em class="rd">Reading.</em> The essay quotes Doctrine and Covenants 88:13, &#8220;the light which is in all things.&#8221; The rays are one way to draw it.</p></dd>
+
+      <dt>Colour</dt>
+      <dd><p>Tapping the page cycles through colour palettes, and it opens on deep red. A palette changes the colour of the emblem and not its meaning. The twelve stars keep their rainbow colours in every palette except deep red.</p></dd>
+    </dl>
+
+    <h3>How the clocks fit together</h3>
+    <p>There are three motions. The frame (stars, circle, hour marks) turns clockwise. The hexagram clock, with its 384 ticks, turns the opposite way, and its ticks and hexagrams stay locked together. The two dashed rings and the faint spiral drift inward together, and that is the compression. None of them is calibrated to real days: the emblem is a symbol of the timewave, not a working one. It does not draw McKenna&#8217;s novelty curve, and the ring does not advance a line each day.</p>
+
+    <h3>Is this astrology?</h3>
+    <span class="label">AI commentary</span>
+    <p>The emblem stacks several cycles, and they line up now and then, which can look like astrology. McKenna&#8217;s idea was different. Astrology reads the positions of the planets and the moment of a birth. The timewave reads no planets at all: it is one wave drawn from the order of the I Ching, said to describe the structure of time itself rather than anyone&#8217;s fate. Its meaning lies in two things the emblem can only gesture at: the same pattern recurring at every scale, each level 64 times shorter than the one above, and novelty rising as the levels crowd together toward a single end point. McKenna presented it as a model of time, not as a way of telling fortunes, and it remains a speculative theory.</p>
+
+    <h3>What changed</h3>
+    <span class="label">AI commentary</span>
+    <p>On December 4, 2026, after a viewer&#8217;s comment, the emblem and this page were corrected. The old dial had 60 ticks, which could not line up with 64 hexagrams; it now has 384 ticks locked to the hexagrams, plus the twelve hour marks. The hexagrams had been in Fu Xi order and now follow King Wen order, the sequence McKenna used. The compression rings were added. A fault that threw some rings off center in some browsers was fixed. This key was added. Later the same day a faint spiral was added to the compression, and this key gained notes on the hour marks, on astrology and on the 2012 date. No existing text of the essay was changed.</p>
+  </section>
+
+  <p class="further-reading-lead" style="margin:56px 0 8px;color:var(--mute);font-style:italic">Others saw infinite worlds long before any telescope could show them, and some paid for it with their lives.</p>
+  <p class="further-reading">Read more: <a href="/bruno.html">Giordano Bruno and the burning for infinite worlds &rarr;</a></p>
+</main>
+<footer>
+  <a href="/">&larr; Return to the emblem</a>
+</footer>
+</body>
+</html>
