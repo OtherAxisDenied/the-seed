@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Verification — THE SEED</title>
+<meta name="description" content="Source Verification. Part of The Research Record, beside THE SEED.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#070609;--bg2:#0e0c12;--panel:#121017;--line:#2a2531;--ink:#e9e1cf;--mute:#a79f92;--gold:#d9b25f;--gold2:#f0d48d;--teal:#2fb8ac;--mag:#c4307f;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#1b1422 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#0c1716 0,transparent 45%);background-attachment:fixed;color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--gold2)}a:hover{color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#000;padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.hero{text-align:center;padding:72px 20px 40px;max-width:900px;margin:0 auto}
+.motif{width:min(300px,74vw);height:auto;display:block;margin:0 auto 18px;transform-origin:50% 50%;will-change:transform;animation:seedspin 5.5s cubic-bezier(.7,0,.22,1) .2s both}
+@keyframes seedspin{from{transform:rotate(0deg)}to{transform:rotate(1080deg)}}@media (prefers-reduced-motion:reduce){.motif{animation:none;will-change:auto}}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:.32em;font-size:clamp(2.2rem,7vw,3.8rem);margin:.2em 0 .1em;padding-left:.32em;color:var(--gold2);text-shadow:0 0 28px rgba(217,178,95,.35)}
+.sub{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 26px}
+.intro{font-family:var(--serif);font-size:1.12rem;line-height:1.75;max-width:720px;margin:0 auto;color:#ddd4c2}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 24px 40px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border-left:1px solid var(--line);padding:6px 0 6px 14px;font-size:.88rem}
+.toc-h{font-family:var(--serif);color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+.toc a .k{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.toc a:hover,.toc a.active{background:linear-gradient(90deg,rgba(47,184,172,.14),rgba(196,48,127,.10));color:#fff}
+.toc a.active{box-shadow:inset 2px 0 0 var(--gold)}
+main{min-width:0;overflow-wrap:break-word}
+.research li,.interp li,td,p{overflow-wrap:anywhere}
+.layer{padding:34px 0 26px;border-top:1px solid var(--line)}
+.layer:first-child{border-top:0}
+.sh{margin-bottom:14px}
+.num{font-family:var(--serif);color:var(--gold);font-size:.9rem;margin-right:10px}
+.kick{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.25;margin:.25em 0 0;color:#f3ead6}
+h3{font-family:var(--serif);font-weight:400;color:var(--gold2);font-size:1.2rem;margin:28px 0 10px}
+p{margin:.7em 0}
+.note{color:var(--mute);font-size:.92rem}
+.correction{margin:0 0 1.15rem;padding:.85rem 1.05rem;border-left:3px solid var(--gold);background:rgba(217,178,95,.1);color:inherit;font-size:.95rem;line-height:1.55}
+.correction strong{display:block;margin:0 0 .35rem;font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.correction-inline{display:block;margin-top:.45rem;padding:.55rem .75rem;border-left:3px solid var(--gold);background:rgba(217,178,95,.1);font-size:.92rem;line-height:1.5}
+.correction-inline strong{font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.q{margin:18px 0;padding:16px 18px 14px 20px;background:linear-gradient(180deg,rgba(217,178,95,.07),rgba(217,178,95,.02));border-left:3px solid var(--gold);border-radius:0 10px 10px 0}
+.q blockquote{margin:0;font-family:var(--serif);font-size:1.08rem;line-height:1.7;color:#f4ecda;overflow-wrap:anywhere}
+.q .ln{display:block}
+.q-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-family:var(--sans)}
+.q figcaption{margin-top:10px;font-size:.82rem;color:var(--mute)}
+.q-summary,.q-relayed{border-left-color:#8c7b56;background:rgba(255,255,255,.025)}
+.q-summary blockquote,.q-relayed blockquote{font-family:var(--sans);font-size:.98rem;color:#d8d0bf}
+.q-summary .q-label,.q-relayed .q-label{color:#bfa977}
+.q-ai,.q-analysis{border-left:3px dashed #6f7a86;background:rgba(111,122,134,.08)}
+.q-ai blockquote,.q-analysis blockquote{font-family:var(--sans);font-size:.98rem;color:#cfd5dc}
+.q-ai .q-label,.q-analysis .q-label{color:#9fb0c2}
+.q-lyric{border-left-color:var(--teal);background:linear-gradient(180deg,rgba(47,184,172,.08),rgba(196,48,127,.05))}
+.q-lyric .q-label{color:var(--teal)}
+.q-lyric blockquote{font-style:italic}
+.q-attrib{border-left-color:var(--mag);background:rgba(196,48,127,.06)}.q-attrib .q-label{color:#e07ab0}
+.q-note,.q-unconfirmed{border-left-color:#8c7b56;background:rgba(255,255,255,.025)}
+.q-note blockquote,.q-unconfirmed blockquote{font-family:var(--sans);font-size:.98rem;color:#d8d0bf}
+.q-note .q-label,.q-unconfirmed .q-label{color:#bfa977}
+.q-request{border-left:3px dashed #6f7a86;background:rgba(111,122,134,.08)}
+.q-request blockquote{font-family:var(--sans);font-size:.98rem;color:#cfd5dc}
+.q-request .q-label{color:#9fb0c2}
+.q-given{border-left-color:var(--gold);background:linear-gradient(180deg,rgba(217,178,95,.07),rgba(217,178,95,.02))}
+.q-given .q-label{color:var(--gold)}
+.q-asked{border-left-color:var(--gold)}
+.q-shared{border-left-color:var(--gold)}
+.q-shared .q-label{color:var(--gold)}
+
+.q-scr{border-left:2px solid #5a6b8a;background:rgba(90,107,138,.08)}.q-scr blockquote{font-size:1.02rem}
+.poem blockquote{font-size:1.02rem;line-height:1.6}
+details.doc{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+details.doc>summary{cursor:pointer;padding:12px 16px;font-family:var(--serif);color:var(--gold2);font-size:1.05rem;list-style:none}
+details.doc>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold)}details[open]>summary::before{content:"▾ "}
+details.doc>.q{margin:0 12px 14px}
+.research{margin:18px 0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015);font-size:.94rem}
+.r-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8fa6c4;margin-bottom:6px}
+.research ul,.interp ul{margin:0;padding-left:1.1em}.research li,.interp li{margin:.35em 0}
+.interp{margin:26px 0 8px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--teal),var(--mag),transparent)}
+.interp-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#e07ab0;margin:10px 0 6px;text-align:center}
+.interp ul{background:rgba(196,48,127,.045);border:1px solid rgba(196,48,127,.22);border-radius:10px;padding:12px 16px 12px 32px;color:#e3dbe6}
+.callout{margin:16px 0;padding:12px 16px;border-radius:10px;border:1px solid rgba(217,178,95,.45);background:rgba(217,178,95,.07);font-size:.95rem}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-left:1px dashed var(--line);margin-left:14px}
+ol.steps li::before{content:counter(s);position:absolute;left:-15px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);color:var(--gold);text-align:center;line-height:26px;font-size:.85rem}
+ol.steps strong{display:block;font-weight:600}ol.steps span{color:var(--mute);font-size:.94rem}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table.rt{border-collapse:collapse;width:100%;font-size:.9rem}
+.rt th{text-align:left;font-weight:600;color:var(--gold2);background:#141119;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.rt td{padding:9px 12px;border-top:1px solid #1d1a23;vertical-align:top}
+.rt tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.rt.kv thead{display:none}.rt.kv td:first-child{color:var(--gold2);width:32%;white-space:nowrap}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:999px;border:1px solid rgba(47,184,172,.5);color:#9fe3dc;font-size:.78rem}
+.tag{display:inline-block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:0 6px;border-radius:4px;margin-right:4px}
+.tag.strong{background:rgba(217,178,95,.2);color:var(--gold2)}.tag.part{background:rgba(47,184,172,.14);color:#9fe3dc}
+.rt.vis td div{margin:2px 0 6px}
+.ref{color:var(--mute);font-size:.82rem}
+ul.thr{list-style:none;margin:0;padding:0;font-size:.84rem}ul.thr li{white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid var(--gold)}
+.s2 .dot,.dot.l2{background:var(--gold)}.s1 .dot,.dot.l1{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.s0 .dot,.dot.l0{background:transparent;border-color:#6b6370}
+.s0{color:#7f7785}
+.legend{font-size:.82rem;color:var(--mute)}.legend .dot{margin-left:10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 4px;font-size:.88rem}
+.filters label{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.filters select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;max-width:60vw}
+.count{color:var(--teal);font-size:.85rem}
+details.vis-d{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--bg2)}
+details.vis-d>summary{cursor:pointer;padding:11px 14px;font-family:var(--serif);font-size:1.04rem;list-style:none}
+details.vis-d>summary::-webkit-details-marker{display:none}
+.vis-body{padding:0 14px 12px}.lbl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8fa6c4;margin-top:12px}
+.links{font-size:.86rem;color:var(--mute)}
+.closing{margin:44px 0 10px;padding:34px 22px;text-align:center;border:1px solid rgba(217,178,95,.5);border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(217,178,95,.16),transparent 70%),linear-gradient(135deg,rgba(47,184,172,.08),rgba(196,48,127,.08))}
+.closing .q-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.closing blockquote{margin:16px auto;max-width:680px;font-family:var(--serif);font-size:clamp(1.25rem,3.6vw,1.7rem);line-height:1.55;color:#fff6e0}
+.closing figcaption{color:var(--mute);font-size:.85rem}
+.totop-inline{display:inline-block;margin-top:14px;font-size:.8rem;color:var(--mute);text-decoration:none}
+.foot{border-top:1px solid var(--line);text-align:center;padding:36px 20px 70px;color:var(--mute);font-size:.9rem}
+.foot strong{color:var(--ink);font-weight:500}.foot .small{font-size:.78rem;max-width:640px;margin:10px auto 0}
+.fmark{width:34px;height:34px}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:rgba(18,16,23,.92);border:1px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+.mbar{display:flex;position:sticky;top:0;z-index:70;justify-content:space-between;align-items:center;gap:10px;padding:10px 24px;background:rgba(7,6,9,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.mtitle{font-family:var(--serif);letter-spacing:.24em;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.mbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.mbar button,.mbar .mbtn{background:transparent;color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap}
+.mbar button:hover,.mbar .mbtn:hover,.mbar .mbtn:focus-visible,.mbar button:focus-visible{border-color:var(--gold2);color:var(--gold2)}
+@media (min-width:1000px){.toc{top:72px;max-height:calc(100vh - 92px)}section.layer{scroll-margin-top:70px}}
+tr[hidden]{display:none!important}
+@media (max-width:999px){
+ .layout{grid-template-columns:1fr;padding:0 16px 30px;gap:0}
+ .toc{display:none;position:fixed;top:57px;left:0;right:0;bottom:0;max-height:none;z-index:60;background:#070609;border:0;padding:14px 18px 40px;overflow:auto}
+ .toc.open{display:block}
+ .hero{padding-top:36px}
+}
+@media (max-width:640px){
+ body{font-size:15.5px}
+ .q{padding:14px 14px 12px 15px}.q blockquote{font-size:1.02rem}
+ .tbl-wrap{border:0;overflow:visible}
+ table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+ table.rt thead{display:none}
+ table.rt tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 0;background:var(--bg2)!important}
+ table.rt td{border:0;padding:5px 12px}
+ table.rt td::before{content:attr(data-label);display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1px}
+ .rt.kv td:first-child{width:auto;white-space:normal}.rt.kv td::before{display:none}
+ ul.thr li{white-space:normal}
+ .filters label{width:100%;justify-content:space-between}.filters select{max-width:68%;flex:1}
+}
+@media print{.toc,.mbar,.totop,.totop-inline,.filters{display:none!important}.layout{display:block}body{background:#fff;color:#000}details{display:block}}
+
+.bc{margin:-6px 0 18px}.bc-link{display:inline-block;padding:7px 14px;border:1px solid var(--teal);border-radius:999px;color:#9fe3dc;text-decoration:none;font-size:.92rem;background:rgba(47,184,172,.08)}.bc-link:hover{background:rgba(47,184,172,.2);color:#fff}
+.seed-img{margin:1.4rem 0 1.6rem;padding:0;max-width:100%}
+.seed-img-btn{display:block;width:100%;padding:0;margin:0;border:1px solid rgba(217,178,95,.55);border-radius:6px;background:var(--bg2);cursor:zoom-in;overflow:hidden;box-shadow:0 0 0 4px rgba(217,178,95,.06),0 10px 30px rgba(0,0,0,.45)}
+.seed-img-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.seed-img img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000}
+.seed-img figcaption{margin-top:.6rem;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--mute);line-height:1.5}
+.seed-img-label{display:block;font-family:var(--sans);font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:2.5rem 1rem 1.5rem;background:rgba(4,3,6,.94);cursor:zoom-out}
+.lb[hidden]{display:none!important}
+.lb img{max-width:100%;max-height:calc(100vh - 7rem);object-fit:contain;border:1px solid rgba(217,178,95,.55);border-radius:4px}
+.lb p{margin:0;max-width:60rem;text-align:center;font-family:var(--serif);font-style:italic;color:var(--mute)}
+.lb-x{position:absolute;top:.7rem;right:.8rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold2);font-size:1.4rem;line-height:1;cursor:pointer}
+.seed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem;margin:1.4rem 0 1.6rem;align-items:start}
+.seed-grid .seed-img{margin:0}
+.seed-grid .seed-img img{max-height:340px;object-fit:contain}
+@media (max-width:520px){.seed-grid{grid-template-columns:1fr}.seed-grid .seed-img img{max-height:70vh;object-fit:contain}}
+.art-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:1.2rem 0}
+.art-card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid rgba(217,178,95,.5);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.art-card:hover,.art-card:focus-visible{border-color:var(--gold2)}
+.art-card .k{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.art-card strong{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--gold2)}
+.art-card span{color:var(--mute);font-size:.9rem}.art-card .go{color:var(--gold);margin-top:6px}
+
+@media (max-width:440px){.mbar{padding:8px 8px;gap:6px}.mtitle{letter-spacing:.1em;font-size:.8rem}.mbtns{gap:4px;flex-wrap:nowrap}.mbar button,.mbar .mbtn{padding:5px 8px;font-size:.7rem}}
+@media (max-width:999px){.toc{top:var(--mbar-h,57px)}}
+@media (max-width:359px){.mtitle{display:none}.mbar{justify-content:center}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mbtns{align-items:center}
+.mbar button,.mbar .mbtn{display:inline-flex;align-items:center;font-family:var(--sans);font-weight:400}
+ol.steps span{display:block}ol.steps .stepsub{font-size:.85rem;opacity:.8}
+.yt{margin:14px 0}.ytwrap{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt figcaption{color:var(--mute);font-size:.88rem;margin-top:6px}
+@media (max-width:440px){.mtitle{display:none}.mbar{justify-content:center}.mbtns{gap:5px}}
+@media (max-width:359px){.mbar{padding:8px 4px}.mbtns{gap:3px}.mbar button,.mbar .mbtn{padding:4px 6px;font-size:.68rem}}
+.yt .q-label{margin-bottom:6px}
+/* hero light: buried gold behind the symbols */
+.hero{position:relative;overflow:hidden}
+.halo{position:relative;width:min(300px,74vw);margin:0 auto 18px}
+.halo .motif{position:relative;z-index:2;margin:0 auto}
+/* t217u: hero glow is opacity/transform only — no animated filter:blur(),
+ and no live CSS hue-rotate on these turning layers. Soft falloff lives
+ in the gradients; palette tints are baked into --lux-* variables. */
+.lux{position:absolute;left:50%;top:50%;width:300%;height:300%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+ --lux-a:255, 214, 130;--lux-b:217, 178, 95;--lux-c:255, 220, 150;--lux-d:255, 232, 176;--lux-e:240, 212, 141;--lux-f:255, 226, 160;--lux-g:255, 246, 214;--lux-teal:47, 184, 172;--lux-mag:196, 48, 127;--lux-fog1:120, 130, 150;--lux-fog2:140, 150, 165}
+/* Streamers restored from the Nov 28 2026 hero (counter-rotating conic
+ ray fields + drifting fog), made more complex (t162u): four ray
+ fields of different fold counts, widths and speeds, plus a fine hairline
+ shimmer. All are HTML layers centred on the halo (50%/50%), never SVG
+ groups, so there is no off-centre pivot. */
+.lux span{position:absolute;inset:0;border-radius:50%}
+.lux .gold{inset:30%;background:radial-gradient(circle,rgba(var(--lux-a),.55) 0%,rgba(var(--lux-b),.28) 28%,rgba(var(--lux-b),.08) 55%,transparent 72%);opacity:.35;animation:luxReveal 5.7s cubic-bezier(.7,0,.22,1) both,luxBreathe 7s ease-in-out 5.7s infinite}
+.lux .rays{inset:4%;background:repeating-conic-gradient(from 0deg,rgba(var(--lux-c),.16) 0deg 3deg,transparent 3deg 14deg,rgba(var(--lux-c),.08) 14deg 16deg,transparent 16deg 27deg);
+ -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 30%,transparent 66%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 30%,transparent 66%);
+ opacity:0;animation:luxRays 5.7s cubic-bezier(.7,0,.22,1) both,luxTurn 120s linear infinite;will-change:transform}
+.lux .r2{background:repeating-conic-gradient(from 7deg,rgba(var(--lux-d),.13) 0deg 1.6deg,transparent 1.6deg 9deg,rgba(var(--lux-e),.07) 9deg 12deg,transparent 12deg 20deg);
+ animation:luxRays2 5.7s cubic-bezier(.7,0,.22,1) both,luxTurnB 180s linear infinite,luxShimmer 9s ease-in-out 5.7s infinite;will-change:transform}
+/* added: long 12-fold soft beams reaching furthest out */
+.lux .rays::before{content:"";position:absolute;inset:-8%;border-radius:50%;
+ background:repeating-conic-gradient(from 15deg,rgba(var(--lux-f),.14) 0deg 6deg,transparent 6deg 30deg);
+ -webkit-mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.55) 34%,transparent 74%);mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.55) 34%,transparent 74%);
+ animation:luxTurnB 240s linear infinite}
+/* added: 72-fold hairline needles, short, fast-ish shimmer */
+.lux .rays::after{content:"";position:absolute;inset:10%;border-radius:50%;
+ background:repeating-conic-gradient(from 2deg,rgba(var(--lux-g),.2) 0deg .35deg,transparent .35deg 5deg);
+ -webkit-mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.45) 24%,transparent 52%);mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.45) 24%,transparent 52%);
+ animation:luxTurn 300s linear infinite,luxShimmer 5s ease-in-out infinite}
+/* added: 24-fold mid streamers with a teal–magenta tint between the gold */
+.lux .r2::before{content:"";position:absolute;inset:8%;border-radius:50%;
+ background:repeating-conic-gradient(from 3.75deg,rgba(var(--lux-teal),.08) 0deg 2.4deg,transparent 2.4deg 7.5deg,rgba(var(--lux-mag),.07) 7.5deg 10deg,transparent 10deg 15deg);
+ -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.4) 30%,transparent 62%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.4) 30%,transparent 62%);
+ animation:luxTurn 150s linear infinite}
+.lux .fog{filter:none}
+.lux .f1{inset:16% 6% 28% 8%;background:radial-gradient(ellipse at 40% 50%,rgba(var(--lux-fog1),.2),transparent 70%);animation:fogA 26s ease-in-out infinite alternate}
+.lux .f2{inset:32% 10% 12% 18%;background:radial-gradient(ellipse at 60% 50%,rgba(var(--lux-fog2),.16),transparent 68%);animation:fogB 32s ease-in-out infinite alternate;z-index:3;opacity:.7}
+/* fine 120-fold sweep kept from the current build */
+.lux::after{content:"";position:absolute;inset:22%;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(255,220,150,.14) 0deg 3deg,transparent 3deg 15deg);
+ -webkit-mask:radial-gradient(circle,transparent 18%,#000 28%,#000 58%,transparent 72%);
+ mask:radial-gradient(circle,transparent 18%,#000 28%,#000 58%,transparent 72%);
+ opacity:.45;animation:luxTurn 120s linear infinite}
+@keyframes luxReveal{0%{opacity:.25;transform:scale(.85)}70%{opacity:.6}100%{opacity:1;transform:scale(1)}}
+@keyframes luxBreathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.06)}}
+@keyframes luxRays{0%{opacity:0}100%{opacity:.9}}
+@keyframes luxRays2{0%{opacity:0}100%{opacity:.6}}
+@keyframes luxTurn{to{transform:rotate(360deg)}}
+@keyframes luxTurnB{to{transform:rotate(-360deg)}}
+@keyframes luxShimmer{0%,100%{opacity:.6}50%{opacity:.3}}
+@keyframes fogA{from{transform:translate(-6%,2%)}to{transform:translate(7%,-3%)}}
+@keyframes fogB{from{transform:translate(6%,-2%)}to{transform:translate(-8%,3%)}}
+@media (prefers-reduced-motion:reduce){.lux span,.lux span::before,.lux span::after,.lux::after{animation:none!important}.lux .gold{opacity:1}.lux .rays{opacity:.8}.lux .r2{opacity:.5}}
+/* slow continuous turn under the intro spin: velocities add, so the hand-off is seamless as the intro eases to zero */
+.spinslow{position:relative;z-index:2;transform-origin:50% 50%;will-change:transform;animation:slowturn 60s linear infinite;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%}
+
+.halo .motif{margin:0 auto}
+@keyframes slowturn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinslow{animation:none;will-change:auto}}
+/* touch: polar opposites */
+.halo .motif{transition:filter .8s ease}
+.halo .lux{transition:filter .9s ease}
+.halo.inv .motif{filter:invert(1) hue-rotate(180deg)}
+.halo.inv .lux{filter:hue-rotate(185deg) saturate(.8)}
+.spinslow:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+/* top-bar buttons: gold bloom + shimmer on touch, press, hover, focus */
+.mbar button,.mbar .mbtn{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .45s ease,transform .2s ease}
+.mbar button::after,.mbar .mbtn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,226,160,.55),transparent);transform:translateX(0) skewX(-18deg);opacity:0}
+.mbar button:hover,.mbar .mbtn:hover,.mbar button:focus-visible,.mbar .mbtn:focus-visible,.mbar button:active,.mbar .mbtn:active,.mbar .glow,.mbar button[aria-expanded="true"]{
+ box-shadow:inset 0 0 0 1px rgba(255,214,130,.9),0 0 10px 1px rgba(217,178,95,.45);outline:none}
+.mbar button:active,.mbar .mbtn:active,.mbar .glow{animation:goldBloom .7s ease-out both}
+.mbar button:hover::after,.mbar .mbtn:hover::after,.mbar button:focus-visible::after,.mbar .mbtn:focus-visible::after,.mbar button:active::after,.mbar .mbtn:active::after,.mbar .glow::after{animation:goldSweep .7s ease-out both}
+@keyframes goldBloom{0%{box-shadow:inset 0 0 0 1px rgba(255,214,130,.6),0 0 0 0 rgba(255,210,120,.75)}45%{box-shadow:inset 0 0 0 1px rgba(255,230,170,1),0 0 18px 6px rgba(255,205,110,.55)}100%{box-shadow:inset 0 0 0 1px rgba(255,214,130,.9),0 0 10px 1px rgba(217,178,95,.45)}}
+@keyframes goldSweep{0%{opacity:0;transform:translateX(0) skewX(-18deg)}20%{opacity:1}100%{opacity:0;transform:translateX(420%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.mbar button::after,.mbar .mbtn::after{display:none}.mbar .glow,.mbar button:active,.mbar .mbtn:active{animation:none}}
+/* article titles wake with light on touch, hover or focus */
+.wake{--wk:var(--gold2);background-image:linear-gradient(100deg,var(--wk) 0%,var(--wk) 38%,#fff4d2 50%,var(--wk) 62%,var(--wk) 100%);background-size:260% 100%;background-position:100% 0;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--wk);text-shadow:0 0 0 rgba(255,205,110,0);transition:text-shadow .6s ease;outline:none;cursor:default}
+.art .text h2.wake{--wk:var(--gold)}
+a .wake{cursor:pointer}
+.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{animation:wakeSweep 1s ease-out both,wakeBloom 1s ease-out both;text-shadow:0 0 10px rgba(217,178,95,.45)}
+@keyframes wakeSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes wakeBloom{0%{text-shadow:0 0 0 rgba(255,210,120,0)}40%{text-shadow:0 0 16px rgba(255,210,120,.85),0 0 30px rgba(255,190,90,.45)}100%{text-shadow:0 0 10px rgba(217,178,95,.45)}}
+.art-card:hover,.art-card:focus-visible,.art-card:active{box-shadow:inset 0 0 0 1px rgba(255,214,130,.9),0 0 14px 1px rgba(217,178,95,.35);transition:box-shadow .45s ease}
+@media (prefers-reduced-motion:reduce){.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{animation:none}}
+/* JS drives the spin when available (intro, slow turn and tap boosts in one rotation) */
+.halo.js-spin .motif,.halo.js-spin .spinslow{animation:none}
+.halo.js-spin .motif .eh{animation:none}
+/* event-horizon rings drift the other way, very slowly */
+.motif .eh{transform-box:view-box;transform-origin:50% 50%;animation:ehTurn 150s linear infinite}
+@keyframes ehTurn{to{transform:rotate(-720deg)}}
+@media (prefers-reduced-motion:reduce){.motif .eh{animation:none}}
+/* article titles: turned WAY up */
+.wake{background-image:linear-gradient(100deg,var(--wk) 0%,var(--wk) 36%,#fffaf0 47%,#ffffff 50%,#fffaf0 53%,var(--wk) 64%,var(--wk) 100%);
+ text-shadow:0 0 3px rgba(255,214,130,.75),0 0 10px rgba(255,200,100,.55),0 0 24px rgba(240,170,60,.35)}
+.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{
+ animation:wakeSweep 1.1s ease-out both,wakeBlaze 1.6s ease-out both;
+ text-shadow:0 0 4px rgba(255,236,180,1),0 0 12px rgba(255,210,110,.95),0 0 28px rgba(255,180,60,.8),0 0 60px rgba(240,150,40,.55),0 0 100px rgba(230,140,30,.35)}
+@keyframes wakeBlaze{
+ 0%{text-shadow:0 0 3px rgba(255,214,130,.75),0 0 10px rgba(255,200,100,.55),0 0 24px rgba(240,170,60,.35)}
+ 35%{text-shadow:0 0 6px #fff6dc,0 0 16px rgba(255,220,130,1),0 0 36px rgba(255,190,70,1),0 0 80px rgba(255,160,40,.8),0 0 140px rgba(240,140,30,.6)}
+ 100%{text-shadow:0 0 4px rgba(255,236,180,1),0 0 12px rgba(255,210,110,.95),0 0 28px rgba(255,180,60,.8),0 0 60px rgba(240,150,40,.55),0 0 100px rgba(230,140,30,.35)}}
+@media (prefers-reduced-motion:reduce){.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{animation:none}}
+.art-card{overflow:visible}
+.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{--wk:#ffe6a6;
+ text-shadow:0 0 4px #fff3cf,0 0 12px rgba(255,220,130,1),0 0 28px rgba(255,200,90,.95),0 0 60px rgba(255,180,60,.75),0 0 100px rgba(255,170,50,.55)}
+@keyframes wakeBlaze{
+ 0%{text-shadow:0 0 3px rgba(255,214,130,.75),0 0 10px rgba(255,200,100,.55),0 0 24px rgba(240,170,60,.35)}
+ 35%{text-shadow:0 0 6px #ffffff,0 0 16px #fff0c0,0 0 36px rgba(255,215,120,1),0 0 80px rgba(255,190,80,.95),0 0 140px rgba(255,170,60,.75)}
+ 100%{text-shadow:0 0 4px #fff3cf,0 0 12px rgba(255,220,130,1),0 0 28px rgba(255,200,90,.95),0 0 60px rgba(255,180,60,.75),0 0 100px rgba(255,170,50,.55)}}
+/* a halo of light behind each title, so the words blaze */
+.wake{position:relative;isolation:isolate}
+.art-card strong.wake{display:inline-block;align-self:flex-start}
+.art h1.wake,.art .text h2.wake{display:inline-block}
+.wake::after{content:"";position:absolute;left:-14%;right:-14%;top:-45%;bottom:-45%;z-index:-1;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(255,215,120,.55) 0%,rgba(255,185,70,.28) 38%,rgba(240,150,40,0) 70%);filter:blur(6px);opacity:.28;transform:scale(.9);transition:opacity .9s ease,transform .9s ease}
+.wake:hover::after,.wake:focus-visible::after,.wake.woke::after,.art-card:hover .wake::after,.art-card:focus-visible .wake::after,.art-card:active .wake::after{opacity:1;transform:scale(1.08);animation:haloFlare 1.6s ease-out both}
+@keyframes haloFlare{0%{opacity:.3;transform:scale(.9)}35%{opacity:1;transform:scale(1.22)}100%{opacity:.9;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.wake::after{transition:none}.wake:hover::after,.wake.woke::after,.art-card:hover .wake::after{animation:none}}
+.art{overflow-x:clip}
+.halo.js-fx .motif,.halo.js-fx .lux{transition:none}
+.spinslow{position:relative}
+.spinslow .eyes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+/* Music: expanded playlist presentation */
+.pl-head{text-align:center;margin:.4rem 0 1.4rem}
+.pl-head .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.pl-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,7vw,3rem);letter-spacing:.06em;margin:.35em 0 .2em;line-height:1.15;cursor:pointer;
+ text-shadow:0 0 12px rgba(255,214,130,.55),0 0 34px rgba(217,178,95,.4),0 0 70px rgba(217,178,95,.22)}
+.pl-meta{color:var(--mute);font-size:.88rem}
+.scripture{margin:1.4rem auto;max-width:640px;text-align:center}
+.scripture blockquote{margin:0;padding:1.4rem 1.3rem;border:1px solid rgba(217,178,95,.45);border-radius:8px;background:radial-gradient(ellipse at 50% 0%,rgba(217,178,95,.14),transparent 70%),var(--panel);box-shadow:0 0 28px rgba(217,178,95,.12)}
+.scripture .ref{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .7rem}
+.scripture blockquote p:last-child{font-family:var(--serif);font-size:1.22rem;line-height:1.6;color:var(--ink);margin:0;font-style:italic}
+.scripture figcaption{margin-top:.5rem}
+ol.tracks{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:8px}
+ol.tracks li{margin:0;padding:0}
+.trk{display:grid;grid-template-columns:2em 112px 1fr;gap:12px;align-items:center;padding:8px 10px;border:1px solid rgba(217,178,95,.25);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink);transition:box-shadow .45s ease,border-color .45s ease}
+.trk .tn{color:var(--gold);font-family:var(--serif);font-size:1.05rem;text-align:right}
+.trk .th{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000}
+.trk .th img{display:block;width:100%;height:100%;object-fit:cover}
+.trk .th em{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:.68rem;background:rgba(0,0,0,.78);color:#fff;padding:0 4px;border-radius:3px}
+.trk .ti{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trk .tt{font-family:var(--serif);font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere}
+.trk .tc{color:var(--mute);font-size:.8rem}
+.trk:hover,.trk:focus-visible,.trk:active,.trk.on{border-color:rgba(255,214,130,.9);box-shadow:inset 0 0 0 1px rgba(255,214,130,.6),0 0 16px 2px rgba(217,178,95,.38)}
+.trk:hover .wake,.trk:focus-visible .wake,.trk:active .wake{animation:wakeSweep 1s ease-out both,wakeBloom 1s ease-out both}
+.trk.on .tn::before{content:'▶ ';font-size:.7em}
+@media (max-width:440px){.trk{grid-template-columns:1.6em 88px 1fr;gap:9px;padding:7px 8px}.trk .tt{font-size:.94rem}}
+@media (prefers-reduced-motion:reduce){.trk:hover .wake,.trk:focus-visible .wake,.trk:active .wake{animation:none}}
+.trk{overflow:hidden}.pl-head,.scripture{overflow-x:clip}
+/* Mobile Contents drawer: a real scrolling panel (iOS Safari) */
+@media (max-width:999px){
+ .toc{position:fixed;top:var(--mbar-h,57px);left:0;right:0;bottom:auto;height:calc(100vh - var(--mbar-h,57px));height:calc(100dvh - var(--mbar-h,57px));max-height:calc(100dvh - var(--mbar-h,57px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;padding:14px 18px calc(40px + env(safe-area-inset-bottom));border-top:1px solid rgba(217,178,95,.35)}
+ .toc .toc-h{position:sticky;top:-14px;background:#070609;padding:10px 0 8px;margin:0 0 6px;z-index:1;text-shadow:0 0 10px rgba(217,178,95,.45)}
+ .toc a{padding:9px 10px;border-bottom:1px solid rgba(217,178,95,.12);border-radius:0}
+ .toc a .k{color:var(--gold);text-shadow:0 0 8px rgba(217,178,95,.35)}
+ .toc a:active{background:rgba(217,178,95,.14);box-shadow:inset 2px 0 0 var(--gold2),0 0 14px rgba(217,178,95,.25)}
+ html.toc-lock,html.toc-lock body{overflow:hidden}
+}
+/* Articles gallery: opening line + Contents group */
+.art-card .ex{font-family:var(--serif);font-style:italic;color:#f4ecda;font-size:1.05rem;line-height:1.55;margin:.35rem 0 .15rem}
+.art-card{scroll-margin-top:72px}
+.toc-group > a .k{color:var(--gold)}
+.toc-group > ol{list-style:none;margin:.1rem 0 .45rem 8px;padding:0 0 0 8px;border-left:1px solid rgba(217,178,95,.35)}
+.toc-group > ol a{padding:5px 8px;font-size:.95em}
+@media (max-width:999px){
+ .toc-group > ol{margin:.1rem 0 .5rem 4px}
+ .toc-group > ol a{padding:9px 10px}
+}
+/* Phone: first screen is only the logo, centered and as large as fits */
+@media (max-width:768px){
+ .hero{padding:0;max-width:none;margin:0;overflow-x:clip}
+ .hero-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;
+ box-sizing:border-box;overflow:hidden;padding:4px 8px 40px;
+ min-height:calc(100vh - var(--mbar-h,57px));
+ min-height:calc(100dvh - var(--mbar-h,57px));
+ min-height:calc(100svh - var(--mbar-h,57px))}
+ .hero-stage .halo{width:min(92vw, calc(100svh - var(--mbar-h,57px) - 56px));max-width:100%;margin:0;aspect-ratio:1}
+ .hero-stage .spinslow,.hero-stage .motif{width:100%;height:auto;max-width:none;display:block;margin:0}
+ .hero-stage .spinslow{aspect-ratio:1}
+ .hero-copy{padding:12px 20px 48px;scroll-margin-top:calc(var(--mbar-h,57px) + 12px)}
+ .scrollcue{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:36px;height:36px;z-index:4;
+ display:flex;align-items:center;justify-content:center;text-decoration:none;
+ filter:drop-shadow(0 0 6px rgba(217,178,95,.85)) drop-shadow(0 0 16px rgba(217,178,95,.45))}
+ .scrollcue span{display:block;width:12px;height:12px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);
+ transform:rotate(45deg);margin-top:-8px;animation:cueBob 1.8s ease-in-out infinite}
+ @keyframes cueBob{0%,100%{transform:rotate(45deg) translate(-2px,-2px);opacity:.45}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
+ @media (prefers-reduced-motion:reduce){.scrollcue span{animation:none;opacity:.8}}
+}
+@media (min-width:769px){.scrollcue{display:none}}
+
+/* Mandalas gallery: static thumbs only; the interactive player lives on /mandalas/<slug>.html */
+.man-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:1.2rem 0}
+.man-card{display:flex;flex-direction:column;gap:6px;padding:16px 16px 20px;scroll-margin-top:72px}
+.man-card .thumb{display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#070609;border:1px solid rgba(217,178,95,.28);margin:0 0 8px}
+.man-card .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.man-card:hover .thumb,.man-card:focus-visible .thumb{border-color:var(--gold2);box-shadow:0 0 18px rgba(217,178,95,.35)}
+.man-empty{color:var(--mute);font-family:var(--serif);font-style:italic;text-align:center;padding:2.2rem 1rem}
+/* Spotify player on the Mandalas gallery (t169u) */
+.sp-player{margin:0 0 1.6rem}
+.sp-player iframe{display:block;width:100%;border:0;border-radius:12px}
+.sp-player figcaption{margin:.7rem 0 0;font-size:.86rem;color:var(--mute);line-height:1.5;font-style:italic}
+.sp-player figcaption a{color:var(--gold2)}
+/* Six top-bar items (Music, Articles, Record, Research, Mandalas, Contents) on a phone */
+@media (max-width:440px){
+ .mbar{padding:8px 4px;gap:3px;justify-content:center}
+ .mtitle{display:none}
+ .mbtns{gap:3px;flex-wrap:nowrap;justify-content:center;max-width:100%}
+ .mbar button,.mbar .mbtn{padding:5px 4px;font-size:.58rem;letter-spacing:.03em;white-space:nowrap}
+}
+@media (max-width:359px){
+ .mbar{padding:6px 2px}
+ .mbtns{gap:2px}
+ .mbar button,.mbar .mbtn{padding:4px 3px;font-size:.52rem;letter-spacing:.01em;white-space:nowrap}
+}
+
+/* Meditation palettes (t150u / t154u): inverse filter so runes and the 12-star
+ ring keep their own colours when a palette is applied. No visible picker. */
+.motif,.halo .lux{--pal-hue:0deg;--pal-sat:1;--pal-sat-inv:1}
+/* Do not put a CSS filter on any node inside the motif SVG: even an
+ identity hue-rotate, combined with the rayfield's SVG rotate, made a
+ compositor flare (dark hole + spikes) on the ring (t155u). Palette
+ shifts use an SVG feHueRotate on .pal-shift instead. */
+.rayfield .ray-bloom{animation:rayShimmer 6s ease-in-out infinite}
+@keyframes rayShimmer{0%,100%{opacity:.45}50%{opacity:.92}}
+@media (prefers-reduced-motion:reduce){.rayfield .ray-bloom{animation:none}}
+
+
+.rec-page{padding:0 0 2rem;color:var(--ink,#e8dcc8)}
+.rec-page > h1{font-family:var(--serif,serif);font-weight:400;letter-spacing:.04em;font-size:clamp(1.6rem,5vw,2.4rem);margin:1.2rem 0 .35rem;text-align:center;color:#f3ead6}
+.rec-sub{text-align:center;color:var(--mute,#c4b49a);margin:0 0 1.4rem;font-size:.95rem}
+.rec-credit{font-size:.8rem;color:var(--mute,#c4b49a);margin:.6rem 0 1rem}
+.rec-bots-top{text-align:center;margin:0 0 1.5rem}
+.rec-bots-top .rec-credit{margin:.15rem 0 .55rem}
+.rec-bot-names{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .7rem;margin:0;padding:0;list-style:none}
+.rec-bot-names a{color:var(--gold2,#f5e6a8);text-decoration:none;font-size:.82rem;letter-spacing:.02em;line-height:1.5}
+.rec-bot-names a:hover,.rec-bot-names a:focus-visible{color:#ffe6a6;border-bottom:1px solid rgba(217,178,95,.65)}
+.rec-bots-top .to-credits{display:inline-block;margin-top:.55rem;font-size:.78rem;color:var(--gold,#d9b25f);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.rec-bots-top .to-credits:hover,.rec-bots-top .to-credits:focus-visible{color:#ffe6a6}
+.rec-credits{list-style:none;margin:1rem 0 0;padding:0}
+.rec-credits li{margin:0 0 1.05rem;padding:0;scroll-margin-top:72px}
+.rec-credits .name{color:var(--gold2,#f5e6a8);font-family:var(--serif,serif);font-size:1.15rem;font-weight:400}
+.rec-credits .role{color:#f4ecda;font-size:.95rem;line-height:1.5;margin:.2rem 0 0}
+
+.rec-page h2,.rec-sec h2{font-family:var(--serif,serif);font-weight:400;font-size:clamp(1.35rem,3.5vw,1.85rem);margin:2.2rem 0 .4rem}
+.rec-kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal,#2fb8ac);margin:0 0 .8rem}
+.rec-legend{margin:1.2rem 0 1.8rem;padding:1rem 1rem 1.1rem;border:1px solid rgba(217,178,95,.28);border-radius:10px;background:rgba(0,0,0,.22)}
+.rec-caps{margin:0}
+.rec-cap{margin:0 0 .7rem}
+.rec-cap dt{margin:0 0 .2rem}
+.rec-cap dd{margin:0;font-size:.88rem;line-height:1.45;color:var(--mute,#c4b49a)}
+details.rec-item > summary{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem}
+.rec-t{flex:1 1 12rem}
+.rec-body{padding:0 14px 14px}
+.rec-compare{display:grid;grid-template-columns:1fr;gap:.55rem;margin:.2rem 0 .5rem}
+@media(min-width:640px){.rec-compare{grid-template-columns:1fr 1fr}}
+.rec-compare .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#d9b25f);margin:0 0 .15rem}
+.rec-compare p{margin:0;font-size:.95rem;line-height:1.5}
+.rec-note{font-size:.95rem;line-height:1.55;margin:.45rem 0}
+.rec-cite{font-size:.8rem;color:var(--mute,#c4b49a);margin:.5rem 0 0;line-height:1.45}
+.rec-cannot,.rec-sources{margin:.4rem 0 1rem;padding-left:1.15rem;line-height:1.55}
+.rec-cannot li,.rec-sources li{margin:.35rem 0}
+.badges{display:inline-flex;flex-wrap:wrap;gap:.28rem;vertical-align:middle}
+.badge{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .45rem;border-radius:999px;border:1px solid rgba(217,178,95,.45);color:#f0e6c8;background:rgba(0,0,0,.35);cursor:help;font-family:var(--sans,sans-serif)}
+.badge.b-restored{border-color:#d9b25f;color:#f5e6a8;background:rgba(217,178,95,.16)}
+.badge.b-partial{border-color:#c4a35a;color:#e8d9a0}
+.badge.b-unrecoverable{border-color:#8a7a62;color:#cbbfa6;background:rgba(80,70,50,.25)}
+.badge.b-speculative{border-color:#b08850;color:#e6c98a;border-style:dashed}
+.badge.b-pending,.badge.b-prince-only{border-color:#c07050;color:#f0c8b0;background:rgba(160,70,40,.18)}
+.badge.b-leaked{border-color:#c07050;color:#f0c8b0;background:rgba(160,70,40,.18);border-style:dashed}
+.badge.b-church-history,.badge.b-church-policy{border-color:#7aa0c4;color:#cfe0f0}
+.badge.b-well,.badge.b-documented,.badge.b-consensus{border-color:#8fbf88;color:#d4edd0}
+.badge.b-plausible,.badge.b-debated,.badge.b-contested,.badge.b-reported{border-color:#b8a46a;color:#e8d9a0}
+.rec-cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+@media(min-width:560px){.rec-cards{grid-template-columns:1fr 1fr}}
+.rec-card{display:block;padding:.85rem 1rem;border:1px solid rgba(217,178,95,.3);border-radius:8px;background:rgba(0,0,0,.22);color:inherit;text-decoration:none}
+.rec-card:hover,.rec-card:focus{border-color:#d9b25f;background:rgba(217,178,95,.1)}
+.rec-card strong{display:block;margin:0 0 .3rem;color:#f5e6a8;font-family:var(--serif,serif);font-weight:500}
+.rec-card span{display:block;font-size:.88rem;line-height:1.45;color:var(--mute,#c4b49a)}
+
+
+.rrec{max-width:860px;margin:0 auto;padding:28px 22px 72px}
+.rrec .back{display:inline-block;margin-bottom:18px;color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:.8rem}
+.rrec .kick{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.rrec h1{letter-spacing:.02em;text-align:left;padding:0;text-indent:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5vw,2.2rem);color:var(--gold2);margin:.3rem 0 .6rem;line-height:1.2}
+.rrec .rsub{color:var(--mute);font-size:1.05rem;font-family:var(--serif);font-style:italic;margin:0 0 1.2rem}
+.rrec .rcredit{color:var(--mute);font-size:.88rem;margin:0 0 1.4rem}
+.rrec .text{font-family:var(--serif);font-size:1.08rem;line-height:1.7;color:#f4ecda;overflow-wrap:anywhere}
+.rrec .text h1,.rrec .text h2,.rrec .text h3,.rrec .text h4{font-family:var(--serif);font-weight:400;color:var(--gold);margin:2rem 0 .6rem;line-height:1.3}
+.rrec .text h1{font-size:1.7rem;color:var(--gold2)}
+.rrec .text h2{font-size:1.35rem}
+.rrec .text h3{font-size:1.15rem;color:var(--gold2)}
+.rrec .text p{margin:0 0 1rem}
+.rrec .text a{color:var(--gold2)}
+.rrec .text ul,.rrec .text ol{margin:0 0 1rem;padding-left:1.3rem}
+.rrec .text li{margin:.2rem 0}
+.rrec .text blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--gold);color:#e8dcc4}
+.rrec .text hr{border:0;border-top:1px solid rgba(217,178,95,.35);margin:2rem 0}
+.rrec .text code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#e8dcc4}
+.rrec .text pre{overflow:auto;padding:12px 14px;background:rgba(0,0,0,.28);border:1px solid rgba(217,178,95,.25);border-radius:6px;margin:0 0 1rem}
+.rrec .tablewrap{overflow-x:auto;margin:0 0 1.2rem;-webkit-overflow-scrolling:touch}
+.rrec table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.45;min-width:28rem}
+.rrec th,.rrec td{border:1px solid rgba(217,178,95,.28);padding:.45rem .55rem;vertical-align:top;text-align:left}
+.rrec th{color:var(--gold2);font-weight:500;background:rgba(217,178,95,.08)}
+.leaked-label{display:block;margin:.55rem 0 1rem;padding:.6rem .85rem;border:1px dashed #c07050;color:#f0c8b0;background:rgba(160,70,40,.18);font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.02em}
+.rrec figure.scan{margin:0 0 1.6rem;padding:0}
+.rrec figure.scan img{display:block;width:100%;height:auto;background:#111;border:1px solid rgba(217,178,95,.3)}
+.rrec figure.scan figcaption{margin-top:.45rem;color:var(--mute);font-size:.88rem}
+.rrec .scan-pdf{margin:0 0 1.4rem;padding:.8rem 1rem;border:1px solid rgba(217,178,95,.35);border-radius:6px;background:rgba(0,0,0,.22)}
+.rrec .rgroups{display:flex;flex-direction:column;gap:1.6rem;margin:1.6rem 0 2rem}
+.rrec .rgroup h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold);margin:0 0 .6rem}
+.rrec .rgroup ul{list-style:none;margin:0;padding:0}
+.rrec .rgroup li{margin:0 0 .35rem}
+.rrec .rgroup a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(217,178,95,.35)}
+.rrec .rgroup a:hover,.rrec .rgroup a:focus-visible{color:#ffe6a6;border-color:var(--gold2)}
+.rrec .more{margin:2.2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(217,178,95,.35)}
+.rrec .more .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
+.rrec .more a{color:var(--gold2);text-decoration:none}
+.rrec-note{color:var(--mute);font-size:.95rem;margin:0 0 1rem}
+.res-cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+@media(min-width:560px){.res-cards{grid-template-columns:1fr 1fr}}
+.res-card{display:block;padding:.85rem 1rem;border:1px solid rgba(212,175,55,.3);border-radius:.5rem;background:rgba(0,0,0,.22);color:inherit;text-decoration:none}
+.res-card:hover,.res-card:focus{border-color:#d4af37;background:rgba(212,175,55,.1)}
+.res-card strong{display:block;margin:0 0 .3rem;color:#f5e6a8;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.res-card span{color:var(--mute);font-size:.88rem}
+/* Six top-bar items: Music, Articles, Record, Research, Mandalas, Contents */
+@media (max-width:440px){
+ .mbar button,.mbar .mbtn{padding:5px 4px;font-size:.58rem;letter-spacing:.03em}
+}
+@media (max-width:320px){
+ .mbar{padding:6px 2px}
+ .mbtns{gap:2px}
+ .mbar button,.mbar .mbtn{padding:4px 3px;font-size:.52rem;letter-spacing:.01em}
+}
+
+
+.rrec{max-width:860px;margin:0 auto;padding:28px 22px 72px}
+.rrec .back{display:inline-block;margin-bottom:18px;color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:.8rem}
+.rrec .kick{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.rrec h1{letter-spacing:.02em;text-align:left;padding:0;text-indent:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5vw,2.2rem);color:var(--gold2);margin:.3rem 0 .6rem;line-height:1.2}
+.rrec .rsub{color:var(--mute);font-size:1.05rem;font-family:var(--serif);font-style:italic;margin:0 0 1.2rem}
+.rrec .rcredit{color:var(--mute);font-size:.88rem;margin:0 0 1.4rem}
+.rrec .text{font-family:var(--serif);font-size:1.08rem;line-height:1.7;color:#f4ecda;overflow-wrap:anywhere}
+.rrec .text h1,.rrec .text h2,.rrec .text h3,.rrec .text h4{font-family:var(--serif);font-weight:400;color:var(--gold);margin:2rem 0 .6rem;line-height:1.3}
+.rrec .text h1{font-size:1.7rem;color:var(--gold2)}
+.rrec .text h2{font-size:1.35rem}
+.rrec .text h3{font-size:1.15rem;color:var(--gold2)}
+.rrec .text p{margin:0 0 1rem}
+.rrec .text a{color:var(--gold2)}
+.rrec .text ul,.rrec .text ol{margin:0 0 1rem;padding-left:1.3rem}
+.rrec .text li{margin:.2rem 0}
+.rrec .text blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--gold);color:#e8dcc4}
+.rrec .text hr{border:0;border-top:1px solid rgba(217,178,95,.35);margin:2rem 0}
+.rrec .text code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#e8dcc4}
+.rrec .text pre{overflow:auto;padding:12px 14px;background:rgba(0,0,0,.28);border:1px solid rgba(217,178,95,.25);border-radius:6px;margin:0 0 1rem}
+.rrec .tablewrap{overflow-x:auto;margin:0 0 1.2rem;-webkit-overflow-scrolling:touch}
+.rrec table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.45;min-width:28rem}
+.rrec th,.rrec td{border:1px solid rgba(217,178,95,.28);padding:.45rem .55rem;vertical-align:top;text-align:left}
+.rrec th{color:var(--gold2);font-weight:500;background:rgba(217,178,95,.08)}
+.leaked-label{display:block;margin:.55rem 0 1rem;padding:.6rem .85rem;border:1px dashed #c07050;color:#f0c8b0;background:rgba(160,70,40,.18);font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.02em}
+.rrec figure.scan{margin:0 0 1.6rem;padding:0}
+.rrec figure.scan img{display:block;width:100%;height:auto;background:#111;border:1px solid rgba(217,178,95,.3)}
+.rrec figure.scan figcaption{margin-top:.45rem;color:var(--mute);font-size:.88rem}
+.rrec .scan-pdf{margin:0 0 1.4rem;padding:.8rem 1rem;border:1px solid rgba(217,178,95,.35);border-radius:6px;background:rgba(0,0,0,.22)}
+.rrec .rgroups{display:flex;flex-direction:column;gap:1.6rem;margin:1.6rem 0 2rem}
+.rrec .rgroup h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold);margin:0 0 .6rem}
+.rrec .rgroup ul{list-style:none;margin:0;padding:0}
+.rrec .rgroup li{margin:0 0 .35rem}
+.rrec .rgroup a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(217,178,95,.35)}
+.rrec .rgroup a:hover,.rrec .rgroup a:focus-visible{color:#ffe6a6;border-color:var(--gold2)}
+.rrec .more{margin:2.2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(217,178,95,.35)}
+.rrec .more .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
+.rrec .more a{color:var(--gold2);text-decoration:none}
+.rrec-note{color:var(--mute);font-size:.95rem;margin:0 0 1rem}
+.res-cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+@media(min-width:560px){.res-cards{grid-template-columns:1fr 1fr}}
+.res-card{display:block;padding:.85rem 1rem;border:1px solid rgba(212,175,55,.3);border-radius:.5rem;background:rgba(0,0,0,.22);color:inherit;text-decoration:none}
+.res-card:hover,.res-card:focus{border-color:#d4af37;background:rgba(212,175,55,.1)}
+.res-card strong{display:block;margin:0 0 .3rem;color:#f5e6a8;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.res-card span{color:var(--mute);font-size:.88rem}
+/* Six top-bar items: Music, Articles, Record, Research, Mandalas, Contents */
+@media (max-width:440px){
+ .mbar button,.mbar .mbtn{padding:5px 4px;font-size:.58rem;letter-spacing:.03em}
+}
+@media (max-width:320px){
+ .mbar{padding:6px 2px}
+ .mbtns{gap:2px}
+ .mbar button,.mbar .mbtn{padding:4px 3px;font-size:.52rem;letter-spacing:.01em}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mbar"><a href="../index.html#top" class="mtitle">THE SEED</a><div class="mbtns"><a class="mbtn" href="../index.html#music">Music</a><a class="mbtn" href="../index.html#articles">Articles</a><a class="mbtn" href="../record.html">Record</a><a class="mbtn" href="index.html" aria-current="page">Research</a><a class="mbtn" href="../grievances.html">Grievances</a><a class="mbtn" href="../index.html#mandalas">Mandalas</a><button id="tocBtn" aria-expanded="false" aria-controls="toc">Contents</button></div></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="Table of contents"><div class="toc-h">Contents</div><ol><li><a href="../index.html#top"><span class="k">THE SEED</span>Back to the record</a></li><li><a href="../record.html"><span class="k">Record</span>The Record Through Time</a></li><li><a href="index.html"><span class="k">Research</span>The Research Record</a></li><li><a href="../grievances.html"><span class="k">the author’s views</span>Grievances</a></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Scripture and symbols</a><ol><li><a href="scripture-textual-history.html">Scripture Textual History</a></li><li><a href="symbolic-motifs.html">Symbolic Motifs</a></li><li><a href="symbolic-motifs-factcheck.html">Symbolic Motifs Fact-check</a></li><li><a href="seed-crosslinks.html">Seed Crosslinks</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>The restored record and church history</a><ol><li><a href="restored-record.html">The Restored Record</a></li><li><a href="record-church-history-intro.html">Church History Introduction</a></li><li><a href="history-rewritten.html">History Rewritten by the Victors?</a></li><li><a href="early-church-polygamy-and-same-sex.html">The Early Church: Plural Marriage and Same-Sex Relationships</a></li><li><a href="js-wives-table.html">Joseph Smith&#x27;s Plural Wives</a></li><li><a href="post-1890-plural-marriage-counts.html">Post-1890 Plural Marriage Counts</a></li><li><a href="lds-history-and-rockefeller-research.html">LDS History and the Rockefeller Hypothesis</a></li><li><a href="healthcare-history.html">American Healthcare History and Rockefeller Philanthropy</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Policy and public record</a><ol><li><a href="homosexuality-deep-history.html">The LDS Church and Homosexuality: A Chronological History</a></li><li><a href="lgbt-policy-history.html">LDS Teachings and Policies on Homosexuality and Same-Sex Marriage</a></li><li><a href="lgbt-policy-history-deep-dive.html">LDS LGBT Policy History — Deep Dive</a></li><li><a href="dallin-oaks-record.html">Dallin H. Oaks: Public Record</a></li><li><a href="source-verification.html">Source Verification</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Money and media</a><ol><li><a href="money-misuse.html">How Money Is Misused</a></li><li><a href="media-monetization.html">The Business of LDS-Controversy Media</a></li><li><a href="mediation.html">Both Sides of the LDS Media World: A Mediation</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Findings, open questions, and a family guide</a><ol><li><a href="final-findings-and-proposals.html">Final Findings and Reform Proposals</a></li><li><a href="followups.html">Follow-ups and Open Research Questions</a></li><li><a href="talking-about-findings.html">Talking About What You&#x27;ve Found, Without Losing the People You Love</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Health and medical record</a><ol><li><a href="gender-surgery-funding.html">Who Pays for Gender-Transition Surgery, and What the Public Record Shows About Billing Disputes</a></li><li><a href="conversion-therapy-record-gaps.html">Conversion / Aversion Therapy: Gaps and Mixed Evidence</a></li><li><a href="mcbride-followup-hunt.html">McBride Follow-up Hunt</a></li><li><a href="lds-healthcare-history-gaps.html">LDS Church Healthcare History: Gaps and Contested Points</a></li><li><a href="intermountain-1975-transfer-hunt.html">Intermountain 1975 Transfer Hunt</a></li><li><a href="word-of-wisdom-vs-nutrition-science.html">Word of Wisdom vs. Nutrition Science</a></li><li><a href="utah-mental-health-data-gaps.html">Mental Health in Utah: Data and Contested Claims</a></li><li><a href="open-records-roadmap.html">Open-Records Roadmap</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>A framework and a faithful study guide</a><ol><li><a href="scaffolding-framework.html">Scaffolding for a Glorious Future: A Framework for Latter-day Saints</a></li><li><a href="faithful-study-guide.html">Questions and Primary Sources: A Faithful Study Guide for Latter-day Saints</a></li></ol></li><li class="toc-group"><a href="scans/index.html"><span class="k">Scans</span>Leaked document scans</a><ol><li><a href="scans/mormongate.html">Mormongate / Hawaii leaked documents (1995–98)</a></li><li><a href="scans/dunn1997.html">Dunn to Ballard, 4 March 1997 (excerpts)</a></li><li><a href="scans/oaks1984.html">1984 Oaks memo: Principles to Govern Possible Public Statement on Legislation Affecting Rights of Homosexuals (7 August 1984)</a></li><li><a href="scans/prop8.html">2008 Proposition 8 local-leader handout</a></li></ol></li><li><a href="https://archive.org/details/Oaks_Criminalize_Homosexuality"><span class="k">Publisher</span>1974 Oaks lecture (Internet Archive)</a></li></ol></nav>
+<main id="main" class="rrec">
+<a class="back" href="index.html">← The Research Record</a><div class="kick">The Research Record</div><h1 class="wake" tabindex="0">Source Verification</h1><p class="rcredit">Research by the author’s research bots, compiled November 28, 2026. This is not the author’s own writing. Quoted wording is taken exactly from the Seed research compilation and the published sources it cites. A Restored or Documented label describes the documents, not doctrine.</p><div class="text"><h1>Source verification: five key LDS documents checked against originals</h1>
+<blockquote>
+<p><strong>On leaked documents in this file.</strong> Quotations and images from internal Church memos and handouts (the 1995–98 Hawaii set, the 4 March 1997 Dunn-to-Ballard memo, the 1984 Oaks memo, and the 2008 Prop 8 handout) are <strong>Leaked; the Church has not authenticated this.</strong></p>
+</blockquote>
+<p><em>Compiled November 28, 2026, about 7:30 PM PT (America/Los_Angeles). Read-only research; nothing was published and no one was contacted.</em></p>
+<p><strong>Bottom line</strong>
+- <strong>Authenticated-quality scans exist and are saved locally</strong> for: the 1984 Oaks memo (#3), the 2008 "Latest Update Prop. 8" handout (#5), and <strong>six</strong> of the 1995–96 Hawaii documents (#1, partial). Every quote we use from those documents matches the scans word for word. The few differences are typos in Prince's transcriptions, and none of them changes the meaning.
+- <strong>No public scan was found</strong> of the 17 Feb 1999 Dunn memo ($400K + $200K), the Jensen 1997 reports (#2), or Oaks's unsigned Hawaii sheet (#4). These still rest on Prince's transcriptions. The originals (photocopies) are almost certainly in the <strong>Gregory A. Prince papers, ACCN 1334, Box 80</strong> (University of Utah Marriott Library, on-site only). Call numbers are below.
+- <strong>Provenance of the Hawaii set (from Prince's own interview, https://mormonstudies.as.virginia.edu/gay-rights-and-mormonism/08-hawaii/):</strong> The Hawaii documents were first published by Fred Karger. A later published account of how the files reached him appears in Gregory Prince’s interview series (linked above); this page does not name the person who provided them. Karger published only selections. The Church has <strong>never confirmed or denied</strong> authenticity (<em>Salt Lake Tribune</em>, Mar 2009: "Church officials declined to discuss the documents or confirm their authenticity").</p>
+<p><strong>Tool limits this pass:</strong> the Wayback Machine (web.archive.org, including the CDX API) was <strong>unreachable</strong> from both the box and the fetch tool (TLS errors and "no stored copy"), so I could not check the archived mormongate.com, the dead Box Turtle Bulletin PDF, or DailyKos images. The University of Utah digital library (collections.lib.utah.edu) returned HTTP 418 (bot block). The Archives West finding aid was readable.</p>
+<p>Reliability scale used: <strong>A</strong> = scan of a document image, consistent letterhead/signature, matches independent reporting; <strong>B</strong> = transcription by a credible researcher, original not seen; <strong>C</strong> = secondhand quote/paraphrase; <strong>NF</strong> = not found.</p>
+<hr>
+<h2>1. Elder Loren C. Dunn's Hawaii memos (1995–98), including 17 Feb 1999</h2>
+<h3>1a. Scans found: six documents (Karger's "Mormongate" release, Mar 2009) — Reliability <strong>A−</strong></h3>
+<ul>
+<li><strong>Where:</strong> https://rightsequalrights.com/mormongate/church-documents/ (Fred Karger's current site; the original 2009 host, mormongate.com, now returns HTTP 500). The image files are <code>https://rightsequalrights.com/wp-content/uploads/2012/09/Document{1,2a,2b,2c,3a,3b,4,5a,5b,6}.gif</code>, 600×749 px. Karger highlighted some passages in yellow.</li>
+<li><strong>Public copy, not hosted here:</strong> the image set is published by Fred Karger at <a href="https://rightsequalrights.com/mormongate/church-documents/">https://rightsequalrights.com/mormongate/church-documents/</a>. This site no longer hosts a local copy of the GIF/PNG set.</li>
+<li><strong>What they are:</strong>
+  | File | Document | Signed? |
+  |---|---|---|
+  | Document1 | Dunn to Neal A. Maxwell, 31 Oct 1995 (Seventy letterhead) | typed name |
+  | Document2a–c | Dunn, "Report to the Public Affairs Committee on Same-Gender Marriage Issue in Hawaii," 21 Nov 1995, 2 pp., plus the HFT Mission Statement | typed name |
+  | Document3a–b | Dunn to Maxwell, 20 Dec 1995, 2 pp. | signed |
+  | Document4 | Dunn to Maxwell, 6 Mar 1996 | signed |
+  | Document5a–b | Dunn to Maxwell, 21 Mar 1996, 2 pp.; cc Dallin H. Oaks, W. Eugene Hansen, Bruce L. Olsen | signed |
+  | Document6 | F. Michael Watson to Maxwell / Public Affairs Committee, 1 Apr 1996 (First Presidency decision of 22 Mar 1996 to release "monies previously budgeted for other purposes" to the coalition "for purposes of media programming and lobbying"); cc James E. Faust, Dunn | initialed |</li>
+<li>In 2009 Karger said there were <strong>11</strong> documents. The other five (5 Jun 1996; 19 Nov 1996 to Henry B. Eyring; 11 Feb 1997 to Hinckley; 4 Mar 1997 to Ballard; 8 Jan 1998 Dunn &amp; Wirthlin to Jensen) are <strong>not</strong> on the current site. They were probably on mormongate.com, but I couldn't check because Wayback was unreachable. The list of 11 is at http://mormon-chronicles.blogspot.com/2009/04/hawaiis-future-today.html.</li>
+</ul>
+<p><strong>Wording check, scan vs our quotes / Prince:</strong>
+- 21 Nov 1995: our "Linda Rosehill only has to report her retainer… it is likely most of the contributions can be kept from disclosure." <strong>Scan:</strong> "Linda Rosehill only has to report her retainer for actual lobbying work and it is likely most of the contributions can be kept from disclosure." The ellipsis is fair. "The coalition plans to work quietly with key groups" <strong>matches</strong>. "articulate middle-age mother who is neither Catholic nor L.D.S." <strong>matches</strong>.
+- 6 Mar 1996: "One reason I wanted us organized in Hawaii the way we are is because President Hinckley wanted it that way. A coalition is hard to attack…" and "The ideas are introduced but the Church is not visible." <strong>Both match.</strong> Prince's minor slips: "about area presidencies and <strong>the</strong> HLM issues" (scan has no "the"); "attacked <strong>the</strong> individuals" (scan: "attacked individuals"); "the church" (scan: "the Church").
+- 21 Mar 1996: "We have shielded previous donors from recognition because of how the funds were used in the preparation of this project, but in the worst case scenario, current donors might be ferreted out" <strong>matches</strong>. Prince typos: "get <strong>them measured</strong> to the floor" (scan: "get <strong>the measure</strong> to the floor"); "4-to-3" (scan: "4 to 3"). The scan adds a closing line Prince omits: "It's a long-shot, but so has been everything accomplished by the coalition up until now."
+- 31 Oct 1995 (Dunn to Maxwell): Prince's errors: "chairman <strong>of</strong> the mainland" (scan: "<strong>on</strong>"); "survey <strong>works</strong>" (scan: "work"); "L.D.S. foundation" (scan: "Foundation"); "1980s" (scan: "1980's"). Caution: a secondary site (todayinmormonhistory.com) says this letter calls for "$500,000" in fundraising. The scan says McNeil Wilson's <em>original proposal</em> was half a million, "redone" to a quarter million, and that $100,000 was needed immediately for the Wirthlin survey. <strong>Don't use the $500,000 fundraising claim.</strong>
+- 20 Dec 1995 (not yet in our files, useful): "In this way, we have distanced the Church from the coalition itself but still have input where necessary through our local source."
+- Our line "communication lines… allow us proper input while at the same time not appearing to dominate the coalition" comes from a <strong>different, later</strong> Dunn document that is not among these scans. It remains <strong>B</strong> (Prince only).</p>
+<h3>1b. 4 Mar 1997 Dunn to M. Russell Ballard ("Elder Oaks was the first to recognize…") — Reliability <strong>B+</strong></h3>
+<ul>
+<li>First leaked as excerpts on DailyKos on 3 Nov 2008 (https://www.dailykos.com/stories/2008/11/3/651188/…). Box Turtle Bulletin then posted the "entire memo" as an 8-page PDF on 15 Nov 2008 (https://www.boxturtlebulletin.com/2008/11/15/6270). <strong>That PDF link is now dead (404).</strong> I couldn't reach the Wayback copy.</li>
+<li>Prince's transcription (https://mormonstudies.as.virginia.edu/gay-rights-and-mormonism/08-hawaii/): "Elder Oaks was the first to recognize that in the political process that in order to win this battle, there may have to be certain legal rights recognized for unmarried people such as hospital visitation so opponents in the legislation will come away with something. This is proving to be the case." Our ellipsis ("first to recognize that... there may have to be") is fair. <strong>Our file calls it "A 1997 Dunn strategy memo." It should be identified as Dunn to Ballard, 4 March 1997.</strong></li>
+</ul>
+<h3>1c. 17 Feb 1999 Dunn to Jensen &amp; Wirthlin, "SGM – Hawaii" ($400K + $200K) — Reliability <strong>B</strong> (no scan found)</h3>
+<ul>
+<li><strong>No public scan or independent transcription found.</strong> It wasn't in the Mormongate set (which ends Jan 1998), Box Turtle Bulletin, WikiLeaks, or any search result.</li>
+<li>Prince's text, verbatim: "Save Traditional Marriage reported receiving $400,000 from the Church of Jesus Christ of Latter-Day Saints, Corporation of the President and $200,000 from the Church's Corporation of the Presiding Bishop.… [The contributions were made on 9/24 ($85,000), 10/1 ($100,000), <strong>19/9</strong> ($215,000) and 10/12 ($200,000 from CPB)]". "19/9" is an evident typo, probably 10/9. The bracketed list may be Prince's summary rather than Dunn's wording. 85+100+215 = 400 and +200 = 600, so the figures add up.</li>
+<li><strong>Independent corroboration of the $600K total (not the split):</strong> <em>Deseret News</em>, 5 Nov 1998 (spokesman Don LeFevre: $1.1M total, $600,000 in Hawaii, per October finance reports) and the <em>Honolulu Star-Bulletin</em>, 5 Nov 1998 (https://archives.starbulletin.com/1998/11/05/news/story4.html). The <strong>$400K/$200K split by corporation rests on Prince alone.</strong> Our inference that the later "$400,000" counts only the Corporation of the President is reasonable but unproven. Karger's FPPC complaint itself says "$400,000."</li>
+<li><strong>Where the original likely is:</strong> Prince papers ACCN 1334, <strong>Box 80, Folder 7</strong> ("SGM Advisory Committee – Memoranda, 1999"). This is inferred from the folder title and not confirmed.</li>
+</ul>
+<h2>2. Elder Marlin K. Jensen's 1997 reports to Area Presidents — Reliability <strong>B</strong> (no scan found)</h2>
+<ul>
+<li><strong>No public scan found.</strong> They don't appear among the Karger, WikiLeaks, Box Turtle, or DailyKos documents. The only public text is Prince's excerpts at https://mormonstudies.as.virginia.edu/gay-rights-and-mormonism/13-hlm-committee-alaska-et-al/ (https://mormonstudies.as.virginia.edu/gay-rights-and-mormonism/13-hlm-committee-alaska-et-al/).</li>
+<li><strong>Exact titles per Prince:</strong></li>
+<li>7 Feb 1997, Jensen to <strong>Domestic</strong> Area Presidents, "Status of Anti-HLM Legislation in Ten Targeted States, February 7, 1997." The search summary lists Nevada, New Mexico, Oregon, Texas, Virginia, Washington, Wyoming, Montana, California and Florida.</li>
+<li>19 Mar 1997, Jensen to Domestic Area Presidents, "<strong>Same-Gender Marriage Legislation</strong>." It says "SUMMARY: 32 States have been active in [19]97…" and "This update was prepared by the Marriage Law Project."</li>
+<li><strong>Corrections to our files (homosexuality-deep-history.md §7.2):</strong>
+  1. Our file gives both reports the "Ten Targeted States" title. <strong>Only the 7 Feb report has that title.</strong>
+  2. "coordinators in place in twenty-one of the remaining twenty-four states" is <strong>not</strong> from a report to Area Presidents. It is from <strong>Jensen to the Public Affairs Committee, "SGM Update," 9 Oct 1997.</strong> The same memo says: "We intend to keep our Church an inconspicuous part of the coalition…" (Vermont).
+  3. "Legislators who were stake presidents": Prince's text shows <strong>one</strong>, Nevada Senator Ray Rawson ("LDS Stake Pres."). Use the singular unless more turn up.</li>
+<li><strong>Where originals likely are:</strong> ACCN 1334, <strong>Box 80, Folders 4–5</strong> (SGM Advisory Committee memoranda, 1997) and <strong>Folder 10</strong> (SGM Advisory Committee reports, 1995–98). Also <strong>Box 74, Folder 4</strong> ("Marriage Law Project," 1997).</li>
+</ul>
+<h2>3. Dallin H. Oaks, "Principles to Govern Possible Public Statement on Legislation Affecting Rights of Homosexuals," 7 Aug 1984 — Reliability <strong>A</strong></h2>
+<ul>
+<li><strong>Scans:</strong></li>
+<li>Mormon Stories PDF, 21 pages, PDF created 29 Jan 2015: https://www.mormonstories.org/wp-content/uploads/2026/09/Principles-To-Govern-Possible-Public-Statement-On-Legislation-Affecting-Rights-Of-Homosexuals-August-7-1984-Dallin-H.-Oaks.pdf (this site no longer hosts a local copy of that PDF or the page renders; use the Mormon Stories link).</li>
+<li>Page-by-page images on the older site http://www.ldspapers.faithweb.com/ (21 pages).</li>
+<li>An earlier Affirmation copy (affirmation.org/pdf/oaks_paper_02.pdf, cited by a 2011 blog) was not checked.</li>
+<li><strong>Archival holdings:</strong></li>
+<li>J. Willard Marriott Digital Library, https://collections.lib.utah.edu/ark:/87278/s68yxv0a. Per the search snippet: collection <strong>Mss D 5, Connell O'Donovan LGBT Utah History Collection</strong>, holding institution <strong>Utah Historical Society</strong>. The page itself blocked me (HTTP 418).</li>
+<li>Also in the <strong>Prince papers, ACCN 1334, Box 79, Folder 16</strong>.</li>
+<li><strong>Wording check (page images viewed): all our quotes match.</strong></li>
+<li>"Skillfully appropriating the rhetoric and tactics of civil rights activists, homosexuals present themselves as an oppressed minority…" (p. 7) ✓</li>
+<li>"take no public position on this subject" and "makes them martyrs and wins them public sympathy" (p. 10) ✓. The 1974 "Popular Myth of the Victimless Crime" lecture is cited for "strong arguments" ✓.</li>
+<li>The job-discrimination recommendation (p. 21, summary item 3) ✓.</li>
+<li>The media/literature/entertainment footnote (p. 16) ✓.</li>
+<li>The "devilish perversion" footnote (p. 18) ✓.</li>
+<li>"One generation of homosexual 'marriages' would depopulate a nation… national suicide." (p. 19) ✓</li>
+<li>"Vigorously oppose the legalization of homosexual marriages." (p. 21) ✓</li>
+<li><strong>Two cautions:</strong></li>
+<li>Our "Homosexuality can be cured" is a truncation. The full Kimball quote on p. 5 is "Homosexuality can be cured if the battle is well organized and pursued vigorously and continuously," which Oaks glosses as referring to the <em>condition</em>.</li>
+<li><strong>"Confidential":</strong> p. 1 has an underlined header word cropped off the top edge. Its shape is consistent with "CONFIDENTIAL" but it can't be read in this scan. Say "internal memo" unless a clean copy shows the marking.</li>
+</ul>
+<h2>4. Oaks's unsigned Hawaii sheet, "Some Thoughts on Domestic Partnership Legislation" (with Oaks to Dunn, 31 Oct 1995) — Reliability <strong>B</strong> (no scan found)</h2>
+<ul>
+<li><strong>No public scan or independent transcription found.</strong> An exact-title web search returned nothing, and it isn't in the Mormongate set. The only text is Prince's, online at https://mormonstudies.as.virginia.edu/gay-rights-and-mormonism/08-hawaii/.</li>
+<li><strong>Wording issues in our files:</strong></li>
+<li>The phrase "without any danger of attribution to me" is in Oaks's <strong>signed cover letter to Dunn</strong>, not in the unsigned sheet. homosexuality-deep-history.md says the paper was "written 'without any danger of attribution to me'," which blurs the two. dallin-oaks-record.md gets it right.</li>
+<li>The sheet says "private <strong>agreements</strong>." Our "private contracts" is a paraphrase, so don't put it in quotes.</li>
+<li>Exact sheet wording per Prince: "If legislation provides for an official registration of domestic partnerships, it would be unacceptable because this would give domestic partnerships a standing and effect equivalent to marriage for many purposes."</li>
+<li>Don't confuse this with <strong>Dunn's</strong> 31 Oct 1995 letter to Maxwell (scanned, Document1). Two different letters share the date.</li>
+<li><strong>Where the original likely is:</strong> ACCN 1334, <strong>Box 80, Folder 1</strong> (SGM Advisory Committee memoranda, 1995). Inferred, not confirmed.</li>
+</ul>
+<h2>5. Leaked "LATEST UPDATE PROP. 8" handout (Ballard, Christofferson, Clayton) — Reliability <strong>A−</strong></h2>
+<ul>
+<li><strong>Scan:</strong> https://file.wikileaks.org/file/lds-proposition8-notes-2008.pdf. It is one page, an image-only PDF (Ghostscript 8.62) created 23 Sep 2008. Prince cites it as "LDS Church Proposition 8 anti-gay campaign notes," WikiLeaks, released September 23, 2008. This site no longer hosts a local copy of that PDF or the PNG renders; use the WikiLeaks file link. The original WikiLeaks wiki page now 404s, but the file is live. Prince also holds a copy: <strong>ACCN 1334, Box 75, Folder 50</strong> ("WikiLeaks.org – Assorted Proposition 8 Materials").</li>
+<li><strong>Exact wording (scan):</strong> "1. Elders Ballard, <strong>Christopherson</strong> &amp; Clayton met last week with leaders of the Coalition for 2 hours. The brethren emphasized that there wasn't much participation from non-LDS people. The work depends on us." <strong>Our quote matches.</strong> Note that "Christopherson" is misspelled in the original; Prince marks it [sic].</li>
+<li><strong>Context worth noting:</strong></li>
+<li>It is an <strong>unsigned, typed local-leader handout with handwritten annotations.</strong> At the bottom someone wrote: "driven by church headquarters through coalition." That is an annotator's note, <strong>not</strong> Church text, so don't quote it as Church wording.</li>
+<li>Other items: 4,000 yard signs; "about 20 people per zip code"; 5 people per polling place; "less than half of our members are registered voters"; ward lists used for voter-registration calls.</li>
+<li>The author and the stake or ward are not identified. The meeting with the three apostles is not dated beyond "last week," which would be around mid-September 2008.</li>
+<li>The Church has not authenticated it.</li>
+</ul>
+<hr>
+<h2>Archive call numbers (Gregory A. Prince papers, ACCN 1334, Special Collections, J. Willard Marriott Library, Univ. of Utah; finding aid https://archiveswest.orbiscascade.org/ark:/80444/xv01675; on-site only, 24-hr notice; the finding aid notes the collection is "primarily reproductions")</h2>
+<ul>
+<li>Box 80, Folders 1–7: "Same Gender Marriage (SGM) Advisory Committee – Memoranda," 1995, 1996 (2–3), 1997 (4–5), 1998 (6), 1999 (7), 2013 (8)</li>
+<li>Box 80, Folder 9: SGM Advisory Committee – Meeting Agendas, 1998–99</li>
+<li>Box 80, Folder 10: SGM Advisory Committee – Reports, 1995–98</li>
+<li>Box 79, Folder 16: Oaks 1984 "Principles…" memorandum</li>
+<li>Box 79, Folder 22: "Our Public Involvement in Campaigns Focusing on Moral Issues: Some Suggested Next Steps" (1998). Not yet in our files; worth requesting.</li>
+<li>Box 79, Folder 21: James E. Faust, "Governing Principles on Church Involvement in Social and Moral Issues," 26 Jun 1997</li>
+<li>Box 72, Folder 36: Hawaii's Future Today (1996–2013); Box 74, Folder 4: Marriage Law Project (1997); Box 74, Folder 37: <em>8: The Mormon Proposition</em>; Box 75, Folder 50: WikiLeaks Prop 8 materials</li>
+<li>Related: Hugo N. Olaiz papers, ACCN 2154 (Prince used Olaiz's research materials)</li>
+</ul>
+<h2>Publishing guidance</h2>
+<ul>
+<li>Safe to quote from scans: the 1984 Oaks memo; the Prop 8 handout (call it a leaked local-leader handout, the Church has not authenticated this); and the 31 Oct 1995, 21 Nov 1995, 20 Dec 1995, 6 Mar 1996 and 21 Mar 1996 Dunn documents plus the 1 Apr 1996 Watson memo. Call them "leaked; the Church has declined to confirm authenticity."</li>
+<li>Cite to Prince only, and say so: the 17 Feb 1999 $400K/$200K split; the Jensen 1997 reports; Oaks's unsigned sheet; later Dunn memos (1997–99).</li>
+<li>Fix in our files: the Jensen report titles and the "twenty-one states" recipient (§2), the "attribution" phrasing (§4), and the "1997 Dunn strategy memo" date and recipient (§1b). Expand the Kimball "can be cured" quote (§3). Don't use the "$500,000 fundraising" claim for 31 Oct 1995 (§1a).</li>
+<li>Next steps if needed: retry Wayback (mormongate.com, 2009–2012, and the Box Turtle PDF <code>btb/wp-content/uploads/2008/11/mormon20anti-gay20game20plan201997-2008.pdf</code>) from a browser; request Box 80 from Marriott Special Collections (needs a human, on-site); get the Hawaii Campaign Spending Commission 1998 filings for Save Traditional Marriage '98 to check the $400K/$200K split independently.</li>
+</ul>
+<hr>
+<h2>6. Follow-up A: Wayback / Box Turtle / Karger documents (checked Nov 28, 2026 PST)</h2>
+<h3>6.1 Recovery routes tried</h3>
+<ul>
+<li><strong>Wayback Machine.</strong> The availability API (<code>https://archive.org/wayback/available?url=...</code>) works from the box. It confirms captures of the Box Turtle Bulletin PDF (<code>boxturtlebulletin.com/btb/wp-content/uploads/2008/11/mormon20anti-gay20game20plan201997-2008.pdf</code>) at 2010-12-07 05:27:20 UTC and 2016-01-31 08:00:07 UTC.</li>
+<li><strong>Blocked or failed.</strong> The box's egress proxy blocks downloads from web.archive.org, wayback.archive.org (including <code>id_</code> URLs), archive.ph and timetravel.mementoweb.org. WebFetch returned "No stored copy". I did not try to get around the block. The live BTB link returns 404.</li>
+<li><strong>Mirror found (the same document).</strong> http://www.echols.info/Mormon%20Anti-Gay%20Game%20Plan%201997-2008.pdf</li>
+<li>The file is 263,969 bytes and 8 pages. It was created Oct 29, 2008, 17:32 PDT, which is before the Nov 3, 2008 DailyKos post. This matches BTB's "PDF: 260KB/8 pages".</li>
+<li>Pages 1–7 are the signed Dunn→Ballard memo. Page 8 is a clipped Honolulu Star-Bulletin "Island Voices" op-ed ("We need same-sex amendment", Debi Hartmann et al.). That op-ed was presumably one of the memo's "Enclosures".</li>
+<li>This site no longer hosts pages 1–7 as images. The combined 8-page PDF is also not hosted here, because page 8 is a copyrighted <em>Honolulu Star-Bulletin</em> clipping. A public copy of the circulating PDF is at <a href="https://www.echols.info/Mormon%20Anti-Gay%20Game%20Plan%201997-2008.pdf">https://www.echols.info/Mormon%20Anti-Gay%20Game%20Plan%201997-2008.pdf</a> (use HTTPS; plain HTTP returned 500 on November 30, 2026). The memo also appears as documents 10a–g in Karger’s set.</li>
+<li><strong>Karger's set (mormongate.com, now rightsequalrights.com).</strong> I found all 11 documents as page GIFs at <code>https://rightsequalrights.com/wp-content/uploads/2012/09/Document{N}.gif</code>, where N is 1, 2a–c, 3a–b, 4, 5a–b, 6, 7a–b, 8a–b, 9a–c, 10a–g and 11. The pages that are not linked from the site came from trying file names. Requests for 7c, 8c, 9d, 10h, 11a and 11b returned 404, so each set is complete.</li>
+<li>This site no longer hosts a local copy under <code>../scans/mormongate/</code>; use Karger’s publication.</li>
+<li>The first 8 sha256 characters of each file are in §6.4.</li>
+</ul>
+<h3>6.2 The six documents left unchecked last time</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Document</th>
+<th>What the scan shows</th>
+<th>Effect on our files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10a–g</td>
+<td><strong>Dunn → M. Russell Ballard, 4 Mar 1997</strong>, "Re: H.L.M. Strategy for California and Hawaii" (CAB 407; cc Oaks, Hales, W. Eugene Hansen, Jensen, Wickman, Wirthlin, Stuart Reid; signed; "Enclosures")</td>
+<td>Two independent copies agree: the echols 2008 PDF and Karger 10a–g. <strong>Reliability is now A−</strong> (leaked; the Church has not authenticated it). The key sentence reads: "Elder Oaks was the first to recognize that in the political process that in order to win this battle, there may have to be certain legal rights recognized for unmarried people such as hospital visitation so opponents in the <strong>legislature</strong> will come away with something. This is proving to be the case."</td>
+<td><strong>Fix:</strong> "legislation" → "legislature" (dallin-oaks-record.md L89 and any copy of it). Prince's transcription also has these typos: "had about 60%" (scan: "at about 60%"); "Lynn Wardell" (scan: "Lynn Wardle"); "not get a General Authority" (scan: "not yet"); "cannot out front" (scan: "in a coalition and not out front"). "two years ago" is corrected by hand to "three" in the scan.</td>
+</tr>
+<tr>
+<td>7a–b</td>
+<td><strong>Dunn → Neal A. Maxwell, 5 Jun 1996</strong> (signed)</td>
+<td>"Jack has been interviewed by the Wall Street Journal and the Salt Lake Tribune keeps wanting to talk to him about coalition financing. Thus far, he has avoided them. We have organized things so the Church contribution was used in an area of coalition activity that does not have to be reported." It also asks: "Does the First Presidency letter preclude use of our chapels in a general drive for voter registration?"</td>
+<td>lgbt-policy-history.md L70 and lgbt-policy-history-deep-dive.md L139 say "[REPORTED — treat as alleged unless the memo is produced]". <strong>The memo is now produced (scan).</strong> Change both to "DOCUMENTED (leaked scan, Karger Doc 7; the Church has not authenticated this)".</td>
+</tr>
+<tr>
+<td>8a–b</td>
+<td><strong>Dunn → Henry B. Eyring, 19 Nov 1996</strong> (CAB 203, signed)</td>
+<td>"I was with Elder Maxwell when President Hinckley told us to go to Hawaii and get the coalition organized and try to head off the legalization of same-gender marriage." / "We have been able to make our input into the coalition by having Don Hallstrom poised in such a way that we can get our message through to the leadership without appearing to dominate." / "...none of us will ever doubt that the hand of the Lord is driving it."</td>
+<td>Usable; the wording agrees with Prince.</td>
+</tr>
+<tr>
+<td>9a–c</td>
+<td><strong>Dunn → Gordon B. Hinckley, 11 Feb 1997</strong> (signed)</td>
+<td>"With regard to H.L.M. in Hawaii and California, we have followed your initial instructions and in Hawaii the coalition has been able to exert great influence without the Church being singled out." / "...some sort of companion civil rights legislation will be passed to bring the Senate on board. The challenge will be to keep the legislature from acknowledging H.L.M. under another name." / A loose California coalition "would lessen the Church's financial involvement."</td>
+<td>Usable; the wording agrees with Prince.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Dunn &amp; Wirthlin → Marlin Jensen, 8 Jan 1998, "SGM – Hawaii"</strong></td>
+<td>Matches Prince's excerpt, including "$50,000 of the already budgeted allowance... The funds are in an account in the Public Affairs Department" and "Covey seminar and dinner netted approximately $45,000."</td>
+<td>Upgrade this document from "Prince only" to "leaked scan".</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>17 Feb 1999 memo ($400K/$200K)</strong></td>
+<td>Not in Karger's set and not found anywhere public.</td>
+<td>It stays <strong>Prince only</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>More lines from 10f–g that may be useful, all verified on the scan:
+- p6: "The Church's input to the coalition is from myself to Don to Jack Hoag... He stays in the background..."
+- p6, on California: "There is consensus that a referendum is the only route." Wirthlin's survey shows "the public image of the Catholic Church higher than our Church. In other words, if we get into this, they are the ones with which to join."
+- p7: Dunn met Bishop Cummins, Chairman of the California Catholic Bishops Conference. "If the right people can be found, we may end up with a coalition who will work in the background assisting other coalitions where we can agree on what they are doing."</p>
+<h3>6.3 Update to §Publishing guidance</h3>
+<ul>
+<li>The following can now be quoted from scans, labeled "leaked; the Church has declined to confirm authenticity":</li>
+<li>the 5 Jun 1996, 19 Nov 1996, 11 Feb 1997 and 4 Mar 1997 Dunn letters</li>
+<li>the 8 Jan 1998 Jensen memo</li>
+<li>These remain Prince only: the 17 Feb 1999 split, the Jensen 1997 reports, Oaks's unsigned sheet and its cover letter, and the 1998–99 memos.</li>
+<li>The "retry Wayback" next step is done.</li>
+</ul>
+<h3>6.4 Scan hashes (first 16 hex characters of sha256)</h3>
+<p>1 <code>642614e283c581a2</code> · 2a <code>968f301e394e6592</code> · 2b <code>13ebc9aa52d991e8</code> · 2c <code>34a6d88f1c108cb8</code> · 3a <code>573a45cee5f04f3f</code> · 3b <code>5c100671a9194d73</code> · 4 <code>799b37773b6c7a54</code> · 5a <code>7e428b0b663edec4</code> · 5b <code>688be4571b31a5af</code> · 6 <code>6e10ce28b8ff2c34</code> · 7a <code>aae051f53a1f497a</code> · 7b <code>00cd2671c96e88de</code> · 8a <code>70ff87fd74d30c6f</code> · 8b <code>85c1a4348ba1c23e</code> · 9a <code>93ba652680bf2647</code> · 9b <code>818e8aad348b9b15</code> · 9c <code>35ca493dbe1f21ff</code> · 10a <code>58adcb6dcac656b4</code> · 10b <code>e6ca93b6f368531a</code> · 10c <code>31b6410e874aa31f</code> · 10d <code>adb1e19438d91364</code> · 10e <code>7b20c9747068f5b6</code> · 10f <code>9884ac8c20b66ae5</code> · 10g <code>44949468fcfbe127</code> · 11 <code>7ad6c69a811193b3</code></p>
+<hr>
+<h2>7. Follow-up B: fact-check of dallin-oaks-record.md (Nov 28, 2026 PST)</h2>
+<p><strong>Method.</strong> A script pulled all 151 quoted passages from the file. It split them at ellipses and brackets and searched for each piece in local copies of the primary sources. It then checked the key passages again against live primary pages (newsroom, churchofjesuschrist.org GC, speeches.byuh.edu, byui.edu, speeches.byu.edu, KUTV, the Trib archive) and against scans (1974 lecture, 1984 memo, 1995–98 Dunn letters).
+- 143 of 151 matched word for word. The rest are covered below.
+- Curly and straight apostrophes caused some false misses; I checked each of those by hand.</p>
+<p><strong>dallin-oaks-record.md was NOT edited.</strong> The fixes below are listed for someone to apply.</p>
+<h3>7.1 Fixes needed (misquoted, cut short, out of context or misattributed)</h3>
+<ol>
+<li><strong>L36, 1974 lecture.</strong>
+   - <strong>What's wrong:</strong> the speaker is misattributed, and the quote is not transcribed in full.
+   - <strong>Who said it:</strong> not a "Missouri commentator". The original says: "A Missouri judge recently applied that principle in explaining why he supported the proposed Missouri Criminal Code..."
+   - <strong>Oaks's lead-in:</strong> "Similarly, I contend that the law will be discredited if it attempts to decriminalize conduct condemned under collective morality."
+   - <strong>The judge's words,</strong> as quoted by Oaks: "Rightly or wrongly, most Missourians today regard homosexuality as immoral; if the law fails to support that notion, disrespect for law and a general loosening of the bonds of society must follow.... [A] majority of the people in Missouri still regard homosexuality as disgusting, degrading, degenerate and a threat to society. Whether this is rational or not, so long as the feeling persists the majority will insist that its condemnation be reflected in a positive manner in the criminal code even if it is unenforceable."
+   - <strong>Source:</strong> scan pp. 11–12 of https://archive.org/details/Oaks_Criminalize_Homosexuality, linked at the Internet Archive (the lecture is © 1974 Brigham Young University Press and is not hosted in this package): https://archive.org/details/Oaks_Criminalize_Homosexuality.
+   - "With approval" is fair, because Oaks uses the judge to illustrate his own claim. The "transcribe from the scan" caveat can now be removed.</li>
+<li><strong>L33–34, 1974 lecture.</strong>
+   - The quote matches the scan word for word. The scan's passage begins "First, I believe in retaining criminal penalties...". Change the tag to DOCUMENTED (scan).
+   - The title page says the lecture was "prepared for the Commissioner's Lecture Series, Church Educational System, and delivered at Brigham Young University and the LDS Institute of Religion at the University of Utah", © 1974 BYU Press.
+   - A later review of the title-page OCR found a "BRIGHAM YOUNG UNIVERSITY LAW LIBRARY" stamp and a received date of October 11, 1976. The earlier note of a handwritten owner's name rather than a library stamp was not confirmed. <strong>Still unverified:</strong> the reprint in the <em>Law Alumni Journal</em> (Summer 1975). The lecture is © 1974 Brigham Young University Press; this package does not host the PDF. See https://archive.org/details/Oaks_Criminalize_Homosexuality.</li>
+<li><strong>L23, "Satan 'seeks to... distort marriage... confuse gender'".</strong>
+   - <strong>What's wrong:</strong> this is a reordered composite that no talk contains.
+   - <strong>What 2018 says:</strong> "He also seeks to confuse gender, to distort marriage, and to discourage childbearing." (Oct 2018, "Truth and the Plan", https://www.churchofjesuschrist.org/study/general-conference/2018/10/truth-and-the-plan)
+   - <strong>What 2022 says:</strong> "seeks to oppose progress toward exaltation by distorting marriage, discouraging childbearing, or confusing gender." (Apr 2022, https://www.churchofjesuschrist.org/study/general-conference/2022/04/51oaks)
+   - <strong>Fix:</strong> quote one of the two exactly.</li>
+<li><strong>L89, Dunn → Ballard.</strong> Change "opponents in the legislation" to "opponents in the <strong>legislature</strong>". Change the source note to: "leaked scan, two independent copies (echols.info 2008 PDF; Karger Doc 10a–g); reliability A−". See §6.2.</li>
+<li><strong>L229, "in 1975 he said he 'wouldn't be surprised'".</strong>
+   - <strong>What's wrong:</strong> this is the <em>Tribune</em>'s paraphrase in reported speech, not Oaks's words.
+   - Watkins (Yale L.J. 2025, n.311, citing Moes): the Tribune "reported that he 'personally didn't know of any incidents but he wouldn't be surprised.'"
+   - <strong>Fix:</strong> "the Tribune reported that he 'personally didn't know of any incidents but he wouldn't be surprised.'"</li>
+<li><strong>L25 / L147–149 / L224 / L235, apologies.</strong>
+   - <strong>What's wrong:</strong> context is missing.
+   - On Trib Talk, Oaks explained what he meant: "That's what I meant by saying, 'We don't seek apology.' We think that the best way to solve these problems is not a formal statement of words that an apology consists of, but talking about principles and goodwill among contending viewpoints." (https://outofobscurity.org/2016/03/31/transcript-of-january-2015-trib-talk-with-elders-oaks-and-christofferson/; it is a fan transcript, so keep it REPORTED.)
+   - The Trib Talk quote on L149 itself matches that transcript.
+   - The <em>Tribune</em> quote on L148 matches https://archive.sltrib.com/article.php?id=2108746&amp;itype=CMSID. The datePublished is 2015-01-30, and the article refers to remarks made "Tuesday" (Jan 27). In it, Oaks answers a question about apologizing "for past language on homosexuality".</li>
+<li><strong>2006 interview (§5): context notes.</strong>
+   - All attributions are correct, checked against the speaker labels on the live newsroom transcript.
+   - "Yes, homosexual feelings are controllable" is Oaks's answer to the question "So you are saying that homosexual feelings are controllable?"
+   - The pre-earth line and "not stuck with it forever" are Wickman's, and the file has them correctly.
+   - <strong>Context to add:</strong><ul>
+<li>"you're still my son... we will always try to help you" comes after his warning: "I urge you not to embark on that path... it may drag you down so far that you can't come back."</li>
+<li>The "don't expect to stay overnight" counsel is the more permissive option ("I can also imagine some circumstances in which it might be possible to say..."). It follows his default answer: "in most circumstances... 'Please don't do that.'"</li>
+<li>"Total paralysis" and "coup de grace" are fair in context.</li>
+<li>https://newsroom.churchofjesuschrist.org/article/interview-oaks-wickman-same-gender-attraction</li>
+</ul>
+</li>
+<li><strong>Jan 27, 2015 news conference.</strong>
+   - The label "on the treatment of religious people who backed Prop 8" is too narrow.
+   - Oaks's passage is about religious people generally being "intimidated, retaliated against, forced from employment... because they have raised their voice in the public square, donated to a cause or participated in an election." His examples were an Olympic gymnast who supported Prop 8 and a corporate CEO.
+   - Attributions are correct: "We call on...", "every bit as wrong" and "great ironies" are Oaks's; "lesbian couple" is Holland's.</li>
+<li><strong>2009 BYU-Idaho (L21, L231).</strong>
+   - "Backlash" is broader than what he said. His comparison was to "these incidents of 'violence and intimidation'": vandalism of church buildings, firings, boycotts and retaliation against donors. He said they "in their effect" were "like the well-known and widely condemned voter-intimidation of blacks in the South."
+   - The L124 quote itself is exact.
+   - https://www.byui.edu/speeches/dallin-h-oaks/religious-freedom</li>
+<li><strong>1995 Ensign, "Some kinds of feelings seem to be inborn" (L105, L214).</strong><ul>
+<li>The quote is exact, but it is cut before the qualification that follows: "...All of us have some feelings we did not choose, but the gospel of Jesus Christ teaches us that we still have the power to resist and reform our feelings."</li>
+<li>Add that qualification wherever this line is offered as a softening.</li>
+<li>https://www.churchofjesuschrist.org/study/ensign/1995/10/same-gender-attraction</li>
+</ul>
+</li>
+<li><strong>L22, Respect for Marriage Act (minor).</strong> The Nov 2022 support came in an institutional Church statement, made while Oaks was First Counselor. His own documented statement is the Feb 11, 2023 Chicago remarks (L194–195, verified). Suggested wording: "the Church backed the RMA in 2022; Oaks defended that in Feb 2023."</li>
+<li><strong>UVA 2021 Q&amp;A (§5).</strong><ul>
+<li>"When I became president of BYU..." matches the Trib's reporting.</li>
+<li>The "audience of Latter-day Saints / don't judge a private sermon" quote matches the video and podcast transcripts, but the file shortens it. Fuller wording: "Bear in mind that my audience there was an audience of Latter-day Saints. I have different possibilities when I teach people who follow Latter-day Saint doctrine than I have when I speak as a representative of the church... I understand better the situation of the church in relating to society now than I did then... Don't judge a public, or don't judge a private sermon by public issues."</li>
+<li>Keep it REPORTED, since it comes from an auto-transcript (YouTube 5F92V-P9msQ).</li>
+</ul>
+</li>
+</ol>
+<h3>7.2 Verified word for word against primary sources (no change needed)</h3>
+<ul>
+<li>2006 newsroom interview (all Oaks lines).</li>
+<li>1984 memo (scan).</li>
+<li>Oct 31, 1995 cover letter "attribution" sentence. The file already places it correctly; it remains Prince only.</li>
+<li>1986 CBS remarks, via Ensign 1995.</li>
+<li>"Marriage is not doctrinal therapy", from <em>Church News</em>, Feb 14, 1987, as quoted by Prince and the Encyclopedia of Mormonism. It has not been seen in the original.</li>
+<li>Ensign Oct 1995: "gay bashing", HIV/AIDS, "I was born that way", which is correctly flagged as a quote from his own 1987–88 BYU talk, and the gambling/alcohol/"hot temper" analogies.</li>
+<li>BYU-I 2009.</li>
+<li>Jan 2015 newsroom.</li>
+<li>BYU 2014/2017 "musket fire".</li>
+<li>GC 2014, 2017 (Proclamation "revelatory process"), 2018, Apr 2019 (35oaks), 2022.</li>
+<li>Apr 2019 policy-reversal newsroom.</li>
+<li>KUTV 2016, "Nobody is sadder...".</li>
+<li>BYU-Hawaii 2019. It matches speeches.byuh.edu; the original is a bulleted list introduced by "Along with these challenges—and caused by them—we are confronted by...".</li>
+<li>2021 "come to understand better the distress" and "I deeply regret...".</li>
+<li>Feb 2023 RMA remarks.</li>
+<li>Watkins/Yale L.J. quotes: "walk down the street..." (still only via Watkins; the <em>Corvallis Gazette-Times</em> of Oct 23, 1979 was not obtained), the Chipman facts and the BYUPD material.</li>
+<li>1979 <em>Daily Universe</em> (Sept 18, 1979, pp. 1 and 3, https://archive.org/details/dailyuniverse3312asso): "especially watchful," "We will continue to enforce that law by strictly legal means," "not out to persecute homosexuals, but to eliminate the overt expression of that behavior," and "engaging in an overt form of religious discrimination." The last of these was said about church–state objections to BYU police powers under House Bill 80, not about critics of gay surveillance. Checked against the page-image crops in the Nov 30 follow-up.</li>
+<li>"Cut that out right now": UPI, "Brigham Young U. Admits Stakeouts on Homosexuals," <em>New York Times</em>, Sept 27, 1979, p. A16. These are a BYU spokesman's (Paul Richards) account, not Oaks's own words. Also quoted by Prince.</li>
+<li>Prince-quoted 1975 "Two influences we wish to exclude..." Prince quotes it in two versions: "security force is concerned" and, via Ben Williams, "security forces are concerned".</li>
+<li>Status claims: Oaks was named 18th President on Oct 14, 2025, succeeding Russell M. Nelson, "who passed away September 27, 2025", age 93 at the time (https://newsroom.churchofjesuschrist.org/article/president-oaks-new-first-presidency). He was born Aug 12, 1932, so he was 94 at Oct 2026 conference. This is consistent.</li>
+</ul>
+<h3>7.3 Still unverified (originals not obtained, so keep the REPORTED tags)</h3>
+<ul>
+<li>The 1975 <em>Advocate</em> (June 18, p.15) and Garry J. Moes / <em>Salt Lake Tribune</em> (Mar 22, 1975, p. A-10) items. No scan was obtained. Three consistent transcriptions now exist (Prince, Watkins, and Ben Williams). Utah Digital Newspapers (newspapers.lib.utah.edu) still blocks automated access with HTTP 418.</li>
+<li>The 1979 <em>Corvallis Gazette-Times</em> "walk down the street" quote (Oct 23, 1979) is still not obtained. <em>(Update, 30 Nov 2026: the other 1979 items are no longer unverified. The Daily Universe of Sept 18, 1979, pp. 1 and 3, documents "especially watchful" and "overt form of religious discrimination." "Cut that out right now" is documented as a spokesman's account in the NYT/UPI of Sept 27, 1979, p. A16. The Nephi Times-News and S. Idaho Press are later wire copies of that Daily Universe interview. See §7.2 above.)</em></li>
+<li>BYU Board of Trustees minutes, May 2, 1973: upgraded from "Prince only" to <strong>two independent transcriptions; page images reportedly on connellodonovan.com, not viewed</strong>. See §8.4.</li>
+<li>The "Payne Papers" letter.</li>
+<li>The Oct 31, 1995 letters Oaks→Wardle and Oaks→Dunn, and the unsigned "Some Thoughts" sheet: Prince only, no scan.</li>
+<li>The "BYU Law Library" provenance and the 1975 <em>Law Alumni Journal</em> reprint of the 1974 lecture.</li>
+<li>Kendall Wilcox and the other anonymous-source quotes in Prince (for example "wanted to paint a bright line"). They are accurately quoted from Prince but cannot be checked further.</li>
+</ul>
+<h2>8. Follow-up C: the BYU Board minutes (Nov 30, 2026 PST)</h2>
+<h3>8.4 BYU Board minutes, the Payne letter, the 1995 Oaks letters, the unsigned sheet</h3>
+<ul>
+<li><strong>Board minutes, May 2, 1973:</strong></li>
+<li>A second, independent transcription is at the B. H. Roberts Foundation, a faithful-leaning site not affiliated with the Church: https://bhroberts.org/records/05Wo5I-0mN6l6/byu_board_of_trustees_minutes_refer_to_a_1969_policy_to_not_admit_homosexual_students_to_byu_unless_approved_by_gas</li>
+<li>It matches Prince word for word on "no known overt homosexuals were to be enrolled or permitted to remain at BYU as students or employees" and on the two exemptions.</li>
+<li>Its source link is Connell O'Donovan's page (https://web.archive.org/web/20210707173728/www.connellodonovan.com/board1973.html).</li>
+<li><strong>Board minutes, Dec 6, 1972:</strong></li>
+<li>O'Donovan's page (http://www.connellodonovan.com/board1972.html) is titled "BYU Board of Trustees Minutes, December 6, 1972" and links "Page One / Page Two", which look like page images.</li>
+<li><strong>Lead:</strong> a reader can probably view scans of both the 1972 and 1973 minutes there. Those page images were not viewed for this compilation.</li>
+<li><strong>BYU's own records:</strong> the BYU archive's "Office of the President records on administration, 1972–1974" (UA 1085) are "Restricted. Closed for 70 years from the end date of the administration" (https://archives.lib.byu.edu/repositories/byu-archives/archival_objects/5a40ba22c5f0df8190de1ab34c933800). The originals cannot be seen before about 2050.</li>
+<li><strong>Tag:</strong> upgrade from "Prince only" to "two independent transcriptions; page images reportedly on connellodonovan.com, not viewed".</li>
+<li><strong>Payne Papers letter</strong> (Oaks to Holland, Nov 9, 1978, "let this matter drop"): Prince only. No public scan found.</li>
+<li><strong>The Oct 31, 1995 letters</strong> (Oaks to Wardle, Oaks to Dunn) <strong>and the unsigned sheet</strong> "Some Thoughts on Domestic Partnership Legislation": no public copy anywhere. They are not in Karger's 11 documents. Karger's Doc 1, the same-day Dunn→Maxwell letter, is a different document. They stay Prince only, reliability B.</li>
+</ul></div><nav class="more" aria-label="The Research Record"><div class="k">The Research Record</div><p><a href="index.html">All 34 reports</a> · <a href="scans/index.html">Scans</a> · <a href="../record.html">The Record Through Time</a></p></nav>
+<a class="totop-inline" href="#main">Back to top ↑</a>
+</main>
+</div>
+<footer class="foot"><svg viewBox="0 0 40 40" class="fmark" aria-hidden="true"><polygon points="20,4 34,28 6,28" fill="none" stroke="#d9b25f"/><polygon points="20,36 34,12 6,12" fill="none" stroke="#d9b25f"/></svg><p><strong>This is a personal record. It is not affiliated with, endorsed by, or an official publication of any church or organization.</strong></p><p>Assembled November 2026.</p></footer>
+<a id="toTop" class="totop" href="#main" aria-label="Back to top">↑</a>
+<script>
+(function(){
+ var mb=document.querySelector('.mbar');function mh(){if(mb)document.documentElement.style.setProperty('--mbar-h',mb.getBoundingClientRect().height+'px');}mh();window.addEventListener('resize',mh);
+ var btn=document.getElementById('tocBtn'),toc=document.getElementById('toc');
+ function close(){toc.classList.remove('open');document.documentElement.classList.remove('toc-lock');btn.setAttribute('aria-expanded','false');}
+ btn.addEventListener('click',function(){if(window.innerWidth>=1000){var f=toc.querySelector('a.active')||toc.querySelector('a');toc.scrollTop=0;if(f)f.focus();return;}var o=toc.classList.toggle('open');document.documentElement.classList.toggle('toc-lock',o);if(o)toc.scrollTop=0;btn.setAttribute('aria-expanded',o?'true':'false');});
+ toc.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ var top=document.getElementById('toTop');
+ window.addEventListener('scroll',function(){top.classList.toggle('show',window.scrollY>700);},{passive:true});
+ var links={};toc.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+ if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){for(var k in links)links[k].classList.remove('active');var a=links[en.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+ document.querySelectorAll('section.layer').forEach(function(s){io.observe(s);});
+ }
+ var fi=document.getElementById('fImg'),fs=document.getElementById('fSeed'),cnt=document.getElementById('fCount');
+ if(fi&&fs){
+ var rows=[].slice.call(document.querySelectorAll('#visTable tbody tr'));
+ function apply(){var a=fi.value,b=fs.value,n=0;rows.forEach(function(r){var ok=(a==='all'||r.dataset.img.split(' ').indexOf(a)>-1)&&(b==='all'||r.dataset.seed.split(' ').indexOf(b)>-1);r.hidden=!ok;if(ok)n++;});cnt.textContent=n+' of '+rows.length+' visions shown';}
+ fi.addEventListener('change',apply);fs.addEventListener('change',apply);apply();
+ }
+})();
+
+/* the author's images: click or tap to enlarge */
+(function(){
+ var btns = document.querySelectorAll('.seed-img-btn');
+ if (!btns.length) return;
+ var lb = document.createElement('div');
+ lb.className = 'lb'; lb.hidden = true;
+ lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged image');
+ lb.innerHTML = '<button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p>';
+ document.body.appendChild(lb);
+ var big = lb.querySelector('img'), cap = lb.querySelector('p'), x = lb.querySelector('.lb-x'), last = null;
+ function close(){ lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+ btns.forEach(function(b){
+ b.addEventListener('click', function(){
+ var im = b.querySelector('img'), fc = b.parentNode.querySelector('figcaption');
+ big.src = im.src; big.alt = im.alt;
+ cap.textContent = fc ? fc.lastChild.textContent : '';
+ last = b; lb.hidden = false; document.body.style.overflow = 'hidden'; x.focus();
+ });
+ });
+ lb.addEventListener('click', function(e){ if (e.target !== big) close(); });
+ document.addEventListener('keydown', function(e){ if (!lb.hidden && e.key === 'Escape') close(); });
+})();
+
+
+// Top-bar buttons: gold glow on touch (iOS does not always apply :active)
+(function(){
+ document.querySelectorAll('.mbar button, .mbar .mbtn').forEach(function(el){
+ var t;
+ function on(){ el.classList.remove('glow'); void el.offsetWidth; el.classList.add('glow'); clearTimeout(t); t = setTimeout(function(){ el.classList.remove('glow'); }, 1400); }
+ el.addEventListener('touchstart', on, {passive:true});
+ el.addEventListener('pointerdown', on);
+ });
+})();
+
+// Article titles: wake with light on touch
+(function(){
+ document.querySelectorAll('.art-card,.trk,.pl-head').forEach(function(card){
+ var w = card.querySelector('.wake'); if (!w) return; var t;
+ function on(){ w.classList.remove('woke'); void w.offsetWidth; w.classList.add('woke'); clearTimeout(t); t = setTimeout(function(){ w.classList.remove('woke'); }, 2200); }
+ card.addEventListener('touchstart', on, {passive:true}); card.addEventListener('pointerdown', on);
+ });
+})();
+
+// Music: tapping a track plays it in the playlist player
+(function(){
+ var fr = document.getElementById('plframe'); if (!fr) return;
+ document.querySelectorAll('.trk').forEach(function(a){
+ a.addEventListener('click', function(e){
+ e.preventDefault();
+ document.querySelectorAll('.trk.on').forEach(function(x){ x.classList.remove('on'); x.removeAttribute('aria-current'); });
+ a.classList.add('on'); a.setAttribute('aria-current','true');
+ fr.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.vid + '?autoplay=1';
+ document.getElementById('plplayer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
+ });
+ });
+})();
+
+</script>
+</body>
+</html>

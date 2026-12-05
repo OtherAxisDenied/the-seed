@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hexagram Wheel · Mandalas · THE SEED</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Hexagram Wheel — an interactive mandala from THE SEED. Tap to cycle colour palettes.">
+<style>:root{--bg:#070609;--bg2:#0e0c12;--panel:#121017;--line:#2a2531;--ink:#e9e1cf;--mute:#a79f92;--gold:#d9b25f;--gold2:#f0d48d;--teal:#2fb8ac;--mag:#c4307f;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#1b1422 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#0c1716 0,transparent 45%);background-attachment:fixed;color:var(--ink);font:16px/1.5 var(--sans);-webkit-text-size-adjust:100%}
+html,body{height:100%;overflow:hidden}
+a{color:var(--gold2);text-decoration:none}a:hover{color:#fff}
+.play-back{position:fixed;top:max(10px,env(safe-area-inset-top));left:14px;z-index:10;color:var(--gold);letter-spacing:.16em;font-size:.8rem;text-transform:uppercase;padding:6px 2px;text-shadow:0 0 10px rgba(217,178,95,.45)}
+.play-back:hover,.play-back:focus-visible{color:var(--gold2)}
+.play-stage{position:relative;min-height:100vh;min-height:100dvh;min-height:100svh;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden;padding:56px 12px 80px}
+.halo{position:relative;width:min(92vw, calc(100svh - 140px), 820px);max-width:100%;margin:0;aspect-ratio:1}
+.halo .motif,.spinslow,.eyes{width:100%;height:auto;display:block;margin:0}
+.spinslow{position:relative;z-index:2;aspect-ratio:1;transform-origin:50% 50%;will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%;touch-action:manipulation}
+.spinslow:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.halo .motif{position:relative;z-index:2}
+.lux{position:absolute;left:50%;top:50%;width:300%;height:300%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+ --lux-a:255, 214, 130;--lux-b:217, 178, 95;--lux-c:255, 220, 150;--lux-d:255, 232, 176;--lux-e:240, 212, 141;--lux-f:255, 226, 160;--lux-g:255, 246, 214;--lux-teal:47, 184, 172;--lux-mag:196, 48, 127;--lux-fog1:120, 130, 150;--lux-fog2:140, 150, 165}
+/* Streamers restored from the Nov 28 2026 hero (counter-rotating conic
+   ray fields + drifting fog), made more complex (t162u): four ray
+   fields of different fold counts, widths and speeds, plus a fine hairline
+   shimmer. All are HTML layers centred on the halo (50%/50%), never SVG
+   groups, so there is no off-centre pivot. t217u: no animated blur; palette
+   tints are baked into --lux-* variables, not a live CSS filter. */
+.lux span{position:absolute;inset:0;border-radius:50%}
+.lux .gold{inset:30%;background:radial-gradient(circle,rgba(var(--lux-a),.55) 0%,rgba(var(--lux-b),.28) 28%,rgba(var(--lux-b),.08) 55%,transparent 72%);opacity:.35;animation:luxReveal 5.7s cubic-bezier(.7,0,.22,1) both,luxBreathe 7s ease-in-out 5.7s infinite}
+.lux .rays{inset:4%;background:repeating-conic-gradient(from 0deg,rgba(var(--lux-c),.16) 0deg 3deg,transparent 3deg 14deg,rgba(var(--lux-c),.08) 14deg 16deg,transparent 16deg 27deg);
+ -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 30%,transparent 66%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 30%,transparent 66%);
+ opacity:0;animation:luxRays 5.7s cubic-bezier(.7,0,.22,1) both,luxTurn 120s linear infinite;will-change:transform}
+.lux .r2{background:repeating-conic-gradient(from 7deg,rgba(var(--lux-d),.13) 0deg 1.6deg,transparent 1.6deg 9deg,rgba(var(--lux-e),.07) 9deg 12deg,transparent 12deg 20deg);
+ animation:luxRays2 5.7s cubic-bezier(.7,0,.22,1) both,luxTurnB 180s linear infinite,luxShimmer 9s ease-in-out 5.7s infinite;will-change:transform}
+/* added: long 12-fold soft beams reaching furthest out */
+.lux .rays::before{content:"";position:absolute;inset:-8%;border-radius:50%;
+ background:repeating-conic-gradient(from 15deg,rgba(var(--lux-f),.14) 0deg 6deg,transparent 6deg 30deg);
+ -webkit-mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.55) 34%,transparent 74%);mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.55) 34%,transparent 74%);
+ animation:luxTurnB 240s linear infinite}
+/* added: 72-fold hairline needles, short, fast-ish shimmer */
+.lux .rays::after{content:"";position:absolute;inset:10%;border-radius:50%;
+ background:repeating-conic-gradient(from 2deg,rgba(var(--lux-g),.2) 0deg .35deg,transparent .35deg 5deg);
+ -webkit-mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.45) 24%,transparent 52%);mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.45) 24%,transparent 52%);
+ animation:luxTurn 300s linear infinite,luxShimmer 5s ease-in-out infinite}
+/* added: 24-fold mid streamers with a teal–magenta tint between the gold */
+.lux .r2::before{content:"";position:absolute;inset:8%;border-radius:50%;
+ background:repeating-conic-gradient(from 3.75deg,rgba(var(--lux-teal),.08) 0deg 2.4deg,transparent 2.4deg 7.5deg,rgba(var(--lux-mag),.07) 7.5deg 10deg,transparent 10deg 15deg);
+ -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.4) 30%,transparent 62%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.4) 30%,transparent 62%);
+ animation:luxTurn 150s linear infinite}
+.lux .fog{filter:none}
+.lux .f1{inset:16% 6% 28% 8%;background:radial-gradient(ellipse at 40% 50%,rgba(var(--lux-fog1),.2),transparent 70%);animation:fogA 26s ease-in-out infinite alternate}
+.lux .f2{inset:32% 10% 12% 18%;background:radial-gradient(ellipse at 60% 50%,rgba(var(--lux-fog2),.16),transparent 68%);animation:fogB 32s ease-in-out infinite alternate;z-index:3;opacity:.7}
+/* fine 120-fold sweep kept from the current build */
+.lux::after{content:"";position:absolute;inset:22%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,220,150,.14) 0deg 3deg,transparent 3deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 18%,#000 28%,#000 58%,transparent 72%);
+  mask:radial-gradient(circle,transparent 18%,#000 28%,#000 58%,transparent 72%);
+  opacity:.45;animation:luxTurn 120s linear infinite}
+@keyframes luxReveal{0%{opacity:.25;transform:scale(.85)}70%{opacity:.6}100%{opacity:1;transform:scale(1)}}
+@keyframes luxBreathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.06)}}
+@keyframes luxRays{0%{opacity:0}100%{opacity:.9}}
+@keyframes luxRays2{0%{opacity:0}100%{opacity:.6}}
+@keyframes luxTurn{to{transform:rotate(360deg)}}
+@keyframes luxTurnB{to{transform:rotate(-360deg)}}
+@keyframes luxShimmer{0%,100%{opacity:.6}50%{opacity:.3}}
+@keyframes fogA{from{transform:translate(-6%,2%)}to{transform:translate(7%,-3%)}}
+@keyframes fogB{from{transform:translate(6%,-2%)}to{transform:translate(-8%,3%)}}
+
+.spinslow .eyes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.halo.js-spin .motif,.halo.js-spin .spinslow{animation:none}
+.halo.js-fx .motif,.halo.js-fx .lux{transition:none}
+.motif .eh{transform-box:view-box;transform-origin:center;animation:ehTurn 150s linear infinite}
+@keyframes ehTurn{to{transform:rotate(-720deg)}}
+.play-meta{position:fixed;left:0;right:0;bottom:0;z-index:8;text-align:center;pointer-events:none;
+  padding:0 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(7,6,9,.72) 55%)}
+.play-meta h1{font-family:var(--serif);font-weight:400;letter-spacing:.2em;font-size:clamp(.85rem,3.4vw,1.15rem);color:var(--gold2);margin:0;text-shadow:0 0 18px rgba(217,178,95,.4);padding-left:.2em}
+.play-meta .by{color:var(--mute);font-size:.78rem;letter-spacing:.08em;margin:.15rem 0 0}
+.play-meta .cap{color:#ddd4c2;font-family:var(--serif);font-size:.9rem;margin:.25rem auto 0;max-width:36rem}
+.play-meta .hint{color:var(--gold);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin:.4rem 0 .15rem;opacity:.8}
+@media (prefers-reduced-motion:reduce){
+  .lux span,.lux span::before,.lux span::after,.lux::after{animation:none!important}.lux .gold{opacity:1}.lux .rays{opacity:.8}.lux .r2{opacity:.5}
+  .motif .eh{animation:none}
+  .spinslow{will-change:auto}
+}
+
+/* Meditation palettes (t150u / t154u): inverse filter so runes and the 12-star
+   ring keep their own colours when a palette is applied. No visible picker. */
+.motif,.halo .lux{--pal-hue:0deg;--pal-sat:1;--pal-sat-inv:1}
+/* Do not put a CSS filter on any node inside the motif SVG: even an
+   identity hue-rotate, combined with the rayfield's SVG rotate, made a
+   compositor flare (dark hole + spikes) on the ring (t155u). Palette
+   shifts use an SVG feHueRotate on .pal-shift instead. */
+.rayfield .ray-bloom{animation:rayShimmer 6s ease-in-out infinite}
+@keyframes rayShimmer{0%,100%{opacity:.45}50%{opacity:.92}}
+@media (prefers-reduced-motion:reduce){.rayfield .ray-bloom{animation:none}}
+</style>
+</head>
+<body>
+<a class="play-back" href="../#mandalas">← Mandalas</a>
+<div class="play-stage">
+<div class="halo"><div class="lux" aria-hidden="true"><span class="fog f1"></span><span class="rays"></span><span class="rays r2"></span><span class="gold"></span><span class="fog f2"></span></div>
+<div class="spinslow" id="mandalaPlay" role="button" tabindex="0" aria-pressed="false" data-spin="groups" data-eyes="false" aria-label="Tap to cycle the logo’s colour palette"><svg class="motif" xmlns="http://www.w3.org/2000/svg" id="hexagram-wheel" viewBox="-500 -500 1000 1000" role="img" aria-label="Hexagram Wheel"><style>
+#hexagram-wheel text{font-family:"Noto Serif CJK TC","Noto Serif CJK SC","Songti TC","PMingLiU","SimSun",serif;fill:#141210}
+</style><defs/><g id="hexagram-wheel-art"><g id="hexagram-wheel-layers"><circle r="490" fill="#f3eee2" class="c-white"/><circle r="205" fill="#050302" class="c-black"/><g id="hexagram-wheel-hexagrams"><g class="cell" data-kw="1"><g><path class="cellbg c-white" d="M0 -488A488 488 0 0 1 47.83 -485.65L38.72 -393.1A395 395 0 0 0 0 -395Z" fill="#f3eee2"/><g transform="rotate(2.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">乾</text></g></g></g><g class="cell" data-kw="44"><g><path class="cellbg c-white" d="M47.83 -485.65A488 488 0 0 1 95.2 -478.62L77.06 -387.41A395 395 0 0 0 38.72 -393.1Z" fill="#f3eee2"/><g transform="rotate(8.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">姤</text></g></g></g><g class="cell" data-kw="13"><g><path class="cellbg c-white" d="M95.2 -478.62A488 488 0 0 1 141.66 -466.99L114.66 -377.99A395 395 0 0 0 77.06 -387.41Z" fill="#f3eee2"/><g transform="rotate(14.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">同</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">人</text></g></g></g><g class="cell" data-kw="33"><g><path class="cellbg c-white" d="M141.66 -466.99A488 488 0 0 1 186.75 -450.85L151.16 -364.93A395 395 0 0 0 114.66 -377.99Z" fill="#f3eee2"/><g transform="rotate(19.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">遯</text></g></g></g><g class="cell" data-kw="10"><g><path class="cellbg c-white" d="M186.75 -450.85A488 488 0 0 1 230.04 -430.38L186.2 -348.36A395 395 0 0 0 151.16 -364.93Z" fill="#f3eee2"/><g transform="rotate(25.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">履</text></g></g></g><g class="cell" data-kw="6"><g><path class="cellbg c-white" d="M230.04 -430.38A488 488 0 0 1 271.12 -405.76L219.45 -328.43A395 395 0 0 0 186.2 -348.36Z" fill="#f3eee2"/><g transform="rotate(30.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">訟</text></g></g></g><g class="cell" data-kw="25"><g><path class="cellbg c-white" d="M271.12 -405.76A488 488 0 0 1 309.58 -377.23L250.59 -305.34A395 395 0 0 0 219.45 -328.43Z" fill="#f3eee2"/><g transform="rotate(36.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">无</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">妄</text></g></g></g><g class="cell" data-kw="12"><g><path class="cellbg c-white" d="M309.58 -377.23A488 488 0 0 1 345.07 -345.07L279.31 -279.31A395 395 0 0 0 250.59 -305.34Z" fill="#f3eee2"/><g transform="rotate(42.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">否</text></g></g></g><g class="cell" data-kw="9"><g><path class="cellbg c-white" d="M345.07 -345.07A488 488 0 0 1 377.23 -309.58L305.34 -250.59A395 395 0 0 0 279.31 -279.31Z" fill="#f3eee2"/><g transform="rotate(47.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">小</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">畜</text></g></g></g><g class="cell" data-kw="57"><g><path class="cellbg c-white" d="M377.23 -309.58A488 488 0 0 1 405.76 -271.12L328.43 -219.45A395 395 0 0 0 305.34 -250.59Z" fill="#f3eee2"/><g transform="rotate(53.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">巽</text></g></g></g><g class="cell" data-kw="37"><g><path class="cellbg c-white" d="M405.76 -271.12A488 488 0 0 1 430.38 -230.04L348.36 -186.2A395 395 0 0 0 328.43 -219.45Z" fill="#f3eee2"/><g transform="rotate(59.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">家</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">人</text></g></g></g><g class="cell" data-kw="53"><g><path class="cellbg c-white" d="M430.38 -230.04A488 488 0 0 1 450.85 -186.75L364.93 -151.16A395 395 0 0 0 348.36 -186.2Z" fill="#b8b2a6"/><g transform="rotate(64.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">漸</text></g></g></g><g class="cell" data-kw="61"><g><path class="cellbg c-white" d="M450.85 -186.75A488 488 0 0 1 466.99 -141.66L377.99 -114.66A395 395 0 0 0 364.93 -151.16Z" fill="#f3eee2"/><g transform="rotate(70.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">中</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">孚</text></g></g></g><g class="cell" data-kw="59"><g><path class="cellbg c-white" d="M466.99 -141.66A488 488 0 0 1 478.62 -95.2L387.41 -77.06A395 395 0 0 0 377.99 -114.66Z" fill="#f3eee2"/><g transform="rotate(75.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">渙</text></g></g></g><g class="cell" data-kw="42"><g><path class="cellbg c-white" d="M478.62 -95.2A488 488 0 0 1 485.65 -47.83L393.1 -38.72A395 395 0 0 0 387.41 -77.06Z" fill="#f3eee2"/><g transform="rotate(81.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">益</text></g></g></g><g class="cell" data-kw="20"><g><path class="cellbg c-white" d="M485.65 -47.83A488 488 0 0 1 488 0L395 0A395 395 0 0 0 393.1 -38.72Z" fill="#f3eee2"/><g transform="rotate(87.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">觀</text></g></g></g><g class="cell" data-kw="14"><g><path class="cellbg c-white" d="M488 0A488 488 0 0 1 485.65 47.83L393.1 38.72A395 395 0 0 0 395 0Z" fill="#f3eee2"/><g transform="rotate(92.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">大</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">有</text></g></g></g><g class="cell" data-kw="50"><g><path class="cellbg c-white" d="M485.65 47.83A488 488 0 0 1 478.62 95.2L387.41 77.06A395 395 0 0 0 393.1 38.72Z" fill="#f3eee2"/><g transform="rotate(98.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">鼎</text></g></g></g><g class="cell" data-kw="30"><g><path class="cellbg c-white" d="M478.62 95.2A488 488 0 0 1 466.99 141.66L377.99 114.66A395 395 0 0 0 387.41 77.06Z" fill="#f3eee2"/><g transform="rotate(104.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">離</text></g></g></g><g class="cell" data-kw="56"><g><path class="cellbg c-white" d="M466.99 141.66A488 488 0 0 1 450.85 186.75L364.93 151.16A395 395 0 0 0 377.99 114.66Z" fill="#f3eee2"/><g transform="rotate(109.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">旅</text></g></g></g><g class="cell" data-kw="38"><g><path class="cellbg c-white" d="M450.85 186.75A488 488 0 0 1 430.38 230.04L348.36 186.2A395 395 0 0 0 364.93 151.16Z" fill="#f3eee2"/><g transform="rotate(115.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">睽</text></g></g></g><g class="cell" data-kw="64"><g><path class="cellbg c-white" d="M430.38 230.04A488 488 0 0 1 405.76 271.12L328.43 219.45A395 395 0 0 0 348.36 186.2Z" fill="#f3eee2"/><g transform="rotate(120.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">未</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">濟</text></g></g></g><g class="cell" data-kw="21"><g><path class="cellbg c-white" d="M405.76 271.12A488 488 0 0 1 377.23 309.58L305.34 250.59A395 395 0 0 0 328.43 219.45Z" fill="#f3eee2"/><g transform="rotate(126.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">噬</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">嗑</text></g></g></g><g class="cell" data-kw="35"><g><path class="cellbg c-white" d="M377.23 309.58A488 488 0 0 1 345.07 345.07L279.31 279.31A395 395 0 0 0 305.34 250.59Z" fill="#f3eee2"/><g transform="rotate(132.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">晉</text></g></g></g><g class="cell" data-kw="26"><g><path class="cellbg c-white" d="M345.07 345.07A488 488 0 0 1 309.58 377.23L250.59 305.34A395 395 0 0 0 279.31 279.31Z" fill="#f3eee2"/><g transform="rotate(137.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">大</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">畜</text></g></g></g><g class="cell" data-kw="18"><g><path class="cellbg c-white" d="M309.58 377.23A488 488 0 0 1 271.12 405.76L219.45 328.43A395 395 0 0 0 250.59 305.34Z" fill="#f3eee2"/><g transform="rotate(143.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">蠱</text></g></g></g><g class="cell" data-kw="22"><g><path class="cellbg c-white" d="M271.12 405.76A488 488 0 0 1 230.04 430.38L186.2 348.36A395 395 0 0 0 219.45 328.43Z" fill="#f3eee2"/><g transform="rotate(149.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">賁</text></g></g></g><g class="cell" data-kw="52"><g><path class="cellbg c-white" d="M230.04 430.38A488 488 0 0 1 186.75 450.85L151.16 364.93A395 395 0 0 0 186.2 348.36Z" fill="#f3eee2"/><g transform="rotate(154.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">艮</text></g></g></g><g class="cell" data-kw="41"><g><path class="cellbg c-white" d="M186.75 450.85A488 488 0 0 1 141.66 466.99L114.66 377.99A395 395 0 0 0 151.16 364.93Z" fill="#f3eee2"/><g transform="rotate(160.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">損</text></g></g></g><g class="cell" data-kw="4"><g><path class="cellbg c-white" d="M141.66 466.99A488 488 0 0 1 95.2 478.62L77.06 387.41A395 395 0 0 0 114.66 377.99Z" fill="#f3eee2"/><g transform="rotate(165.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">蒙</text></g></g></g><g class="cell" data-kw="27"><g><path class="cellbg c-white" d="M95.2 478.62A488 488 0 0 1 47.83 485.65L38.72 393.1A395 395 0 0 0 77.06 387.41Z" fill="#f3eee2"/><g transform="rotate(171.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">頤</text></g></g></g><g class="cell" data-kw="23"><g><path class="cellbg c-white" d="M47.83 485.65A488 488 0 0 1 0 488L0 395A395 395 0 0 0 38.72 393.1Z" fill="#f3eee2"/><g transform="rotate(177.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="28" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">剝</text></g></g></g><g class="cell" data-kw="43"><g><path class="cellbg c-white" d="M0 488A488 488 0 0 1 -47.83 485.65L-38.72 393.1A395 395 0 0 0 0 395Z" fill="#f3eee2"/><g transform="rotate(182.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">夬</text></g></g></g><g class="cell" data-kw="28"><g><path class="cellbg c-white" d="M-47.83 485.65A488 488 0 0 1 -95.2 478.62L-77.06 387.41A395 395 0 0 0 -38.72 393.1Z" fill="#f3eee2"/><g transform="rotate(188.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">大</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">過</text></g></g></g><g class="cell" data-kw="49"><g><path class="cellbg c-white" d="M-95.2 478.62A488 488 0 0 1 -141.66 466.99L-114.66 377.99A395 395 0 0 0 -77.06 387.41Z" fill="#f3eee2"/><g transform="rotate(194.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">革</text></g></g></g><g class="cell" data-kw="31"><g><path class="cellbg c-white" d="M-141.66 466.99A488 488 0 0 1 -186.75 450.85L-151.16 364.93A395 395 0 0 0 -114.66 377.99Z" fill="#f3eee2"/><g transform="rotate(199.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">咸</text></g></g></g><g class="cell" data-kw="58"><g><path class="cellbg c-white" d="M-186.75 450.85A488 488 0 0 1 -230.04 430.38L-186.2 348.36A395 395 0 0 0 -151.16 364.93Z" fill="#f3eee2"/><g transform="rotate(205.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">兌</text></g></g></g><g class="cell" data-kw="47"><g><path class="cellbg c-white" d="M-230.04 430.38A488 488 0 0 1 -271.12 405.76L-219.45 328.43A395 395 0 0 0 -186.2 348.36Z" fill="#f3eee2"/><g transform="rotate(210.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">困</text></g></g></g><g class="cell" data-kw="17"><g><path class="cellbg c-white" d="M-271.12 405.76A488 488 0 0 1 -309.58 377.23L-250.59 305.34A395 395 0 0 0 -219.45 328.43Z" fill="#f3eee2"/><g transform="rotate(216.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">隨</text></g></g></g><g class="cell" data-kw="45"><g><path class="cellbg c-white" d="M-309.58 377.23A488 488 0 0 1 -345.07 345.07L-279.31 279.31A395 395 0 0 0 -250.59 305.34Z" fill="#f3eee2"/><g transform="rotate(222.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">萃</text></g></g></g><g class="cell" data-kw="5"><g><path class="cellbg c-white" d="M-345.07 345.07A488 488 0 0 1 -377.23 309.58L-305.34 250.59A395 395 0 0 0 -279.31 279.31Z" fill="#f3eee2"/><g transform="rotate(227.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">需</text></g></g></g><g class="cell" data-kw="48"><g><path class="cellbg c-white" d="M-377.23 309.58A488 488 0 0 1 -405.76 271.12L-328.43 219.45A395 395 0 0 0 -305.34 250.59Z" fill="#f3eee2"/><g transform="rotate(233.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">井</text></g></g></g><g class="cell" data-kw="63"><g><path class="cellbg c-white" d="M-405.76 271.12A488 488 0 0 1 -430.38 230.04L-348.36 186.2A395 395 0 0 0 -328.43 219.45Z" fill="#f3eee2"/><g transform="rotate(239.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">既</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">濟</text></g></g></g><g class="cell" data-kw="39"><g><path class="cellbg c-white" d="M-430.38 230.04A488 488 0 0 1 -450.85 186.75L-364.93 151.16A395 395 0 0 0 -348.36 186.2Z" fill="#f3eee2"/><g transform="rotate(244.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">蹇</text></g></g></g><g class="cell" data-kw="60"><g><path class="cellbg c-white" d="M-450.85 186.75A488 488 0 0 1 -466.99 141.66L-377.99 114.66A395 395 0 0 0 -364.93 151.16Z" fill="#f3eee2"/><g transform="rotate(250.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">節</text></g></g></g><g class="cell" data-kw="29"><g><path class="cellbg c-white" d="M-466.99 141.66A488 488 0 0 1 -478.62 95.2L-387.41 77.06A395 395 0 0 0 -377.99 114.66Z" fill="#f3eee2"/><g transform="rotate(255.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">坎</text></g></g></g><g class="cell" data-kw="3"><g><path class="cellbg c-white" d="M-478.62 95.2A488 488 0 0 1 -485.65 47.83L-393.1 38.72A395 395 0 0 0 -387.41 77.06Z" fill="#f3eee2"/><g transform="rotate(261.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">屯</text></g></g></g><g class="cell" data-kw="8"><g><path class="cellbg c-white" d="M-485.65 47.83A488 488 0 0 1 -488 0L-395 0A395 395 0 0 0 -393.1 38.72Z" fill="#f3eee2"/><g transform="rotate(267.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">比</text></g></g></g><g class="cell" data-kw="34"><g><path class="cellbg c-white" d="M-488 0A488 488 0 0 1 -485.65 -47.83L-393.1 -38.72A395 395 0 0 0 -395 0Z" fill="#f3eee2"/><g transform="rotate(272.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">大</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">壯</text></g></g></g><g class="cell" data-kw="32"><g><path class="cellbg c-white" d="M-485.65 -47.83A488 488 0 0 1 -478.62 -95.2L-387.41 -77.06A395 395 0 0 0 -393.1 -38.72Z" fill="#f3eee2"/><g transform="rotate(278.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">恆</text></g></g></g><g class="cell" data-kw="55"><g><path class="cellbg c-white" d="M-478.62 -95.2A488 488 0 0 1 -466.99 -141.66L-377.99 -114.66A395 395 0 0 0 -387.41 -77.06Z" fill="#f3eee2"/><g transform="rotate(284.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">豐</text></g></g></g><g class="cell" data-kw="62"><g><path class="cellbg c-white" d="M-466.99 -141.66A488 488 0 0 1 -450.85 -186.75L-364.93 -151.16A395 395 0 0 0 -377.99 -114.66Z" fill="#f3eee2"/><g transform="rotate(289.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">小</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">過</text></g></g></g><g class="cell" data-kw="54"><g><path class="cellbg c-white" d="M-450.85 -186.75A488 488 0 0 1 -430.38 -230.04L-348.36 -186.2A395 395 0 0 0 -364.93 -151.16Z" fill="#f3eee2"/><g transform="rotate(295.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">歸</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">妹</text></g></g></g><g class="cell" data-kw="40"><g><path class="cellbg c-white" d="M-430.38 -230.04A488 488 0 0 1 -405.76 -271.12L-328.43 -219.45A395 395 0 0 0 -348.36 -186.2Z" fill="#f3eee2"/><g transform="rotate(300.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">解</text></g></g></g><g class="cell" data-kw="51"><g><path class="cellbg c-white" d="M-405.76 -271.12A488 488 0 0 1 -377.23 -309.58L-305.34 -250.59A395 395 0 0 0 -328.43 -219.45Z" fill="#f3eee2"/><g transform="rotate(306.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">震</text></g></g></g><g class="cell" data-kw="16"><g><path class="cellbg c-white" d="M-377.23 -309.58A488 488 0 0 1 -345.07 -345.07L-279.31 -279.31A395 395 0 0 0 -305.34 -250.59Z" fill="#f3eee2"/><g transform="rotate(312.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">豫</text></g></g></g><g class="cell" data-kw="11"><g><path class="cellbg c-white" d="M-345.07 -345.07A488 488 0 0 1 -309.58 -377.23L-250.59 -305.34A395 395 0 0 0 -279.31 -279.31Z" fill="#f3eee2"/><g transform="rotate(317.81)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">泰</text></g></g></g><g class="cell" data-kw="46"><g><path class="cellbg c-white" d="M-309.58 -377.23A488 488 0 0 1 -271.12 -405.76L-219.45 -328.43A395 395 0 0 0 -250.59 -305.34Z" fill="#f3eee2"/><g transform="rotate(323.44)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">升</text></g></g></g><g class="cell" data-kw="36"><g><path class="cellbg c-white" d="M-271.12 -405.76A488 488 0 0 1 -230.04 -430.38L-186.2 -348.36A395 395 0 0 0 -219.45 -328.43Z" fill="#f3eee2"/><g transform="rotate(329.06)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-418" font-size="12.5" text-anchor="middle" dominant-baseline="central">明</text><text y="-404" font-size="12.5" text-anchor="middle" dominant-baseline="central">夷</text></g></g></g><g class="cell" data-kw="15"><g><path class="cellbg c-white" d="M-230.04 -430.38A488 488 0 0 1 -186.75 -450.85L-151.16 -364.93A395 395 0 0 0 -186.2 -348.36Z" fill="#f3eee2"/><g transform="rotate(334.69)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">謙</text></g></g></g><g class="cell" data-kw="19"><g><path class="cellbg c-white" d="M-186.75 -450.85A488 488 0 0 1 -141.66 -466.99L-114.66 -377.99A395 395 0 0 0 -151.16 -364.93Z" fill="#f3eee2"/><g transform="rotate(340.31)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">臨</text></g></g></g><g class="cell" data-kw="7"><g><path class="cellbg c-white" d="M-141.66 -466.99A488 488 0 0 1 -95.2 -478.62L-77.06 -387.41A395 395 0 0 0 -114.66 -377.99Z" fill="#f3eee2"/><g transform="rotate(345.94)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">師</text></g></g></g><g class="cell" data-kw="24"><g><path class="cellbg c-white" d="M-95.2 -478.62A488 488 0 0 1 -47.83 -485.65L-38.72 -393.1A395 395 0 0 0 -77.06 -387.41Z" fill="#f3eee2"/><g transform="rotate(351.56)"><rect x="-14" y="-439.3" width="28" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">復</text></g></g></g><g class="cell" data-kw="2"><g><path class="cellbg c-white" d="M-47.83 -485.65A488 488 0 0 1 0 -488L0 -395A395 395 0 0 0 -38.72 -393.1Z" fill="#f3eee2"/><g transform="rotate(357.19)"><rect x="-14" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-439.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-447.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-455.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-463.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-471.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="-14" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><rect x="2.5" y="-479.3" width="11.5" height="4.6" fill="#141210" class="c-gray"/><text y="-411" font-size="17" text-anchor="middle" dominant-baseline="central">坤</text></g></g></g><path d="M0 -395L0 -488M38.72 -393.1L47.83 -485.65M77.06 -387.41L95.2 -478.62M114.66 -377.99L141.66 -466.99M151.16 -364.93L186.75 -450.85M186.2 -348.36L230.04 -430.38M219.45 -328.43L271.12 -405.76M250.59 -305.34L309.58 -377.23M279.31 -279.31L345.07 -345.07M305.34 -250.59L377.23 -309.58M328.43 -219.45L405.76 -271.12M348.36 -186.2L430.38 -230.04M364.93 -151.16L450.85 -186.75M377.99 -114.66L466.99 -141.66M387.41 -77.06L478.62 -95.2M393.1 -38.72L485.65 -47.83M395 0L488 0M393.1 38.72L485.65 47.83M387.41 77.06L478.62 95.2M377.99 114.66L466.99 141.66M364.93 151.16L450.85 186.75M348.36 186.2L430.38 230.04M328.43 219.45L405.76 271.12M305.34 250.59L377.23 309.58M279.31 279.31L345.07 345.07M250.59 305.34L309.58 377.23M219.45 328.43L271.12 405.76M186.2 348.36L230.04 430.38M151.16 364.93L186.75 450.85M114.66 377.99L141.66 466.99M77.06 387.41L95.2 478.62M38.72 393.1L47.83 485.65M0 395L0 488M-38.72 393.1L-47.83 485.65M-77.06 387.41L-95.2 478.62M-114.66 377.99L-141.66 466.99M-151.16 364.93L-186.75 450.85M-186.2 348.36L-230.04 430.38M-219.45 328.43L-271.12 405.76M-250.59 305.34L-309.58 377.23M-279.31 279.31L-345.07 345.07M-305.34 250.59L-377.23 309.58M-328.43 219.45L-405.76 271.12M-348.36 186.2L-430.38 230.04M-364.93 151.16L-450.85 186.75M-377.99 114.66L-466.99 141.66M-387.41 77.06L-478.62 95.2M-393.1 38.72L-485.65 47.83M-395 0L-488 0M-393.1 -38.72L-485.65 -47.83M-387.41 -77.06L-478.62 -95.2M-377.99 -114.66L-466.99 -141.66M-364.93 -151.16L-450.85 -186.75M-348.36 -186.2L-430.38 -230.04M-328.43 -219.45L-405.76 -271.12M-305.34 -250.59L-377.23 -309.58M-279.31 -279.31L-345.07 -345.07M-250.59 -305.34L-309.58 -377.23M-219.45 -328.43L-271.12 -405.76M-186.2 -348.36L-230.04 -430.38M-151.16 -364.93L-186.75 -450.85M-114.66 -377.99L-141.66 -466.99M-77.06 -387.41L-95.2 -478.62M-38.72 -393.1L-47.83 -485.65" stroke="#141210" stroke-width="1.2" fill="none" class="o-gray"/><circle r="488" fill="none" stroke="#141210" stroke-width="2.2" class="o-gray"/><circle r="430" fill="none" stroke="#141210" stroke-width="1.2" class="o-gray"/><circle r="395" fill="none" stroke="#141210" stroke-width="1.8" class="o-gray"/></g><g id="hexagram-wheel-jiazi" class="arms"><g transform="rotate(3)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">甲</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">子</text></g><g transform="rotate(9)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">乙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">丑</text></g><g transform="rotate(15)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">寅</text></g><g transform="rotate(21)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丁</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">卯</text></g><g transform="rotate(27)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">戊</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">辰</text></g><g transform="rotate(33)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">己</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">巳</text></g><g transform="rotate(39)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">庚</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">午</text></g><g transform="rotate(45)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">辛</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">未</text></g><g transform="rotate(51)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">壬</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">申</text></g><g transform="rotate(57)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">癸</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">酉</text></g><g transform="rotate(63)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">甲</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">戌</text></g><g transform="rotate(69)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">乙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">亥</text></g><g transform="rotate(75)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">子</text></g><g transform="rotate(81)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丁</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">丑</text></g><g transform="rotate(87)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">戊</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">寅</text></g><g transform="rotate(93)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">己</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">卯</text></g><g transform="rotate(99)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">庚</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">辰</text></g><g transform="rotate(105)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">辛</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">巳</text></g><g transform="rotate(111)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">壬</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">午</text></g><g transform="rotate(117)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">癸</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">未</text></g><g transform="rotate(123)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">甲</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">申</text></g><g transform="rotate(129)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">乙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">酉</text></g><g transform="rotate(135)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">戌</text></g><g transform="rotate(141)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丁</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">亥</text></g><g transform="rotate(147)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">戊</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">子</text></g><g transform="rotate(153)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">己</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">丑</text></g><g transform="rotate(159)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">庚</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">寅</text></g><g transform="rotate(165)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">辛</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">卯</text></g><g transform="rotate(171)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">壬</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">辰</text></g><g transform="rotate(177)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">癸</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">巳</text></g><g transform="rotate(183)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">甲</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">午</text></g><g transform="rotate(189)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">乙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">未</text></g><g transform="rotate(195)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">申</text></g><g transform="rotate(201)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丁</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">酉</text></g><g transform="rotate(207)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">戊</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">戌</text></g><g transform="rotate(213)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">己</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">亥</text></g><g transform="rotate(219)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">庚</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">子</text></g><g transform="rotate(225)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">辛</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">丑</text></g><g transform="rotate(231)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">壬</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">寅</text></g><g transform="rotate(237)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">癸</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">卯</text></g><g transform="rotate(243)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">甲</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">辰</text></g><g transform="rotate(249)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">乙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">巳</text></g><g transform="rotate(255)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">午</text></g><g transform="rotate(261)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丁</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">未</text></g><g transform="rotate(267)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">戊</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">申</text></g><g transform="rotate(273)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">己</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">酉</text></g><g transform="rotate(279)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">庚</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">戌</text></g><g transform="rotate(285)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">辛</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">亥</text></g><g transform="rotate(291)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">壬</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">子</text></g><g transform="rotate(297)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">癸</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">丑</text></g><g transform="rotate(303)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">甲</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">寅</text></g><g transform="rotate(309)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">乙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">卯</text></g><g transform="rotate(315)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丙</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">辰</text></g><g transform="rotate(321)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">丁</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">巳</text></g><g transform="rotate(327)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">戊</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">午</text></g><g transform="rotate(333)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">己</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">未</text></g><g transform="rotate(339)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">庚</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">申</text></g><g transform="rotate(345)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">辛</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">酉</text></g><g transform="rotate(351)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">壬</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">戌</text></g><g transform="rotate(357)"><text y="-380" font-size="15" text-anchor="middle" dominant-baseline="central">癸</text><text y="-361" font-size="15" text-anchor="middle" dominant-baseline="central">亥</text></g><path d="M0 -348L0 -395M36.38 -346.09L41.29 -392.84M72.35 -340.4L82.13 -386.37M107.54 -330.97L122.06 -375.67M141.54 -317.91L160.66 -360.85M174 -301.38L197.5 -342.08M204.55 -281.54L232.18 -319.56M232.86 -258.61L264.31 -293.54M258.61 -232.86L293.54 -264.31M281.54 -204.55L319.56 -232.18M301.38 -174L342.08 -197.5M317.91 -141.54L360.85 -160.66M330.97 -107.54L375.67 -122.06M340.4 -72.35L386.37 -82.13M346.09 -36.38L392.84 -41.29M348 0L395 0M346.09 36.38L392.84 41.29M340.4 72.35L386.37 82.13M330.97 107.54L375.67 122.06M317.91 141.54L360.85 160.66M301.38 174L342.08 197.5M281.54 204.55L319.56 232.18M258.61 232.86L293.54 264.31M232.86 258.61L264.31 293.54M204.55 281.54L232.18 319.56M174 301.38L197.5 342.08M141.54 317.91L160.66 360.85M107.54 330.97L122.06 375.67M72.35 340.4L82.13 386.37M36.38 346.09L41.29 392.84M0 348L0 395M-36.38 346.09L-41.29 392.84M-72.35 340.4L-82.13 386.37M-107.54 330.97L-122.06 375.67M-141.54 317.91L-160.66 360.85M-174 301.38L-197.5 342.08M-204.55 281.54L-232.18 319.56M-232.86 258.61L-264.31 293.54M-258.61 232.86L-293.54 264.31M-281.54 204.55L-319.56 232.18M-301.38 174L-342.08 197.5M-317.91 141.54L-360.85 160.66M-330.97 107.54L-375.67 122.06M-340.4 72.35L-386.37 82.13M-346.09 36.38L-392.84 41.29M-348 0L-395 0M-346.09 -36.38L-392.84 -41.29M-340.4 -72.35L-386.37 -82.13M-330.97 -107.54L-375.67 -122.06M-317.91 -141.54L-360.85 -160.66M-301.38 -174L-342.08 -197.5M-281.54 -204.55L-319.56 -232.18M-258.61 -232.86L-293.54 -264.31M-232.86 -258.61L-264.31 -293.54M-204.55 -281.54L-232.18 -319.56M-174 -301.38L-197.5 -342.08M-141.54 -317.91L-160.66 -360.85M-107.54 -330.97L-122.06 -375.67M-72.35 -340.4L-82.13 -386.37M-36.38 -346.09L-41.29 -392.84" stroke="#141210" stroke-width="1.2" fill="none" class="o-gray"/><circle r="348" fill="none" stroke="#141210" stroke-width="1.8" class="o-gray"/></g><g id="hexagram-wheel-mountains"><g class="glyph" transform="rotate(7.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">乾</text></g></g><g class="glyph" transform="rotate(22.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">艮</text></g></g><g class="glyph" transform="rotate(37.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">巳</text></g></g><g class="glyph" transform="rotate(52.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">丙</text></g></g><g class="glyph" transform="rotate(67.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">午</text></g></g><g class="glyph" transform="rotate(82.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">丁</text></g></g><g class="glyph" transform="rotate(97.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">未</text></g></g><g class="glyph" transform="rotate(112.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">坤</text></g></g><g class="glyph" transform="rotate(127.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">申</text></g></g><g class="glyph" transform="rotate(142.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">庚</text></g></g><g class="glyph" transform="rotate(157.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">酉</text></g></g><g class="glyph" transform="rotate(172.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">辛</text></g></g><g class="glyph" transform="rotate(187.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">戌</text></g></g><g class="glyph" transform="rotate(202.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">亥</text></g></g><g class="glyph" transform="rotate(217.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">壬</text></g></g><g class="glyph" transform="rotate(232.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">子</text></g></g><g class="glyph" transform="rotate(247.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">癸</text></g></g><g class="glyph" transform="rotate(262.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">丑</text></g></g><g class="glyph" transform="rotate(277.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">寅</text></g></g><g class="glyph" transform="rotate(292.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">甲</text></g></g><g class="glyph" transform="rotate(307.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">卯</text></g></g><g class="glyph" transform="rotate(322.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">乙</text></g></g><g class="glyph" transform="rotate(337.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">辰</text></g></g><g class="glyph" transform="rotate(352.5) translate(0 -322)"><g><text font-size="24" text-anchor="middle" dominant-baseline="central">巽</text></g></g><path d="M0 -298L0 -348M77.13 -287.85L90.07 -336.14M149 -258.08L174 -301.38M210.72 -210.72L246.07 -246.07M258.08 -149L301.38 -174M287.85 -77.13L336.14 -90.07M298 0L348 0M287.85 77.13L336.14 90.07M258.08 149L301.38 174M210.72 210.72L246.07 246.07M149 258.08L174 301.38M77.13 287.85L90.07 336.14M0 298L0 348M-77.13 287.85L-90.07 336.14M-149 258.08L-174 301.38M-210.72 210.72L-246.07 246.07M-258.08 149L-301.38 174M-287.85 77.13L-336.14 90.07M-298 0L-348 0M-287.85 -77.13L-336.14 -90.07M-258.08 -149L-301.38 -174M-210.72 -210.72L-246.07 -246.07M-149 -258.08L-174 -301.38M-77.13 -287.85L-90.07 -336.14" stroke="#141210" stroke-width="1.2" fill="none" class="o-gray"/><circle r="298" fill="none" stroke="#141210" stroke-width="1.8" class="o-gray"/></g><g id="hexagram-wheel-trigrams" class="core"><g class="glyph" transform="rotate(0) translate(0 -266)"><g><rect x="-20" y="11" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="40" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(45) translate(0 -266)"><g><rect x="-20" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="40" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(90) translate(0 -266)"><g><rect x="-20" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-13" width="16" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(135) translate(0 -266)"><g><rect x="-20" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="40" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(180) translate(0 -266)"><g><rect x="-20" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="11" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-13" width="16" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(225) translate(0 -266)"><g><rect x="-20" y="11" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-13" width="16" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(270) translate(0 -266)"><g><rect x="-20" y="11" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-1" width="16" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="40" height="6" fill="#141210" class="c-gray"/></g></g><g class="glyph" transform="rotate(315) translate(0 -266)"><g><rect x="-20" y="11" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-1" width="40" height="6" fill="#141210" class="c-gray"/><rect x="-20" y="-13" width="16" height="6" fill="#141210" class="c-gray"/><rect x="4" y="-13" width="16" height="6" fill="#141210" class="c-gray"/></g></g><path d="M90.31 -218.04L114.04 -275.32M218.04 -90.31L275.32 -114.04M218.04 90.31L275.32 114.04M90.31 218.04L114.04 275.32M-90.31 218.04L-114.04 275.32M-218.04 90.31L-275.32 114.04M-218.04 -90.31L-275.32 -114.04M-90.31 -218.04L-114.04 -275.32" stroke="#141210" stroke-width="1.2" fill="none" class="o-gray"/><circle r="236" fill="none" stroke="#141210" stroke-width="1.8" class="o-gray"/></g><g id="hexagram-wheel-dots"><circle cx="0" cy="-221" r="3.2" fill="#141210" class="c-gray"/><circle cx="21.66" cy="-219.94" r="1.6" fill="#141210" class="c-gray"/><circle cx="43.11" cy="-216.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="64.15" cy="-211.48" r="1.6" fill="#141210" class="c-gray"/><circle cx="84.57" cy="-204.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="104.18" cy="-194.9" r="1.6" fill="#141210" class="c-gray"/><circle cx="122.78" cy="-183.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="140.2" cy="-170.84" r="1.6" fill="#141210" class="c-gray"/><circle cx="156.27" cy="-156.27" r="3.2" fill="#141210" class="c-gray"/><circle cx="170.84" cy="-140.2" r="1.6" fill="#141210" class="c-gray"/><circle cx="183.75" cy="-122.78" r="1.6" fill="#141210" class="c-gray"/><circle cx="194.9" cy="-104.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="204.18" cy="-84.57" r="1.6" fill="#141210" class="c-gray"/><circle cx="211.48" cy="-64.15" r="1.6" fill="#141210" class="c-gray"/><circle cx="216.75" cy="-43.11" r="1.6" fill="#141210" class="c-gray"/><circle cx="219.94" cy="-21.66" r="1.6" fill="#141210" class="c-gray"/><circle cx="221" cy="0" r="3.2" fill="#141210" class="c-gray"/><circle cx="219.94" cy="21.66" r="1.6" fill="#141210" class="c-gray"/><circle cx="216.75" cy="43.11" r="1.6" fill="#141210" class="c-gray"/><circle cx="211.48" cy="64.15" r="1.6" fill="#141210" class="c-gray"/><circle cx="204.18" cy="84.57" r="1.6" fill="#141210" class="c-gray"/><circle cx="194.9" cy="104.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="183.75" cy="122.78" r="1.6" fill="#141210" class="c-gray"/><circle cx="170.84" cy="140.2" r="1.6" fill="#141210" class="c-gray"/><circle cx="156.27" cy="156.27" r="3.2" fill="#141210" class="c-gray"/><circle cx="140.2" cy="170.84" r="1.6" fill="#141210" class="c-gray"/><circle cx="122.78" cy="183.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="104.18" cy="194.9" r="1.6" fill="#141210" class="c-gray"/><circle cx="84.57" cy="204.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="64.15" cy="211.48" r="1.6" fill="#141210" class="c-gray"/><circle cx="43.11" cy="216.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="21.66" cy="219.94" r="1.6" fill="#141210" class="c-gray"/><circle cx="0" cy="221" r="3.2" fill="#141210" class="c-gray"/><circle cx="-21.66" cy="219.94" r="1.6" fill="#141210" class="c-gray"/><circle cx="-43.11" cy="216.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="-64.15" cy="211.48" r="1.6" fill="#141210" class="c-gray"/><circle cx="-84.57" cy="204.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="-104.18" cy="194.9" r="1.6" fill="#141210" class="c-gray"/><circle cx="-122.78" cy="183.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="-140.2" cy="170.84" r="1.6" fill="#141210" class="c-gray"/><circle cx="-156.27" cy="156.27" r="3.2" fill="#141210" class="c-gray"/><circle cx="-170.84" cy="140.2" r="1.6" fill="#141210" class="c-gray"/><circle cx="-183.75" cy="122.78" r="1.6" fill="#141210" class="c-gray"/><circle cx="-194.9" cy="104.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="-204.18" cy="84.57" r="1.6" fill="#141210" class="c-gray"/><circle cx="-211.48" cy="64.15" r="1.6" fill="#141210" class="c-gray"/><circle cx="-216.75" cy="43.11" r="1.6" fill="#141210" class="c-gray"/><circle cx="-219.94" cy="21.66" r="1.6" fill="#141210" class="c-gray"/><circle cx="-221" cy="0" r="3.2" fill="#141210" class="c-gray"/><circle cx="-219.94" cy="-21.66" r="1.6" fill="#141210" class="c-gray"/><circle cx="-216.75" cy="-43.11" r="1.6" fill="#141210" class="c-gray"/><circle cx="-211.48" cy="-64.15" r="1.6" fill="#141210" class="c-gray"/><circle cx="-204.18" cy="-84.57" r="1.6" fill="#141210" class="c-gray"/><circle cx="-194.9" cy="-104.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="-183.75" cy="-122.78" r="1.6" fill="#141210" class="c-gray"/><circle cx="-170.84" cy="-140.2" r="1.6" fill="#141210" class="c-gray"/><circle cx="-156.27" cy="-156.27" r="3.2" fill="#141210" class="c-gray"/><circle cx="-140.2" cy="-170.84" r="1.6" fill="#141210" class="c-gray"/><circle cx="-122.78" cy="-183.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="-104.18" cy="-194.9" r="1.6" fill="#141210" class="c-gray"/><circle cx="-84.57" cy="-204.18" r="1.6" fill="#141210" class="c-gray"/><circle cx="-64.15" cy="-211.48" r="1.6" fill="#141210" class="c-gray"/><circle cx="-43.11" cy="-216.75" r="1.6" fill="#141210" class="c-gray"/><circle cx="-21.66" cy="-219.94" r="1.6" fill="#141210" class="c-gray"/><circle r="205" fill="none" stroke="#141210" stroke-width="2.2" class="o-gray"/></g></g><g id="hexagram-wheel-fixed"><circle r="200" fill="none" stroke="#d9b25f" stroke-opacity=".55" stroke-width="1.2" class="o-gold"/></g></g></svg></div>
+</div>
+</div>
+<div class="play-meta">
+<h1>Hexagram Wheel</h1>
+<p class="by">Mandala · November 28, 2026</p>
+<p class="cap">A cream paper ring in black ink: all 64 I Ching hexagrams with their names, the 60 jiazi pairs, the 24 mountains and the eight trigrams, with one gray cell and an empty centre.</p>
+<p class="hint">Tap the emblem to cycle palettes. Your choice is kept.</p>
+</div>
+<script>
+// Shared mandala player (hero #seedLogo and /mandalas pages #mandalaPlay).
+// Transforms and opacity only, every frame. Colour filters are applied on tap
+// and kept for the tab session), never rewritten in the rAF loop. Pause when the
+// logo is off-screen or the tab is hidden.
+//
+// data-spin="groups": rotate only .core, .hexring, .arms and .core2 (so a
+// degree wheel or other frame stays put). Default: the whole emblem turns
+// clockwise and those groups turn the other way.
+(function(){
+  var el = document.getElementById('mandalaPlay') || document.getElementById('seedLogo');
+  if (!el) return;
+  var halo = el.closest('.halo');
+  var motif = el.querySelector('.motif') || el.querySelector('svg');
+  if (!halo || !motif) return;
+  var lux = halo.querySelector('.lux');
+  var spinGroups = (el.getAttribute('data-spin') === 'groups') || (halo && halo.getAttribute('data-spin') === 'groups');
+  var srcSvg = motif.tagName.toLowerCase()==='svg' ? motif : motif.querySelector('svg');
+  var vb = ((srcSvg && srcSvg.getAttribute('viewBox')) || '0 0 100 100').trim().split(/[\s,]+/).map(Number);
+  var cx = (vb.length===4) ? (vb[0] + vb[2]/2) : 100;
+  var cy = (vb.length===4) ? (vb[1] + vb[3]/2) : 100;
+  var wantEyes = el.getAttribute('data-eyes') !== 'false';
+
+  function hoistEyes(){
+    if (!wantEyes) return;
+    if (el.querySelector('svg.eyes')) {
+      var inner = motif.querySelector('.eye-a');
+      if (inner) {
+        var g = (inner.closest && inner.closest('.core2')) || inner.parentNode;
+        if (g && g !== motif) g.setAttribute('data-hoisted','1');
+      }
+      return;
+    }
+    var a = motif.querySelector('.eye-a');
+    if (!a) return;
+    var svg = motif.tagName.toLowerCase()==='svg' ? motif : motif.querySelector('svg');
+    var vb = svg && svg.getAttribute('viewBox') ? svg.getAttribute('viewBox') : '0 0 100 100';
+    var group = (a.closest && a.closest('.core2')) || a.parentNode;
+    var eyes = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    eyes.setAttribute('class','eyes');
+    eyes.setAttribute('viewBox', vb);
+    eyes.setAttribute('aria-hidden','true');
+    eyes.appendChild(group.cloneNode(true));
+    el.appendChild(eyes);
+    if (group && group.setAttribute) group.setAttribute('data-hoisted','1');
+  }
+  hoistEyes();
+  if (motif.querySelector && motif.querySelector('[data-hoisted="1"]')) {
+    var st = document.createElement('style');
+    st.textContent = '.motif [data-hoisted="1"]{display:none!important}';
+    document.head.appendChild(st);
+  }
+
+  // The logo core (3D 6-fold star) is held still in 2D so hexcore-spin.js
+  // can yaw it in 3D. That hold is only for the logo, marked data-hold-core="1".
+  // On mandala pages the first .core is a spinning layer (knot, trigrams, etc.)
+  // and stays in the counter-spin groups.
+  var holdCore = el.getAttribute('data-hold-core') === '1'
+      || (halo && halo.getAttribute('data-hold-core') === '1')
+      || (srcSvg && srcSvg.getAttribute('data-hold-core') === '1');
+  var groups = [];
+  var groupSels = ['.arms', '.hexring'];
+  if (!holdCore) groupSels.push('.core');
+  groupSels.forEach(function(sel){
+    var n = motif.querySelector(sel);
+    if (n) groups.push(n);
+  });
+  var coreSpin = holdCore ? motif.querySelector('.core') : null;
+  var lastCoreT = '';
+  function setCoreCancel(deg){
+    if (!holdCore || !coreSpin) return;
+    var t = 'rotate(' + (-deg).toFixed(2) + ' ' + cx + ' ' + cy + ')';
+    if (t === lastCoreT) return;
+    lastCoreT = t;
+    coreSpin.setAttribute('transform', t);
+  }
+  var core2 = el.querySelector('svg.eyes .core2') || (wantEyes ? el.querySelector('.core2') : null);
+  // When eyes are not treated as filter-exempt, .core2 still counter-rotates as a tagged group.
+  if (!core2) {
+    var c2s = el.querySelectorAll('.core2');
+    for (var i=0;i<c2s.length;i++) groups.push(c2s[i]);
+  } else {
+    groups.push(core2);
+  }
+  var eyeA = wantEyes ? (el.querySelector('svg.eyes .eye-a') || el.querySelector('.eye-a')) : null;
+  var eyeB = wantEyes ? (el.querySelector('svg.eyes .eye-b') || el.querySelector('.eye-b')) : null;
+  var eyesInv = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Meditation palettes (t150u / t164u / t176u / t215u). Moonlight silver
+  // (the Red / Fire palette) is the default on every new visit (t232u).
+  // A tap still cycles all 12 palettes; the choice is kept only in
+  // sessionStorage for this tab, so it carries to the logo page and survives
+  // a refresh, but a fresh visit always opens on Red. The old localStorage
+  // key is cleared and no longer read. The hollow core keeps its
+  // full-spectrum RGB stick-frame on every palette except Deep red (t216u / t233u); only the
+  // surrounding logo (rings, streamers, bloom) follows the active palette.
+  var STORE = 'the-seed-logo-palette';
+  // Logo pages (data-hold-core) open on Deep red (t233u); other mandala pages
+  // keep the Fire default they already had.
+  var DEFAULT_PAL = (el.getAttribute('data-hold-core') === '1') ? 'deepred' : 'fire';
+  var PALS = [
+    {id:'rainbow', name:'Rainbow', hue:0, sat:1},
+    {id:'ocean', name:'Deep ocean', hue:185, sat:1.35},
+    {id:'violet', name:'Violet flame', hue:245, sat:1.45},
+    {id:'sunrise', name:'Gold sunrise', hue:18, sat:1.45},
+    {id:'forest', name:'Emerald forest', hue:105, sat:1.4},
+    {id:'quartz', name:'Rose quartz', hue:320, sat:1.2},
+    {id:'moonlight', name:'Moonlight silver', hue:210, sat:0.4},
+    {id:'deepred', name:'Deep red', hue:0, sat:1},
+    {id:'fire', name:'Fire', hue:-25, sat:1.7},
+    {id:'aurora', name:'Aurora', hue:130, sat:1.55},
+    {id:'lotus', name:'Lotus pink', hue:300, sat:1.35},
+    {id:'indigo', name:'Indigo night', hue:255, sat:1.25},
+    {id:'amber', name:'Earth amber', hue:28, sat:1.2}
+  ];
+  function palIndex(id){
+    for (var i=0;i<PALS.length;i++) if (PALS[i].id===id) return i;
+    return 0;
+  }
+  function loadPal(){
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    try {
+      var id = sessionStorage.getItem(STORE);
+      if (id) return palIndex(id);
+    } catch (e) {}
+    return palIndex(DEFAULT_PAL);
+  }
+  var step = loadPal(), level = 0, lastTap = -1e9, MAXL = 8;
+  function palName(){ return PALS[step % PALS.length].name; }
+  function label(){
+    el.setAttribute('aria-pressed', 'true');
+    el.setAttribute('aria-label', 'Tap to cycle the logo’s colour palette (now ' + palName() + ')');
+  }
+
+  function setEyes(inv){
+    if (!eyeA || !eyeB) return;
+    if (inv === eyesInv) return;
+    eyesInv = inv;
+    eyeA.setAttribute('fill', inv ? '#fff' : '#000');
+    eyeB.setAttribute('fill', inv ? '#000' : '#fff');
+  }
+
+  function setSvgHue(id, hue, sat){
+    var f = motif.querySelector('#' + id);
+    if (!f) return;
+    var rot = f.querySelector('feHueRotate');
+    var satEl = f.querySelector('feColorMatrix');
+    if (rot) rot.setAttribute('values', String(hue));
+    if (satEl) satEl.setAttribute('values', String(sat));
+  }
+  // t217u: do not wrap runes in a live palHueInv SVG filter. With the
+  // pal-shift filter removed, runes already keep their own colours.
+
+  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function parseColor(s){
+    if (!s) return null;
+    s = String(s).trim();
+    var m;
+    if ((m = /^#([0-9a-fA-F]{3})$/.exec(s))) {
+      return [parseInt(m[1][0]+m[1][0],16)/255, parseInt(m[1][1]+m[1][1],16)/255, parseInt(m[1][2]+m[1][2],16)/255];
+    }
+    if ((m = /^#([0-9a-fA-F]{6})$/.exec(s))) {
+      return [parseInt(m[1].slice(0,2),16)/255, parseInt(m[1].slice(2,4),16)/255, parseInt(m[1].slice(4,6),16)/255];
+    }
+    if ((m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/.exec(s))) {
+      return [(+m[1])/255, (+m[2])/255, (+m[3])/255];
+    }
+    return null;
+  }
+  function fmtHex(rgb){
+    function hx(v){ var n=Math.round(clamp01(v)*255); return (n<16?'0':'')+n.toString(16); }
+    return '#'+hx(rgb[0])+hx(rgb[1])+hx(rgb[2]);
+  }
+  // SVG / CSS filter-effects hue-rotate, then saturate (same order as #palHue).
+  function hueThenSat(r, g, b, deg, sat){
+    var a = deg * Math.PI / 180, c = Math.cos(a), si = Math.sin(a);
+    var r1 = r*(0.213+0.787*c-0.213*si) + g*(0.715-0.715*c-0.715*si) + b*(0.072-0.072*c+0.928*si);
+    var g1 = r*(0.213-0.213*c+0.143*si) + g*(0.715+0.285*c+0.140*si) + b*(0.072-0.072*c-0.283*si);
+    var b1 = r*(0.213-0.213*c-0.787*si) + g*(0.715-0.715*c+0.715*si) + b*(0.072+0.928*c+0.072*si);
+    var s = sat, lr=0.213, lg=0.715, lb=0.072;
+    return [
+      clamp01(r1*(lr+0.787*s) + g1*(lg-0.715*s) + b1*(lb-0.072*s)),
+      clamp01(r1*(lr-0.213*s) + g1*(lg+0.285*s) + b1*(lb-0.072*s)),
+      clamp01(r1*(lr-0.213*s) + g1*(lg-0.715*s) + b1*(lb+0.928*s))
+    ];
+  }
+  function tintHex(orig, deg, sat){
+    var c = parseColor(orig);
+    if (!c) return orig;
+    return fmtHex(hueThenSat(c[0], c[1], c[2], deg, sat));
+  }
+  function tintRgbTriple(r, g, b, deg, sat){
+    var t = hueThenSat(r/255, g/255, b/255, deg, sat);
+    return Math.round(t[0]*255)+', '+Math.round(t[1]*255)+', '+Math.round(t[2]*255);
+  }
+
+  // Deep red (t233u): a luminance ramp, not a hue turn, so gold, teal and
+  // magenta all land on garnet / ruby / crimson. Same table as hexcore.py.
+  var RED_RAMP = [[0,10,0,2],[.1,58,0,8],[.3,122,0,20],[.5,168,0,28],[.7,209,15,46],[.88,232,40,63],[1,255,107,120]];
+  function redRampRgb(L){
+    if (L < 0) L = 0; if (L > 1) L = 1;
+    for (var i=1;i<RED_RAMP.length;i++){
+      var a=RED_RAMP[i-1], b=RED_RAMP[i];
+      if (L <= b[0]){
+        var f=(L-a[0])/(b[0]-a[0]);
+        return [(a[1]+(b[1]-a[1])*f)/255, (a[2]+(b[2]-a[2])*f)/255, (a[3]+(b[3]-a[3])*f)/255];
+      }
+    }
+    return [1,107/255,120/255];
+  }
+  function lumOf(c){ return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; }
+  function redHex(orig, star){
+    var c = parseColor(orig);
+    if (!c) return orig;
+    var L = lumOf(c);
+    if (star && L <= 0.8) L = 0.35 + 0.45*L;
+    return fmtHex(redRampRgb(L));
+  }
+
+  var paintCache = null;
+  function cachePaints(){
+    if (paintCache) return paintCache;
+    paintCache = [];
+    if (!motif) return paintCache;
+    function add(el, attr, star){
+      var v = el.getAttribute('data-o-' + attr) || el.getAttribute(attr);
+      if (!v || v === 'none' || v.indexOf('url(') === 0) return;
+      if (!parseColor(v)) return;
+      paintCache.push({el:el, attr:attr, orig:v, star:!!star});
+    }
+    var defs = motif.querySelector('defs');
+    if (defs){
+      var stops = defs.querySelectorAll('stop');
+      for (var i=0;i<stops.length;i++){
+        if (stops[i].closest('[id^="hc"]')) continue;
+        add(stops[i], 'stop-color');
+      }
+    }
+    // The 12 rainbow stars stay rainbow on every palette except Deep red.
+    var ring = motif.querySelectorAll('.starring polygon');
+    for (var s=0;s<ring.length;s++) add(ring[s], 'fill', true);
+    var ringC = motif.querySelectorAll('.starring circle');
+    for (var sc=0;sc<ringC.length;sc++) add(ringC[sc], 'stroke', true);
+    var shift = motif.querySelector('.pal-shift');
+    if (shift){
+      shift.removeAttribute('filter');
+      var nodes = shift.querySelectorAll('*');
+      for (var j=0;j<nodes.length;j++){
+        var el = nodes[j];
+        if (el.closest && el.closest('.hc-rune, .pal-inv, .pal-fixed')) continue;
+        add(el, 'stroke');
+        add(el, 'fill');
+      }
+    }
+    return paintCache;
+  }
+  function applyPaintTints(deg, sat, deep){
+    var items = cachePaints();
+    for (var i=0;i<items.length;i++){
+      var it = items[i], v;
+      if (deep) v = redHex(it.orig, it.star);
+      else if (it.star) v = it.orig;
+      else v = tintHex(it.orig, deg, sat);
+      it.el.setAttribute(it.attr, v);
+    }
+  }
+
+  // Hero glow colours (original gold / teal / fog), tinted once per palette
+  // tap so .lux never needs a live CSS filter while it turns (t217u).
+  var LUX_RGB = {
+    '--lux-a': [255,214,130],
+    '--lux-b': [217,178,95],
+    '--lux-c': [255,220,150],
+    '--lux-d': [255,232,176],
+    '--lux-e': [240,212,141],
+    '--lux-f': [255,226,160],
+    '--lux-g': [255,246,214],
+    '--lux-teal': [47,184,172],
+    '--lux-mag': [196,48,127],
+    '--lux-fog1': [120,130,150],
+    '--lux-fog2': [140,150,165]
+  };
+  function applyLuxTints(deg, sat, deep){
+    if (!lux) return;
+    lux.style.filter = '';
+    lux.style.webkitFilter = '';
+    lux.style.transition = 'none';
+    for (var k in LUX_RGB){
+      if (!Object.prototype.hasOwnProperty.call(LUX_RGB, k)) continue;
+      var c = LUX_RGB[k];
+      if (deep){
+        var r = redRampRgb(lumOf([c[0]/255, c[1]/255, c[2]/255]));
+        lux.style.setProperty(k, Math.round(r[0]*255)+', '+Math.round(r[1]*255)+', '+Math.round(r[2]*255));
+      } else {
+        lux.style.setProperty(k, tintRgbTriple(c[0], c[1], c[2], deg, sat));
+      }
+    }
+  }
+
+  function applyPalette(i, save, instant){
+    step = ((i % PALS.length) + PALS.length) % PALS.length;
+    var p = PALS[step];
+    // Bake the palette into paints and lux CSS variables once. Never leave
+    // a live feHueRotate / CSS filter on an animated group (t217u) — that
+    // forced a software repaint of the clock every frame on iPhone Safari
+    // and made the dial twitch. The 12 rainbow stars stay outside
+    // .pal-shift, so they are not retinted.
+    if (motif && motif.style) motif.style.filter = '';
+    var deep = (p.id === 'deepred');
+    applyPaintTints(p.hue, p.sat, deep);
+    applyLuxTints(p.hue, p.sat, deep);
+    // Drive the logo core bloom so it follows the palette. Stick-frame
+    // edges stay full-spectrum RGB (t216u).
+    window.__SEED_PALETTE = {id: p.id, hue: p.hue, sat: p.sat};
+    if (window.__hexcoreApply) window.__hexcoreApply(window.__SEED_PALETTE);
+    setEyes(false);
+    label();
+    if (save !== false){
+      try { sessionStorage.setItem(STORE, p.id); } catch (e) {}
+      try { localStorage.removeItem(STORE); } catch (e) {}
+    }
+  }
+
+  applyPalette(step, false, true);
+  label();
+
+  function cyclePalette(){
+    var now = performance.now();
+    if (now - lastTap < 150) return false;
+    lastTap = now;
+    applyPalette(step + 1, true, false);
+    return true;
+  }
+
+  if (reduce) {
+    el.addEventListener('click', function(){ cyclePalette(); if (window.__hexcoreTap) window.__hexcoreTap(); });
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); cyclePalette(); if (window.__hexcoreTap) window.__hexcoreTap(); } });
+    return;
+  }
+
+  halo.classList.add('js-spin', 'js-fx');
+  var BASE = 6, INTRO = 5500, DELAY = 200, TURNS = 1080, TAU = 0.55;
+  function bez(x){ var p1x=.7,p1y=0,p2x=.22,p2y=1, t=x;
+    for (var i=0;i<8;i++){ var cx=3*p1x, bx=3*(p2x-p1x)-cx, ax=1-cx-bx; var f=((ax*t+bx)*t+cx)*t-x; var d=(3*ax*t+2*bx)*t+cx; if (Math.abs(d)<1e-6) break; t-=f/d; t=Math.min(1,Math.max(0,t)); }
+    var cy=3*p1y, by=3*(p2y-p1y)-cy, ay=1-cy-by; return ((ay*t+by)*t+cy)*t; }
+  var start = performance.now(), last = start, phi = 0, extra = 0, visible = true, running = false, pulse = 0;
+  var lastElT = '', lastGroupT = '', lastRayT = '', rayAng = 0;
+  var rayField = motif.querySelector('.rayfield');
+  if (rayField && rayField.style) {
+    rayField.style.transform = '';
+    rayField.style.webkitTransform = '';
+    rayField.style.transformOrigin = '';
+    rayField.style.webkitTransformOrigin = '';
+  }
+
+  function setGroups(deg){
+    var t = 'rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')';
+    if (t === lastGroupT) return;
+    lastGroupT = t;
+    for (var i=0;i<groups.length;i++) groups[i].setAttribute('transform', t);
+  }
+  function setEl(t){
+    if (t === lastElT) return;
+    lastElT = t;
+    el.style.transform = t;
+  }
+  // Smooth center-anchored rays — no broken-clock twitch (t217u).
+  // SVG rotate(a 100 100) only, never a CSS transform on this group.
+  function setRays(deg){
+    if (!rayField) return;
+    var t = 'rotate(' + deg.toFixed(2) + ' 100 100)';
+    if (t === lastRayT) return;
+    lastRayT = t;
+    rayField.setAttribute('transform', t);
+  }
+
+  function frame(now){
+    if (!running) return;
+    var dt = Math.min(0.05, (now-last)/1000); last = now;
+    if (now - lastTap > 2000) level *= Math.exp(-dt/2.6);
+    extra *= Math.exp(-dt/TAU);
+    pulse *= Math.exp(-dt/0.3);
+    phi += (BASE + extra) * dt;
+    rayAng += 4 * dt;
+    if (rayAng > 360) rayAng -= 360;
+    var e = now - start - DELAY, intro = e <= 0 ? 0 : (e >= INTRO ? TURNS : TURNS*bez(e/INTRO));
+    var ang = (intro + phi) % 360;
+    var sc = pulse > 0.001 ? ' scale(' + (1 + pulse).toFixed(3) + ')' : '';
+    if (spinGroups) {
+      setEl(sc ? sc.trim() : '');
+      setGroups(-ang);
+      setCoreCancel(0);
+    } else {
+      setEl('rotate(' + ang.toFixed(2) + 'deg)' + sc);
+      setGroups(-2*ang);
+      setCoreCancel(ang);
+    }
+    setRays(rayAng);
+    if (window.__hexcoreTick) window.__hexcoreTick(now);
+    requestAnimationFrame(frame);
+  }
+  function play(){
+    if (running || document.hidden || !visible) return;
+    running = true; last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  function stop(){ running = false; }
+
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else play(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){
+      visible = es[0].isIntersecting;
+      if (visible) play(); else stop();
+    }, {threshold: 0.01}).observe(el);
+  }
+  play();
+
+  // t217u: the broken-clock ray twitch is gone. Rays turn smoothly in the main rAF via setRays.
+
+  function tap(){
+    if (!cyclePalette()) return;
+    level = Math.min(MAXL, level + 1);
+    extra = Math.min(140 + level*30, extra + 90 + level*12);
+    if (level > MAXL*0.6) pulse = 0.035;
+    if (window.__hexcoreTap) window.__hexcoreTap();
+    if (!running) play();
+  }
+  el.addEventListener('click', tap);
+  el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); tap(); } });
+})();
+(function(){
+ // 3D polar spin of the spherical Stella Octangula core (the author t233u):
+ // 8 outer tips + 6 inner crossings, 24 hollow sticks (t214u style).
+ // Same camera, tilt and still pose as the earlier hex core (t131u).
+ // t218u: ~11s polar yaw, reversed direction, 2x-thick sticks, and a
+ // tap surge that brightens the RGB halo and briefly speeds the spin.
+ // Bloom stays centered and still. Honours prefers-reduced-motion.
+ // t164u / t213u / t216u: bloom follows window.__SEED_PALETTE so the
+ // surrounding glow matches the logo (Deep red by default, t233u).
+ // Stick-frame edges always keep the 6-fold mirrored RGB kaleidoscope
+ // at full spectrum — never compressed to monochrome, including on the
+ // Red palette (t216u / t232u).
+ // t217u: elements are allocated once; each frame only updates
+ // coordinates, width and opacity in place. No innerHTML, no new
+ // <linearGradient> nodes, no SVG blur filters on the spinning lattice.
+ // Yaw uses monotonic performance.now() with clamped dt so a dropped
+ // frame never jumps. Driven by the logo player's single rAF when
+ // present, otherwise its own rAF.
+ var C = {"faces":[],"trims":[],"seams":[],"sticks":[[[6.798699777552591e-17,1.0000000000000002,3.925231146709438e-17],[0.8164965809277261,-0.3333333333333334,-0.4714045207910318]],[[6.798699777552591e-17,1.0000000000000002,3.925231146709438e-17],[-0.816496580927726,-0.3333333333333333,-0.47140452079103173]],[[6.798699777552591e-17,1.0000000000000002,3.925231146709438e-17],[-8.326672684688674e-17,-0.3333333333333334,0.9428090415820635]],[[0.8164965809277261,-0.3333333333333334,-0.4714045207910318],[-0.816496580927726,-0.3333333333333333,-0.47140452079103173]],[[0.8164965809277261,-0.3333333333333334,-0.4714045207910318],[-8.326672684688674e-17,-0.3333333333333334,0.9428090415820635]],[[-0.816496580927726,-0.3333333333333333,-0.47140452079103173],[-8.326672684688674e-17,-0.3333333333333334,0.9428090415820635]],[[8.326672684688674e-17,0.3333333333333334,-0.9428090415820635],[0.816496580927726,0.3333333333333333,0.47140452079103173]],[[8.326672684688674e-17,0.3333333333333334,-0.9428090415820635],[-0.8164965809277261,0.3333333333333334,0.4714045207910318]],[[8.326672684688674e-17,0.3333333333333334,-0.9428090415820635],[-6.798699777552591e-17,-1.0000000000000002,-3.925231146709438e-17]],[[0.816496580927726,0.3333333333333333,0.47140452079103173],[-0.8164965809277261,0.3333333333333334,0.4714045207910318]],[[0.816496580927726,0.3333333333333333,0.47140452079103173],[-6.798699777552591e-17,-1.0000000000000002,-3.925231146709438e-17]],[[-0.8164965809277261,0.3333333333333334,0.4714045207910318],[-6.798699777552591e-17,-1.0000000000000002,-3.925231146709438e-17]],[[0.40824829046386313,0.33333333333333337,-0.23570226039551587],[-0.408248290463863,0.3333333333333334,-0.23570226039551587]],[[0.40824829046386313,0.33333333333333337,-0.23570226039551587],[0.408248290463863,-0.3333333333333334,0.23570226039551587]],[[0.40824829046386313,0.33333333333333337,-0.23570226039551587],[0.0,0.33333333333333337,0.4714045207910318]],[[0.40824829046386313,0.33333333333333337,-0.23570226039551587],[0.0,-0.33333333333333337,-0.4714045207910318]],[[-0.40824829046386313,-0.33333333333333337,0.23570226039551587],[-0.408248290463863,0.3333333333333334,-0.23570226039551587]],[[-0.40824829046386313,-0.33333333333333337,0.23570226039551587],[0.408248290463863,-0.3333333333333334,0.23570226039551587]],[[-0.40824829046386313,-0.33333333333333337,0.23570226039551587],[0.0,0.33333333333333337,0.4714045207910318]],[[-0.40824829046386313,-0.33333333333333337,0.23570226039551587],[0.0,-0.33333333333333337,-0.4714045207910318]],[[-0.408248290463863,0.3333333333333334,-0.23570226039551587],[0.0,0.33333333333333337,0.4714045207910318]],[[-0.408248290463863,0.3333333333333334,-0.23570226039551587],[0.0,-0.33333333333333337,-0.4714045207910318]],[[0.408248290463863,-0.3333333333333334,0.23570226039551587],[0.0,0.33333333333333337,0.4714045207910318]],[[0.408248290463863,-0.3333333333333334,0.23570226039551587],[0.0,-0.33333333333333337,-0.4714045207910318]]],"tips":[[6.798699777552591e-17,1.0000000000000002,3.925231146709438e-17],[0.8164965809277261,-0.3333333333333334,-0.4714045207910318],[-0.816496580927726,-0.3333333333333333,-0.47140452079103173],[-8.326672684688674e-17,-0.3333333333333334,0.9428090415820635],[8.326672684688674e-17,0.3333333333333334,-0.9428090415820635],[0.816496580927726,0.3333333333333333,0.47140452079103173],[-0.8164965809277261,0.3333333333333334,0.4714045207910318],[-6.798699777552591e-17,-1.0000000000000002,-3.925231146709438e-17],[0.40824829046386313,0.33333333333333337,-0.23570226039551587],[-0.40824829046386313,-0.33333333333333337,0.23570226039551587],[-0.408248290463863,0.3333333333333334,-0.23570226039551587],[0.408248290463863,-0.3333333333333334,0.23570226039551587],[0.0,0.33333333333333337,0.4714045207910318],[0.0,-0.33333333333333337,-0.4714045207910318]],"tilt":0.3839724354387525,"roll":0.0,"stillYaw":0.7330382858376184,"scale":32.01160729235358,"maxR":32.0,"period":11000,"light":[-0.45288500897937634,0.7850006822309189,0.42269267504741787],"fold":6};
+ function reduceMotion(){
+ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ }
+ function vdot(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+ function cam(p, yaw){
+ var x=p[0], y=p[1], z=p[2], c, s;
+ c=Math.cos(yaw); s=Math.sin(yaw);
+ var x1=x*c+z*s, z1=-x*s+z*c;
+ c=Math.cos(C.tilt); s=Math.sin(C.tilt);
+ var y2=y*c-z1*s, z2=y*s+z1*c;
+ c=Math.cos(C.roll); s=Math.sin(C.roll);
+ return [x1*c-y2*s, x1*s+y2*c, z2];
+ }
+ function palState(){
+ return window.__SEED_PALETTE || {id:'rainbow', hue:0, sat:1};
+ }
+ function isRainbow(p){
+ return !p || p.id === 'rainbow';
+ }
+ function hx(v){
+ var n=Math.round(Math.max(0, Math.min(1, v))*255);
+ return (n<16?'0':'')+n.toString(16);
+ }
+ function hsvToHex(h, S, V){
+ h = ((h % 1) + 1) % 1;
+ S = Math.max(0, Math.min(1, S));
+ V = Math.max(0, Math.min(1, V));
+ var i = Math.floor(h * 6) % 6;
+ var f = h * 6 - Math.floor(h * 6);
+ var p=V*(1-S), qv=V*(1-S*f), tv=V*(1-S*(1-f));
+ var r,g,b;
+ if (i===0){ r=V; g=tv; b=p; }
+ else if (i===1){ r=qv; g=V; b=p; }
+ else if (i===2){ r=p; g=V; b=tv; }
+ else if (i===3){ r=p; g=qv; b=V; }
+ else if (i===4){ r=tv; g=p; b=V; }
+ else { r=V; g=p; b=qv; }
+ return '#'+hx(r)+hx(g)+hx(b);
+ }
+ function palHue01(p){
+ return (((p.hue / 360) % 1) + 1) % 1;
+ }
+ var RED_RAMP = [[0,10,0,2],[.1,58,0,8],[.3,122,0,20],[.5,168,0,28],[.7,209,15,46],[.88,232,40,63],[1,255,107,120]];
+ function redRamp(L){
+ if (L < 0) L = 0; if (L > 1) L = 1;
+ for (var i=1;i<RED_RAMP.length;i++){
+ var a=RED_RAMP[i-1], b=RED_RAMP[i];
+ if (L <= b[0]){
+ var f=(L-a[0])/(b[0]-a[0]);
+ return '#'+hx((a[1]+(b[1]-a[1])*f)/255)+hx((a[2]+(b[2]-a[2])*f)/255)+hx((a[3]+(b[3]-a[3])*f)/255);
+ }
+ }
+ return '#ff6b78';
+ }
+ function isDeepRed(){ return palState().id === 'deepred'; }
+ function hsvHex(h){
+ // Full-spectrum RGB kaleidoscope on the stick frame (t216u) on every
+ // palette, except Deep red (t233u): layered garnet / ruby / crimson /
+ // scarlet so nothing orange, gold or blue shows.
+ if (isDeepRed()){
+ h = ((h % 1) + 1) % 1;
+ var u = 1 - Math.abs(2*h - 1);
+ return redRamp(0.26 + 0.50*u);
+ }
+ return hsvToHex(h, 0.88, 0.96);
+ }
+ function setStops(id, stops){
+ var nodes = document.querySelectorAll('#' + id);
+ for (var n=0;n<nodes.length;n++){
+ var els = nodes[n].querySelectorAll('stop');
+ for (var i=0;i<els.length && i<stops.length;i++){
+ els[i].setAttribute('stop-color', stops[i][0]);
+ if (stops[i].length > 1 && stops[i][1] != null)
+ els[i].setAttribute('stop-opacity', String(stops[i][1]));
+ }
+ }
+ }
+ function paintGlow(){
+ var pal = palState();
+ if (isRainbow(pal)){
+ setStops('hcBloomWide', [['#f0c36a',.55],['#d9a03a',.30],['#c47a28',.12],['#c47a28',0]]);
+ setStops('hcBloomMid', [['#fff4d0',.88],['#f6d98a',.58],['#e0a848',.28],['#e0a848',0]]);
+ setStops('hcHeart', [['#ffffff',1],['#ffe9b0',1],['#f0c36a',.80],['#a84a28',.35],['#4a1020',0]]);
+ setStops('hcSheen', [['#ffe9b0',.42],['#c47a22',.12],['#3a1018',0]]);
+ return;
+ }
+ // Deep red (t233u): every glow stop is crimson / ruby / garnet.
+ if (pal.id === 'deepred'){
+ setStops('hcBloomWide', [['#d10f2e',.55],['#a8001c',.32],['#7a0014',.16],['#4a000a',0]]);
+ setStops('hcBloomMid', [['#ffb3bb',.85],['#ff4d5e',.6],['#d10f2e',.32],['#7a0014',0]]);
+ setStops('hcHeart', [['#fff0f2',1],['#ff9aa6',1],['#d10f2e',.85],['#7a0014',.45],['#2a0006',0]]);
+ setStops('hcSheen', [['#d10f2e',.42],['#4a000a',.12],['#1a0004',0]]);
+ return;
+ }
+ var h = palHue01(pal);
+ var s = (pal.id === 'moonlight') ? 0.18 : Math.min(1, 0.75 * pal.sat);
+ var cBright = hsvToHex(h, s * 0.45, 0.98);
+ var cMid = hsvToHex(h, s * 0.7, 0.88);
+ var cDeep = hsvToHex(h, Math.min(1, s * 0.9), 0.70);
+ var cDark = hsvToHex(h, s * 0.55, 0.16);
+ setStops('hcBloomWide', [[cMid,.55],[cDeep,.32],[cMid,.14],[cDeep,0]]);
+ setStops('hcBloomMid', [['#ffffff',.85],[cBright,.6],[cMid,.32],[cDeep,0]]);
+ setStops('hcHeart', [['#ffffff',1],[cBright,1],[cMid,.85],[cDeep,.45],[cDeep,0]]);
+ setStops('hcSheen', [[cMid,.42],[cDark,.12],['#0b1020',0]]);
+ }
+ function kaleido(p){
+ var a = (Math.atan2(p[2], p[0]) + Math.PI) % (2 * Math.PI);
+ if (a < 0) a += 2 * Math.PI;
+ var wedge = Math.PI / 3;
+ var local = a % (2 * wedge);
+ if (local > wedge) local = 2 * wedge - local;
+ return local / wedge;
+ }
+ function hueStops(h1, h2){
+ var d = (h2 - h1);
+ if (d > 0.5) d -= 1;
+ else if (d < -0.5) d += 1;
+ function wr(h){ return ((h % 1) + 1) % 1; }
+ if (Math.abs(d) > 0.1) return [[0, wr(h1)], [0.5, wr(h1 + d/2)], [1, wr(h1 + d)]];
+ return [[0, wr(h1)], [1, wr(h1 + d)]];
+ }
+ function sp(p, yaw){
+ var c=cam(p, yaw);
+ return [c[0]*C.scale, -c[1]*C.scale, c[2]];
+ }
+ function depthT(z){
+ var extent = (C.scale ? (C.maxR / C.scale) : 1.9);
+ var t = (z + extent) / (2 * extent);
+ if (t < 0) t = 0;
+ if (t > 1) t = 1;
+ return t;
+ }
+ function setLine(el, a, b, w, o){
+ el.setAttribute('x1', a[0].toFixed(2));
+ el.setAttribute('y1', a[1].toFixed(2));
+ el.setAttribute('x2', b[0].toFixed(2));
+ el.setAttribute('y2', b[1].toFixed(2));
+ el.setAttribute('stroke-width', w.toFixed(3));
+ el.setAttribute('opacity', o.toFixed(3));
+ }
+ function setGrad(g, a, b){
+ g.setAttribute('x1', a[0].toFixed(2));
+ g.setAttribute('y1', a[1].toFixed(2));
+ g.setAttribute('x2', b[0].toFixed(2));
+ g.setAttribute('y2', b[1].toFixed(2));
+ }
+ var STICK_HUES = [];
+ function wireHtml(prefix){
+ var sticks = C.sticks || [], tips = C.tips || [];
+ var defs = [], unders = [], auras = [], glows = [], mains = [], i, k;
+ for (i=0;i<sticks.length;i++){
+ var stops = hueStops(kaleido(sticks[i][0]), kaleido(sticks[i][1]));
+ STICK_HUES[i] = stops;
+ var stopXml = '';
+ for (k=0;k<stops.length;k++)
+ stopXml += '<stop offset="'+stops[k][0]+'" stop-color="'+hsvHex(stops[k][1])+'"/>';
+ var gid = prefix + 'rb' + i;
+ defs.push('<linearGradient id="'+gid+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">'+stopXml+'</linearGradient>');
+ unders.push('<line fill="none" stroke="#1c120e" stroke-linecap="round" stroke-linejoin="round" x1="0" y1="0" x2="0" y2="0" stroke-width="1" opacity="0"/>');
+ auras.push('<line fill="none" stroke="url(#'+gid+')" stroke-linecap="round" stroke-linejoin="round" x1="0" y1="0" x2="0" y2="0" stroke-width="1" opacity="0"/>');
+ glows.push('<line fill="none" stroke="url(#'+gid+')" stroke-linecap="round" stroke-linejoin="round" x1="0" y1="0" x2="0" y2="0" stroke-width="0.8" opacity="0"/>');
+ mains.push('<line fill="none" stroke="url(#'+gid+')" stroke-linecap="round" stroke-linejoin="round" x1="0" y1="0" x2="0" y2="0" stroke-width="0.6" opacity="0"/>');
+ }
+ var halos = [], dots = [];
+ for (i=0;i<tips.length;i++){
+ halos.push('<circle cx="0" cy="0" r="0" fill="#ffffff" opacity="0"/>');
+ dots.push('<circle cx="0" cy="0" r="0" fill="#ffffff" opacity="0"/>');
+ }
+ var spark = '<path fill="none" stroke="#e8ecff" stroke-width="0.36" stroke-linecap="round" opacity="0" style="mix-blend-mode:screen"/>';
+ return '<defs>'+defs.join('')+'</defs>'+unders.join('')+auras.join('')+glows.join('')+mains.join('')+halos.join('')+dots.join('')+spark;
+ }
+ function bindSolid(solid, prefix){
+ solid.innerHTML = wireHtml(prefix);
+ var sticks = C.sticks || [], n = sticks.length, tips = C.tips || [];
+ var grads = [], i;
+ for (i=0;i<n;i++) grads.push(solid.querySelector('#' + prefix + 'rb' + i));
+ var lines = solid.querySelectorAll('line');
+ var circles = solid.querySelectorAll('circle');
+ return {
+ solid: solid,
+ grads: grads,
+ under: Array.prototype.slice.call(lines, 0, n),
+ aura: Array.prototype.slice.call(lines, n, 2*n),
+ glow: Array.prototype.slice.call(lines, 2*n, 3*n),
+ main: Array.prototype.slice.call(lines, 3*n, 4*n),
+ halo: Array.prototype.slice.call(circles, 0, tips.length),
+ dot: Array.prototype.slice.call(circles, tips.length, tips.length*2),
+ spark: solid.querySelector('path')
+ };
+ }
+ function drawYawOn(bound, yaw, boost){
+ var g = boost || 0;
+ if (g < 0) g = 0;
+ if (g > 1) g = 1;
+ var sticks = C.sticks || [], i;
+ for (i=0;i<sticks.length;i++){
+ var A = sp(sticks[i][0], yaw), B = sp(sticks[i][1], yaw);
+ var t = depthT((A[2]+B[2])/2);
+ var wUnder=1.40+1.40*t;
+ var wGlow=(0.72+0.72*t)*(1+0.85*g);
+ var wMain=(0.32+0.56*t)*(1+0.25*g);
+ var wAura=(1.40+1.20*t)*(0.9+1.8*g);
+ var oUnder=0.18+0.22*t;
+ var oGlow=(0.22+0.28*t)*(1+1.6*g); if (oGlow>1) oGlow=1;
+ var oMain=(0.42+0.58*t)*(1+0.45*g); if (oMain>1) oMain=1;
+ var oAura=(0.10+0.12*t)*(1+3.2*g); if (oAura>1) oAura=1;
+ setGrad(bound.grads[i], A, B);
+ setLine(bound.under[i], A, B, wUnder, oUnder);
+ setLine(bound.aura[i], A, B, wAura, oAura);
+ setLine(bound.glow[i], A, B, wGlow, oGlow);
+ setLine(bound.main[i], A, B, wMain, oMain);
+ }
+ var tips = C.tips || [], sparkBits = [];
+ for (i=0;i<tips.length;i++){
+ var P = sp(tips[i], yaw), t = depthT(P[2]);
+ var r=(0.48+0.72*t)*(1+0.55*g), op=(0.45+0.55*t)*(1+0.4*g); if (op>1) op=1;
+ var haloR = r * (2.15 + 0.85*g), haloO = (0.18 + 0.22*t)*(1+1.8*g); if (haloO>1) haloO=1;
+ bound.halo[i].setAttribute('cx', P[0].toFixed(2));
+ bound.halo[i].setAttribute('cy', P[1].toFixed(2));
+ bound.halo[i].setAttribute('r', haloR.toFixed(3));
+ bound.halo[i].setAttribute('opacity', haloO.toFixed(3));
+ bound.dot[i].setAttribute('cx', P[0].toFixed(2));
+ bound.dot[i].setAttribute('cy', P[1].toFixed(2));
+ bound.dot[i].setAttribute('r', r.toFixed(3));
+ bound.dot[i].setAttribute('opacity', op.toFixed(3));
+ if (t>0.45 || g>0.2){
+ var x=P[0], y=P[1], s=(0.80+0.55*t)*(1+0.5*g);
+ sparkBits.push(
+ 'M'+(x-s).toFixed(2)+','+y.toFixed(2)+' L'+(x+s).toFixed(2)+','+y.toFixed(2)+
+ ' M'+x.toFixed(2)+','+(y-s).toFixed(2)+' L'+x.toFixed(2)+','+(y+s).toFixed(2)+
+ ' M'+(x-s*0.55).toFixed(2)+','+(y-s*0.55).toFixed(2)+' L'+(x+s*0.55).toFixed(2)+','+(y+s*0.55).toFixed(2)+
+ ' M'+(x-s*0.55).toFixed(2)+','+(y+s*0.55).toFixed(2)+' L'+(x+s*0.55).toFixed(2)+','+(y-s*0.55).toFixed(2)
+ );
+ }
+ }
+ if (bound.spark){
+ if (sparkBits.length){
+ bound.spark.setAttribute('d', sparkBits.join(' '));
+ bound.spark.setAttribute('opacity', (0.85+0.15*g).toFixed(3));
+ bound.spark.setAttribute('stroke-width', (0.36+0.20*g).toFixed(3));
+ } else {
+ bound.spark.setAttribute('d', '');
+ bound.spark.setAttribute('opacity', '0');
+ }
+ }
+ }
+
+ function boot(){
+ var hosts=[];
+ ['seedLogo','mandalaPlay'].forEach(function(id){
+ var el=document.getElementById(id);
+ if (!el) return;
+ var solid=el.querySelector('.core-solid');
+ if (solid) hosts.push({el:el, bound: bindSolid(solid, id)});
+ });
+ if (!hosts.length) return;
+ var yaw=C.stillYaw, lastTick=-1, lastYaw=C.stillYaw;
+ // t218u: reversed polar yaw, ~11s period, plus a decaying tap surge.
+ var yawSpeed = -Math.PI * 2 / (C.period / 1000);
+ var boost=0, surge=0, selfRun=false, reduce=reduceMotion();
+ function anyVisible(){
+ if (document.hidden) return false;
+ for (var i=0;i<hosts.length;i++) if (hosts[i].visible!==false) return true;
+ return false;
+ }
+ function drawYaw(y){
+ lastYaw=y;
+ for (var i=0;i<hosts.length;i++) drawYawOn(hosts[i].bound, y, boost);
+ }
+ function paintSticksAndJoints(){
+ var red = isDeepRed();
+ for (var hi=0;hi<hosts.length;hi++){
+ var b = hosts[hi].bound, i, k;
+ for (i=0;i<b.grads.length;i++){
+ var stopEls = b.grads[i].querySelectorAll('stop'), st = STICK_HUES[i];
+ for (k=0;k<stopEls.length && k<st.length;k++)
+ stopEls[k].setAttribute('stop-color', hsvHex(st[k][1]));
+ }
+ for (i=0;i<b.under.length;i++) b.under[i].setAttribute('stroke', red ? '#1a0004' : '#1c120e');
+ for (i=0;i<b.halo.length;i++){
+ b.halo[i].setAttribute('fill', red ? '#d10f2e' : '#ffffff');
+ b.dot[i].setAttribute('fill', red ? '#ffd6da' : '#ffffff');
+ }
+ if (b.spark) b.spark.setAttribute('stroke', red ? '#ffb3bb' : '#e8ecff');
+ }
+ }
+ window.__hexcoreApply = function(p){
+ if (p) window.__SEED_PALETTE = p;
+ paintGlow();
+ paintSticksAndJoints();
+ };
+ window.__hexcoreTap = function(){
+ boost = 1;
+ surge = yawSpeed * 2.4;
+ lastTick = -1;
+ drawYaw(yaw);
+ if (reduce) playGlow();
+ };
+ window.__hexcoreTick = function(now){
+ if (document.hidden || !anyVisible()) { lastTick = -1; return false; }
+ if (lastTick < 0){ lastTick = now; return true; }
+ var dt = Math.min(0.05, (now - lastTick) / 1000);
+ lastTick = now;
+ if (boost > 0.0008) boost *= Math.exp(-dt / 1.0);
+ else boost = 0;
+ if (surge){
+ surge *= Math.exp(-dt / 1.2);
+ if (Math.abs(surge) < 1e-4) surge = 0;
+ }
+ if (!reduce){
+ yaw += (yawSpeed + surge) * dt;
+ if (yaw < -Math.PI * 8) yaw += Math.PI * 2;
+ if (yaw > Math.PI * 8) yaw -= Math.PI * 2;
+ }
+ drawYaw(yaw);
+ return boost > 0.0008 || !!surge;
+ };
+ paintGlow();
+ paintSticksAndJoints();
+ drawYaw(C.stillYaw);
+
+ function tick(now){
+ if (!selfRun) return;
+ var keep = window.__hexcoreTick(now);
+ if (reduce && !keep){ selfRun=false; return; }
+ requestAnimationFrame(tick);
+ }
+ function play(){
+ if (selfRun || document.hidden || !anyVisible()) return;
+ // Prefer the logo player's single rAF (it sets .js-spin before we boot).
+ if (!reduce && document.querySelector('.halo.js-spin')) return;
+ selfRun=true; lastTick=-1;
+ requestAnimationFrame(tick);
+ }
+ function playGlow(){
+ if (selfRun) return;
+ selfRun=true; lastTick=-1;
+ requestAnimationFrame(tick);
+ }
+ function stop(){ selfRun=false; lastTick=-1; }
+ document.addEventListener('visibilitychange', function(){
+ lastTick=-1;
+ if (document.hidden) stop(); else play();
+ });
+ if ('IntersectionObserver' in window){
+ hosts.forEach(function(h){
+ h.visible=true;
+ new IntersectionObserver(function(es){
+ h.visible=es[0].isIntersecting;
+ lastTick=-1;
+ if (anyVisible()) play(); else stop();
+ }, {threshold:0.01}).observe(h.el);
+ });
+ }
+ if (!reduce) play();
+ }
+ if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
+ else boot();
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Restored Record — THE SEED</title>
+<meta name="description" content="The Restored Record. Part of The Research Record, beside THE SEED.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#070609;--bg2:#0e0c12;--panel:#121017;--line:#2a2531;--ink:#e9e1cf;--mute:#a79f92;--gold:#d9b25f;--gold2:#f0d48d;--teal:#2fb8ac;--mag:#c4307f;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#1b1422 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#0c1716 0,transparent 45%);background-attachment:fixed;color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--gold2)}a:hover{color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#000;padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.hero{text-align:center;padding:72px 20px 40px;max-width:900px;margin:0 auto}
+.motif{width:min(300px,74vw);height:auto;display:block;margin:0 auto 18px;transform-origin:50% 50%;will-change:transform;animation:seedspin 5.5s cubic-bezier(.7,0,.22,1) .2s both}
+@keyframes seedspin{from{transform:rotate(0deg)}to{transform:rotate(1080deg)}}@media (prefers-reduced-motion:reduce){.motif{animation:none;will-change:auto}}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:.32em;font-size:clamp(2.2rem,7vw,3.8rem);margin:.2em 0 .1em;padding-left:.32em;color:var(--gold2);text-shadow:0 0 28px rgba(217,178,95,.35)}
+.sub{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 26px}
+.intro{font-family:var(--serif);font-size:1.12rem;line-height:1.75;max-width:720px;margin:0 auto;color:#ddd4c2}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 24px 40px}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;border-left:1px solid var(--line);padding:6px 0 6px 14px;font-size:.88rem}
+.toc-h{font-family:var(--serif);color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+.toc a .k{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.toc a:hover,.toc a.active{background:linear-gradient(90deg,rgba(47,184,172,.14),rgba(196,48,127,.10));color:#fff}
+.toc a.active{box-shadow:inset 2px 0 0 var(--gold)}
+main{min-width:0;overflow-wrap:break-word}
+.research li,.interp li,td,p{overflow-wrap:anywhere}
+.layer{padding:34px 0 26px;border-top:1px solid var(--line)}
+.layer:first-child{border-top:0}
+.sh{margin-bottom:14px}
+.num{font-family:var(--serif);color:var(--gold);font-size:.9rem;margin-right:10px}
+.kick{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.25;margin:.25em 0 0;color:#f3ead6}
+h3{font-family:var(--serif);font-weight:400;color:var(--gold2);font-size:1.2rem;margin:28px 0 10px}
+p{margin:.7em 0}
+.note{color:var(--mute);font-size:.92rem}
+.correction{margin:0 0 1.15rem;padding:.85rem 1.05rem;border-left:3px solid var(--gold);background:rgba(217,178,95,.1);color:inherit;font-size:.95rem;line-height:1.55}
+.correction strong{display:block;margin:0 0 .35rem;font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.correction-inline{display:block;margin-top:.45rem;padding:.55rem .75rem;border-left:3px solid var(--gold);background:rgba(217,178,95,.1);font-size:.92rem;line-height:1.5}
+.correction-inline strong{font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-right:.4rem}
+.q{margin:18px 0;padding:16px 18px 14px 20px;background:linear-gradient(180deg,rgba(217,178,95,.07),rgba(217,178,95,.02));border-left:3px solid var(--gold);border-radius:0 10px 10px 0}
+.q blockquote{margin:0;font-family:var(--serif);font-size:1.08rem;line-height:1.7;color:#f4ecda;overflow-wrap:anywhere}
+.q .ln{display:block}
+.q-label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-family:var(--sans)}
+.q figcaption{margin-top:10px;font-size:.82rem;color:var(--mute)}
+.q-summary,.q-relayed{border-left-color:#8c7b56;background:rgba(255,255,255,.025)}
+.q-summary blockquote,.q-relayed blockquote{font-family:var(--sans);font-size:.98rem;color:#d8d0bf}
+.q-summary .q-label,.q-relayed .q-label{color:#bfa977}
+.q-ai,.q-analysis{border-left:3px dashed #6f7a86;background:rgba(111,122,134,.08)}
+.q-ai blockquote,.q-analysis blockquote{font-family:var(--sans);font-size:.98rem;color:#cfd5dc}
+.q-ai .q-label,.q-analysis .q-label{color:#9fb0c2}
+.q-lyric{border-left-color:var(--teal);background:linear-gradient(180deg,rgba(47,184,172,.08),rgba(196,48,127,.05))}
+.q-lyric .q-label{color:var(--teal)}
+.q-lyric blockquote{font-style:italic}
+.q-attrib{border-left-color:var(--mag);background:rgba(196,48,127,.06)}.q-attrib .q-label{color:#e07ab0}
+.q-note,.q-unconfirmed{border-left-color:#8c7b56;background:rgba(255,255,255,.025)}
+.q-note blockquote,.q-unconfirmed blockquote{font-family:var(--sans);font-size:.98rem;color:#d8d0bf}
+.q-note .q-label,.q-unconfirmed .q-label{color:#bfa977}
+.q-request{border-left:3px dashed #6f7a86;background:rgba(111,122,134,.08)}
+.q-request blockquote{font-family:var(--sans);font-size:.98rem;color:#cfd5dc}
+.q-request .q-label{color:#9fb0c2}
+.q-given{border-left-color:var(--gold);background:linear-gradient(180deg,rgba(217,178,95,.07),rgba(217,178,95,.02))}
+.q-given .q-label{color:var(--gold)}
+.q-asked{border-left-color:var(--gold)}
+.q-shared{border-left-color:var(--gold)}
+.q-shared .q-label{color:var(--gold)}
+
+.q-scr{border-left:2px solid #5a6b8a;background:rgba(90,107,138,.08)}.q-scr blockquote{font-size:1.02rem}
+.poem blockquote{font-size:1.02rem;line-height:1.6}
+details.doc{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+details.doc>summary{cursor:pointer;padding:12px 16px;font-family:var(--serif);color:var(--gold2);font-size:1.05rem;list-style:none}
+details.doc>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold)}details[open]>summary::before{content:"▾ "}
+details.doc>.q{margin:0 12px 14px}
+.research{margin:18px 0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.015);font-size:.94rem}
+.r-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8fa6c4;margin-bottom:6px}
+.research ul,.interp ul{margin:0;padding-left:1.1em}.research li,.interp li{margin:.35em 0}
+.interp{margin:26px 0 8px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--teal),var(--mag),transparent)}
+.interp-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#e07ab0;margin:10px 0 6px;text-align:center}
+.interp ul{background:rgba(196,48,127,.045);border:1px solid rgba(196,48,127,.22);border-radius:10px;padding:12px 16px 12px 32px;color:#e3dbe6}
+.callout{margin:16px 0;padding:12px 16px;border-radius:10px;border:1px solid rgba(217,178,95,.45);background:rgba(217,178,95,.07);font-size:.95rem}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-left:1px dashed var(--line);margin-left:14px}
+ol.steps li::before{content:counter(s);position:absolute;left:-15px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);color:var(--gold);text-align:center;line-height:26px;font-size:.85rem}
+ol.steps strong{display:block;font-weight:600}ol.steps span{color:var(--mute);font-size:.94rem}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table.rt{border-collapse:collapse;width:100%;font-size:.9rem}
+.rt th{text-align:left;font-weight:600;color:var(--gold2);background:#141119;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.rt td{padding:9px 12px;border-top:1px solid #1d1a23;vertical-align:top}
+.rt tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+.rt.kv thead{display:none}.rt.kv td:first-child{color:var(--gold2);width:32%;white-space:nowrap}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:999px;border:1px solid rgba(47,184,172,.5);color:#9fe3dc;font-size:.78rem}
+.tag{display:inline-block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:0 6px;border-radius:4px;margin-right:4px}
+.tag.strong{background:rgba(217,178,95,.2);color:var(--gold2)}.tag.part{background:rgba(47,184,172,.14);color:#9fe3dc}
+.rt.vis td div{margin:2px 0 6px}
+.ref{color:var(--mute);font-size:.82rem}
+ul.thr{list-style:none;margin:0;padding:0;font-size:.84rem}ul.thr li{white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid var(--gold)}
+.s2 .dot,.dot.l2{background:var(--gold)}.s1 .dot,.dot.l1{background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.s0 .dot,.dot.l0{background:transparent;border-color:#6b6370}
+.s0{color:#7f7785}
+.legend{font-size:.82rem;color:var(--mute)}.legend .dot{margin-left:10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 4px;font-size:.88rem}
+.filters label{display:flex;gap:8px;align-items:center;color:var(--mute)}
+.filters select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;max-width:60vw}
+.count{color:var(--teal);font-size:.85rem}
+details.vis-d{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--bg2)}
+details.vis-d>summary{cursor:pointer;padding:11px 14px;font-family:var(--serif);font-size:1.04rem;list-style:none}
+details.vis-d>summary::-webkit-details-marker{display:none}
+.vis-body{padding:0 14px 12px}.lbl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8fa6c4;margin-top:12px}
+.links{font-size:.86rem;color:var(--mute)}
+.closing{margin:44px 0 10px;padding:34px 22px;text-align:center;border:1px solid rgba(217,178,95,.5);border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(217,178,95,.16),transparent 70%),linear-gradient(135deg,rgba(47,184,172,.08),rgba(196,48,127,.08))}
+.closing .q-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.closing blockquote{margin:16px auto;max-width:680px;font-family:var(--serif);font-size:clamp(1.25rem,3.6vw,1.7rem);line-height:1.55;color:#fff6e0}
+.closing figcaption{color:var(--mute);font-size:.85rem}
+.totop-inline{display:inline-block;margin-top:14px;font-size:.8rem;color:var(--mute);text-decoration:none}
+.foot{border-top:1px solid var(--line);text-align:center;padding:36px 20px 70px;color:var(--mute);font-size:.9rem}
+.foot strong{color:var(--ink);font-weight:500}.foot .small{font-size:.78rem;max-width:640px;margin:10px auto 0}
+.fmark{width:34px;height:34px}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:rgba(18,16,23,.92);border:1px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+.mbar{display:flex;position:sticky;top:0;z-index:70;justify-content:space-between;align-items:center;gap:10px;padding:10px 24px;background:rgba(7,6,9,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.mtitle{font-family:var(--serif);letter-spacing:.24em;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.mbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.mbar button,.mbar .mbtn{background:transparent;color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap}
+.mbar button:hover,.mbar .mbtn:hover,.mbar .mbtn:focus-visible,.mbar button:focus-visible{border-color:var(--gold2);color:var(--gold2)}
+@media (min-width:1000px){.toc{top:72px;max-height:calc(100vh - 92px)}section.layer{scroll-margin-top:70px}}
+tr[hidden]{display:none!important}
+@media (max-width:999px){
+ .layout{grid-template-columns:1fr;padding:0 16px 30px;gap:0}
+ .toc{display:none;position:fixed;top:57px;left:0;right:0;bottom:0;max-height:none;z-index:60;background:#070609;border:0;padding:14px 18px 40px;overflow:auto}
+ .toc.open{display:block}
+ .hero{padding-top:36px}
+}
+@media (max-width:640px){
+ body{font-size:15.5px}
+ .q{padding:14px 14px 12px 15px}.q blockquote{font-size:1.02rem}
+ .tbl-wrap{border:0;overflow:visible}
+ table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+ table.rt thead{display:none}
+ table.rt tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 0;background:var(--bg2)!important}
+ table.rt td{border:0;padding:5px 12px}
+ table.rt td::before{content:attr(data-label);display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1px}
+ .rt.kv td:first-child{width:auto;white-space:normal}.rt.kv td::before{display:none}
+ ul.thr li{white-space:normal}
+ .filters label{width:100%;justify-content:space-between}.filters select{max-width:68%;flex:1}
+}
+@media print{.toc,.mbar,.totop,.totop-inline,.filters{display:none!important}.layout{display:block}body{background:#fff;color:#000}details{display:block}}
+
+.bc{margin:-6px 0 18px}.bc-link{display:inline-block;padding:7px 14px;border:1px solid var(--teal);border-radius:999px;color:#9fe3dc;text-decoration:none;font-size:.92rem;background:rgba(47,184,172,.08)}.bc-link:hover{background:rgba(47,184,172,.2);color:#fff}
+.seed-img{margin:1.4rem 0 1.6rem;padding:0;max-width:100%}
+.seed-img-btn{display:block;width:100%;padding:0;margin:0;border:1px solid rgba(217,178,95,.55);border-radius:6px;background:var(--bg2);cursor:zoom-in;overflow:hidden;box-shadow:0 0 0 4px rgba(217,178,95,.06),0 10px 30px rgba(0,0,0,.45)}
+.seed-img-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.seed-img img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:#000}
+.seed-img figcaption{margin-top:.6rem;font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--mute);line-height:1.5}
+.seed-img-label{display:block;font-family:var(--sans);font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.lb{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:2.5rem 1rem 1.5rem;background:rgba(4,3,6,.94);cursor:zoom-out}
+.lb[hidden]{display:none!important}
+.lb img{max-width:100%;max-height:calc(100vh - 7rem);object-fit:contain;border:1px solid rgba(217,178,95,.55);border-radius:4px}
+.lb p{margin:0;max-width:60rem;text-align:center;font-family:var(--serif);font-style:italic;color:var(--mute)}
+.lb-x{position:absolute;top:.7rem;right:.8rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold2);font-size:1.4rem;line-height:1;cursor:pointer}
+.seed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem;margin:1.4rem 0 1.6rem;align-items:start}
+.seed-grid .seed-img{margin:0}
+.seed-grid .seed-img img{max-height:340px;object-fit:contain}
+@media (max-width:520px){.seed-grid{grid-template-columns:1fr}.seed-grid .seed-img img{max-height:70vh;object-fit:contain}}
+.art-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:1.2rem 0}
+.art-card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid rgba(217,178,95,.5);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.art-card:hover,.art-card:focus-visible{border-color:var(--gold2)}
+.art-card .k{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.art-card strong{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:var(--gold2)}
+.art-card span{color:var(--mute);font-size:.9rem}.art-card .go{color:var(--gold);margin-top:6px}
+
+@media (max-width:440px){.mbar{padding:8px 8px;gap:6px}.mtitle{letter-spacing:.1em;font-size:.8rem}.mbtns{gap:4px;flex-wrap:nowrap}.mbar button,.mbar .mbtn{padding:5px 8px;font-size:.7rem}}
+@media (max-width:999px){.toc{top:var(--mbar-h,57px)}}
+@media (max-width:359px){.mtitle{display:none}.mbar{justify-content:center}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mbtns{align-items:center}
+.mbar button,.mbar .mbtn{display:inline-flex;align-items:center;font-family:var(--sans);font-weight:400}
+ol.steps span{display:block}ol.steps .stepsub{font-size:.85rem;opacity:.8}
+.yt{margin:14px 0}.ytwrap{position:relative;aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt figcaption{color:var(--mute);font-size:.88rem;margin-top:6px}
+@media (max-width:440px){.mtitle{display:none}.mbar{justify-content:center}.mbtns{gap:5px}}
+@media (max-width:359px){.mbar{padding:8px 4px}.mbtns{gap:3px}.mbar button,.mbar .mbtn{padding:4px 6px;font-size:.68rem}}
+.yt .q-label{margin-bottom:6px}
+/* hero light: buried gold behind the symbols */
+.hero{position:relative;overflow:hidden}
+.halo{position:relative;width:min(300px,74vw);margin:0 auto 18px}
+.halo .motif{position:relative;z-index:2;margin:0 auto}
+/* t217u: hero glow is opacity/transform only — no animated filter:blur(),
+ and no live CSS hue-rotate on these turning layers. Soft falloff lives
+ in the gradients; palette tints are baked into --lux-* variables. */
+.lux{position:absolute;left:50%;top:50%;width:300%;height:300%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+ --lux-a:255, 214, 130;--lux-b:217, 178, 95;--lux-c:255, 220, 150;--lux-d:255, 232, 176;--lux-e:240, 212, 141;--lux-f:255, 226, 160;--lux-g:255, 246, 214;--lux-teal:47, 184, 172;--lux-mag:196, 48, 127;--lux-fog1:120, 130, 150;--lux-fog2:140, 150, 165}
+/* Streamers restored from the Nov 28 2026 hero (counter-rotating conic
+ ray fields + drifting fog), made more complex (t162u): four ray
+ fields of different fold counts, widths and speeds, plus a fine hairline
+ shimmer. All are HTML layers centred on the halo (50%/50%), never SVG
+ groups, so there is no off-centre pivot. */
+.lux span{position:absolute;inset:0;border-radius:50%}
+.lux .gold{inset:30%;background:radial-gradient(circle,rgba(var(--lux-a),.55) 0%,rgba(var(--lux-b),.28) 28%,rgba(var(--lux-b),.08) 55%,transparent 72%);opacity:.35;animation:luxReveal 5.7s cubic-bezier(.7,0,.22,1) both,luxBreathe 7s ease-in-out 5.7s infinite}
+.lux .rays{inset:4%;background:repeating-conic-gradient(from 0deg,rgba(var(--lux-c),.16) 0deg 3deg,transparent 3deg 14deg,rgba(var(--lux-c),.08) 14deg 16deg,transparent 16deg 27deg);
+ -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 30%,transparent 66%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.55) 30%,transparent 66%);
+ opacity:0;animation:luxRays 5.7s cubic-bezier(.7,0,.22,1) both,luxTurn 120s linear infinite;will-change:transform}
+.lux .r2{background:repeating-conic-gradient(from 7deg,rgba(var(--lux-d),.13) 0deg 1.6deg,transparent 1.6deg 9deg,rgba(var(--lux-e),.07) 9deg 12deg,transparent 12deg 20deg);
+ animation:luxRays2 5.7s cubic-bezier(.7,0,.22,1) both,luxTurnB 180s linear infinite,luxShimmer 9s ease-in-out 5.7s infinite;will-change:transform}
+/* added: long 12-fold soft beams reaching furthest out */
+.lux .rays::before{content:"";position:absolute;inset:-8%;border-radius:50%;
+ background:repeating-conic-gradient(from 15deg,rgba(var(--lux-f),.14) 0deg 6deg,transparent 6deg 30deg);
+ -webkit-mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.55) 34%,transparent 74%);mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.55) 34%,transparent 74%);
+ animation:luxTurnB 240s linear infinite}
+/* added: 72-fold hairline needles, short, fast-ish shimmer */
+.lux .rays::after{content:"";position:absolute;inset:10%;border-radius:50%;
+ background:repeating-conic-gradient(from 2deg,rgba(var(--lux-g),.2) 0deg .35deg,transparent .35deg 5deg);
+ -webkit-mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.45) 24%,transparent 52%);mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.45) 24%,transparent 52%);
+ animation:luxTurn 300s linear infinite,luxShimmer 5s ease-in-out infinite}
+/* added: 24-fold mid streamers with a teal–magenta tint between the gold */
+.lux .r2::before{content:"";position:absolute;inset:8%;border-radius:50%;
+ background:repeating-conic-gradient(from 3.75deg,rgba(var(--lux-teal),.08) 0deg 2.4deg,transparent 2.4deg 7.5deg,rgba(var(--lux-mag),.07) 7.5deg 10deg,transparent 10deg 15deg);
+ -webkit-mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.4) 30%,transparent 62%);mask:radial-gradient(circle,#000 6%,rgba(0,0,0,.4) 30%,transparent 62%);
+ animation:luxTurn 150s linear infinite}
+.lux .fog{filter:none}
+.lux .f1{inset:16% 6% 28% 8%;background:radial-gradient(ellipse at 40% 50%,rgba(var(--lux-fog1),.2),transparent 70%);animation:fogA 26s ease-in-out infinite alternate}
+.lux .f2{inset:32% 10% 12% 18%;background:radial-gradient(ellipse at 60% 50%,rgba(var(--lux-fog2),.16),transparent 68%);animation:fogB 32s ease-in-out infinite alternate;z-index:3;opacity:.7}
+/* fine 120-fold sweep kept from the current build */
+.lux::after{content:"";position:absolute;inset:22%;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,rgba(255,220,150,.14) 0deg 3deg,transparent 3deg 15deg);
+ -webkit-mask:radial-gradient(circle,transparent 18%,#000 28%,#000 58%,transparent 72%);
+ mask:radial-gradient(circle,transparent 18%,#000 28%,#000 58%,transparent 72%);
+ opacity:.45;animation:luxTurn 120s linear infinite}
+@keyframes luxReveal{0%{opacity:.25;transform:scale(.85)}70%{opacity:.6}100%{opacity:1;transform:scale(1)}}
+@keyframes luxBreathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.06)}}
+@keyframes luxRays{0%{opacity:0}100%{opacity:.9}}
+@keyframes luxRays2{0%{opacity:0}100%{opacity:.6}}
+@keyframes luxTurn{to{transform:rotate(360deg)}}
+@keyframes luxTurnB{to{transform:rotate(-360deg)}}
+@keyframes luxShimmer{0%,100%{opacity:.6}50%{opacity:.3}}
+@keyframes fogA{from{transform:translate(-6%,2%)}to{transform:translate(7%,-3%)}}
+@keyframes fogB{from{transform:translate(6%,-2%)}to{transform:translate(-8%,3%)}}
+@media (prefers-reduced-motion:reduce){.lux span,.lux span::before,.lux span::after,.lux::after{animation:none!important}.lux .gold{opacity:1}.lux .rays{opacity:.8}.lux .r2{opacity:.5}}
+/* slow continuous turn under the intro spin: velocities add, so the hand-off is seamless as the intro eases to zero */
+.spinslow{position:relative;z-index:2;transform-origin:50% 50%;will-change:transform;animation:slowturn 60s linear infinite;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%}
+
+.halo .motif{margin:0 auto}
+@keyframes slowturn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinslow{animation:none;will-change:auto}}
+/* touch: polar opposites */
+.halo .motif{transition:filter .8s ease}
+.halo .lux{transition:filter .9s ease}
+.halo.inv .motif{filter:invert(1) hue-rotate(180deg)}
+.halo.inv .lux{filter:hue-rotate(185deg) saturate(.8)}
+.spinslow:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+/* top-bar buttons: gold bloom + shimmer on touch, press, hover, focus */
+.mbar button,.mbar .mbtn{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .45s ease,transform .2s ease}
+.mbar button::after,.mbar .mbtn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,226,160,.55),transparent);transform:translateX(0) skewX(-18deg);opacity:0}
+.mbar button:hover,.mbar .mbtn:hover,.mbar button:focus-visible,.mbar .mbtn:focus-visible,.mbar button:active,.mbar .mbtn:active,.mbar .glow,.mbar button[aria-expanded="true"]{
+ box-shadow:inset 0 0 0 1px rgba(255,214,130,.9),0 0 10px 1px rgba(217,178,95,.45);outline:none}
+.mbar button:active,.mbar .mbtn:active,.mbar .glow{animation:goldBloom .7s ease-out both}
+.mbar button:hover::after,.mbar .mbtn:hover::after,.mbar button:focus-visible::after,.mbar .mbtn:focus-visible::after,.mbar button:active::after,.mbar .mbtn:active::after,.mbar .glow::after{animation:goldSweep .7s ease-out both}
+@keyframes goldBloom{0%{box-shadow:inset 0 0 0 1px rgba(255,214,130,.6),0 0 0 0 rgba(255,210,120,.75)}45%{box-shadow:inset 0 0 0 1px rgba(255,230,170,1),0 0 18px 6px rgba(255,205,110,.55)}100%{box-shadow:inset 0 0 0 1px rgba(255,214,130,.9),0 0 10px 1px rgba(217,178,95,.45)}}
+@keyframes goldSweep{0%{opacity:0;transform:translateX(0) skewX(-18deg)}20%{opacity:1}100%{opacity:0;transform:translateX(420%) skewX(-18deg)}}
+@media (prefers-reduced-motion:reduce){.mbar button::after,.mbar .mbtn::after{display:none}.mbar .glow,.mbar button:active,.mbar .mbtn:active{animation:none}}
+/* article titles wake with light on touch, hover or focus */
+.wake{--wk:var(--gold2);background-image:linear-gradient(100deg,var(--wk) 0%,var(--wk) 38%,#fff4d2 50%,var(--wk) 62%,var(--wk) 100%);background-size:260% 100%;background-position:100% 0;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--wk);text-shadow:0 0 0 rgba(255,205,110,0);transition:text-shadow .6s ease;outline:none;cursor:default}
+.art .text h2.wake{--wk:var(--gold)}
+a .wake{cursor:pointer}
+.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{animation:wakeSweep 1s ease-out both,wakeBloom 1s ease-out both;text-shadow:0 0 10px rgba(217,178,95,.45)}
+@keyframes wakeSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes wakeBloom{0%{text-shadow:0 0 0 rgba(255,210,120,0)}40%{text-shadow:0 0 16px rgba(255,210,120,.85),0 0 30px rgba(255,190,90,.45)}100%{text-shadow:0 0 10px rgba(217,178,95,.45)}}
+.art-card:hover,.art-card:focus-visible,.art-card:active{box-shadow:inset 0 0 0 1px rgba(255,214,130,.9),0 0 14px 1px rgba(217,178,95,.35);transition:box-shadow .45s ease}
+@media (prefers-reduced-motion:reduce){.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{animation:none}}
+/* JS drives the spin when available (intro, slow turn and tap boosts in one rotation) */
+.halo.js-spin .motif,.halo.js-spin .spinslow{animation:none}
+.halo.js-spin .motif .eh{animation:none}
+/* event-horizon rings drift the other way, very slowly */
+.motif .eh{transform-box:view-box;transform-origin:50% 50%;animation:ehTurn 150s linear infinite}
+@keyframes ehTurn{to{transform:rotate(-720deg)}}
+@media (prefers-reduced-motion:reduce){.motif .eh{animation:none}}
+/* article titles: turned WAY up */
+.wake{background-image:linear-gradient(100deg,var(--wk) 0%,var(--wk) 36%,#fffaf0 47%,#ffffff 50%,#fffaf0 53%,var(--wk) 64%,var(--wk) 100%);
+ text-shadow:0 0 3px rgba(255,214,130,.75),0 0 10px rgba(255,200,100,.55),0 0 24px rgba(240,170,60,.35)}
+.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{
+ animation:wakeSweep 1.1s ease-out both,wakeBlaze 1.6s ease-out both;
+ text-shadow:0 0 4px rgba(255,236,180,1),0 0 12px rgba(255,210,110,.95),0 0 28px rgba(255,180,60,.8),0 0 60px rgba(240,150,40,.55),0 0 100px rgba(230,140,30,.35)}
+@keyframes wakeBlaze{
+ 0%{text-shadow:0 0 3px rgba(255,214,130,.75),0 0 10px rgba(255,200,100,.55),0 0 24px rgba(240,170,60,.35)}
+ 35%{text-shadow:0 0 6px #fff6dc,0 0 16px rgba(255,220,130,1),0 0 36px rgba(255,190,70,1),0 0 80px rgba(255,160,40,.8),0 0 140px rgba(240,140,30,.6)}
+ 100%{text-shadow:0 0 4px rgba(255,236,180,1),0 0 12px rgba(255,210,110,.95),0 0 28px rgba(255,180,60,.8),0 0 60px rgba(240,150,40,.55),0 0 100px rgba(230,140,30,.35)}}
+@media (prefers-reduced-motion:reduce){.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{animation:none}}
+.art-card{overflow:visible}
+.wake:hover,.wake:focus-visible,.wake.woke,.art-card:hover .wake,.art-card:focus-visible .wake,.art-card:active .wake{--wk:#ffe6a6;
+ text-shadow:0 0 4px #fff3cf,0 0 12px rgba(255,220,130,1),0 0 28px rgba(255,200,90,.95),0 0 60px rgba(255,180,60,.75),0 0 100px rgba(255,170,50,.55)}
+@keyframes wakeBlaze{
+ 0%{text-shadow:0 0 3px rgba(255,214,130,.75),0 0 10px rgba(255,200,100,.55),0 0 24px rgba(240,170,60,.35)}
+ 35%{text-shadow:0 0 6px #ffffff,0 0 16px #fff0c0,0 0 36px rgba(255,215,120,1),0 0 80px rgba(255,190,80,.95),0 0 140px rgba(255,170,60,.75)}
+ 100%{text-shadow:0 0 4px #fff3cf,0 0 12px rgba(255,220,130,1),0 0 28px rgba(255,200,90,.95),0 0 60px rgba(255,180,60,.75),0 0 100px rgba(255,170,50,.55)}}
+/* a halo of light behind each title, so the words blaze */
+.wake{position:relative;isolation:isolate}
+.art-card strong.wake{display:inline-block;align-self:flex-start}
+.art h1.wake,.art .text h2.wake{display:inline-block}
+.wake::after{content:"";position:absolute;left:-14%;right:-14%;top:-45%;bottom:-45%;z-index:-1;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(255,215,120,.55) 0%,rgba(255,185,70,.28) 38%,rgba(240,150,40,0) 70%);filter:blur(6px);opacity:.28;transform:scale(.9);transition:opacity .9s ease,transform .9s ease}
+.wake:hover::after,.wake:focus-visible::after,.wake.woke::after,.art-card:hover .wake::after,.art-card:focus-visible .wake::after,.art-card:active .wake::after{opacity:1;transform:scale(1.08);animation:haloFlare 1.6s ease-out both}
+@keyframes haloFlare{0%{opacity:.3;transform:scale(.9)}35%{opacity:1;transform:scale(1.22)}100%{opacity:.9;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.wake::after{transition:none}.wake:hover::after,.wake.woke::after,.art-card:hover .wake::after{animation:none}}
+.art{overflow-x:clip}
+.halo.js-fx .motif,.halo.js-fx .lux{transition:none}
+.spinslow{position:relative}
+.spinslow .eyes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+/* Music: expanded playlist presentation */
+.pl-head{text-align:center;margin:.4rem 0 1.4rem}
+.pl-head .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.pl-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,7vw,3rem);letter-spacing:.06em;margin:.35em 0 .2em;line-height:1.15;cursor:pointer;
+ text-shadow:0 0 12px rgba(255,214,130,.55),0 0 34px rgba(217,178,95,.4),0 0 70px rgba(217,178,95,.22)}
+.pl-meta{color:var(--mute);font-size:.88rem}
+.scripture{margin:1.4rem auto;max-width:640px;text-align:center}
+.scripture blockquote{margin:0;padding:1.4rem 1.3rem;border:1px solid rgba(217,178,95,.45);border-radius:8px;background:radial-gradient(ellipse at 50% 0%,rgba(217,178,95,.14),transparent 70%),var(--panel);box-shadow:0 0 28px rgba(217,178,95,.12)}
+.scripture .ref{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .7rem}
+.scripture blockquote p:last-child{font-family:var(--serif);font-size:1.22rem;line-height:1.6;color:var(--ink);margin:0;font-style:italic}
+.scripture figcaption{margin-top:.5rem}
+ol.tracks{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:8px}
+ol.tracks li{margin:0;padding:0}
+.trk{display:grid;grid-template-columns:2em 112px 1fr;gap:12px;align-items:center;padding:8px 10px;border:1px solid rgba(217,178,95,.25);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink);transition:box-shadow .45s ease,border-color .45s ease}
+.trk .tn{color:var(--gold);font-family:var(--serif);font-size:1.05rem;text-align:right}
+.trk .th{position:relative;display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000}
+.trk .th img{display:block;width:100%;height:100%;object-fit:cover}
+.trk .th em{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:.68rem;background:rgba(0,0,0,.78);color:#fff;padding:0 4px;border-radius:3px}
+.trk .ti{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trk .tt{font-family:var(--serif);font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere}
+.trk .tc{color:var(--mute);font-size:.8rem}
+.trk:hover,.trk:focus-visible,.trk:active,.trk.on{border-color:rgba(255,214,130,.9);box-shadow:inset 0 0 0 1px rgba(255,214,130,.6),0 0 16px 2px rgba(217,178,95,.38)}
+.trk:hover .wake,.trk:focus-visible .wake,.trk:active .wake{animation:wakeSweep 1s ease-out both,wakeBloom 1s ease-out both}
+.trk.on .tn::before{content:'▶ ';font-size:.7em}
+@media (max-width:440px){.trk{grid-template-columns:1.6em 88px 1fr;gap:9px;padding:7px 8px}.trk .tt{font-size:.94rem}}
+@media (prefers-reduced-motion:reduce){.trk:hover .wake,.trk:focus-visible .wake,.trk:active .wake{animation:none}}
+.trk{overflow:hidden}.pl-head,.scripture{overflow-x:clip}
+/* Mobile Contents drawer: a real scrolling panel (iOS Safari) */
+@media (max-width:999px){
+ .toc{position:fixed;top:var(--mbar-h,57px);left:0;right:0;bottom:auto;height:calc(100vh - var(--mbar-h,57px));height:calc(100dvh - var(--mbar-h,57px));max-height:calc(100dvh - var(--mbar-h,57px));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;padding:14px 18px calc(40px + env(safe-area-inset-bottom));border-top:1px solid rgba(217,178,95,.35)}
+ .toc .toc-h{position:sticky;top:-14px;background:#070609;padding:10px 0 8px;margin:0 0 6px;z-index:1;text-shadow:0 0 10px rgba(217,178,95,.45)}
+ .toc a{padding:9px 10px;border-bottom:1px solid rgba(217,178,95,.12);border-radius:0}
+ .toc a .k{color:var(--gold);text-shadow:0 0 8px rgba(217,178,95,.35)}
+ .toc a:active{background:rgba(217,178,95,.14);box-shadow:inset 2px 0 0 var(--gold2),0 0 14px rgba(217,178,95,.25)}
+ html.toc-lock,html.toc-lock body{overflow:hidden}
+}
+/* Articles gallery: opening line + Contents group */
+.art-card .ex{font-family:var(--serif);font-style:italic;color:#f4ecda;font-size:1.05rem;line-height:1.55;margin:.35rem 0 .15rem}
+.art-card{scroll-margin-top:72px}
+.toc-group > a .k{color:var(--gold)}
+.toc-group > ol{list-style:none;margin:.1rem 0 .45rem 8px;padding:0 0 0 8px;border-left:1px solid rgba(217,178,95,.35)}
+.toc-group > ol a{padding:5px 8px;font-size:.95em}
+@media (max-width:999px){
+ .toc-group > ol{margin:.1rem 0 .5rem 4px}
+ .toc-group > ol a{padding:9px 10px}
+}
+/* Phone: first screen is only the logo, centered and as large as fits */
+@media (max-width:768px){
+ .hero{padding:0;max-width:none;margin:0;overflow-x:clip}
+ .hero-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;
+ box-sizing:border-box;overflow:hidden;padding:4px 8px 40px;
+ min-height:calc(100vh - var(--mbar-h,57px));
+ min-height:calc(100dvh - var(--mbar-h,57px));
+ min-height:calc(100svh - var(--mbar-h,57px))}
+ .hero-stage .halo{width:min(92vw, calc(100svh - var(--mbar-h,57px) - 56px));max-width:100%;margin:0;aspect-ratio:1}
+ .hero-stage .spinslow,.hero-stage .motif{width:100%;height:auto;max-width:none;display:block;margin:0}
+ .hero-stage .spinslow{aspect-ratio:1}
+ .hero-copy{padding:12px 20px 48px;scroll-margin-top:calc(var(--mbar-h,57px) + 12px)}
+ .scrollcue{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:36px;height:36px;z-index:4;
+ display:flex;align-items:center;justify-content:center;text-decoration:none;
+ filter:drop-shadow(0 0 6px rgba(217,178,95,.85)) drop-shadow(0 0 16px rgba(217,178,95,.45))}
+ .scrollcue span{display:block;width:12px;height:12px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);
+ transform:rotate(45deg);margin-top:-8px;animation:cueBob 1.8s ease-in-out infinite}
+ @keyframes cueBob{0%,100%{transform:rotate(45deg) translate(-2px,-2px);opacity:.45}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
+ @media (prefers-reduced-motion:reduce){.scrollcue span{animation:none;opacity:.8}}
+}
+@media (min-width:769px){.scrollcue{display:none}}
+
+/* Mandalas gallery: static thumbs only; the interactive player lives on /mandalas/<slug>.html */
+.man-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:1.2rem 0}
+.man-card{display:flex;flex-direction:column;gap:6px;padding:16px 16px 20px;scroll-margin-top:72px}
+.man-card .thumb{display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#070609;border:1px solid rgba(217,178,95,.28);margin:0 0 8px}
+.man-card .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.man-card:hover .thumb,.man-card:focus-visible .thumb{border-color:var(--gold2);box-shadow:0 0 18px rgba(217,178,95,.35)}
+.man-empty{color:var(--mute);font-family:var(--serif);font-style:italic;text-align:center;padding:2.2rem 1rem}
+/* Spotify player on the Mandalas gallery (t169u) */
+.sp-player{margin:0 0 1.6rem}
+.sp-player iframe{display:block;width:100%;border:0;border-radius:12px}
+.sp-player figcaption{margin:.7rem 0 0;font-size:.86rem;color:var(--mute);line-height:1.5;font-style:italic}
+.sp-player figcaption a{color:var(--gold2)}
+/* Six top-bar items (Music, Articles, Record, Research, Mandalas, Contents) on a phone */
+@media (max-width:440px){
+ .mbar{padding:8px 4px;gap:3px;justify-content:center}
+ .mtitle{display:none}
+ .mbtns{gap:3px;flex-wrap:nowrap;justify-content:center;max-width:100%}
+ .mbar button,.mbar .mbtn{padding:5px 4px;font-size:.58rem;letter-spacing:.03em;white-space:nowrap}
+}
+@media (max-width:359px){
+ .mbar{padding:6px 2px}
+ .mbtns{gap:2px}
+ .mbar button,.mbar .mbtn{padding:4px 3px;font-size:.52rem;letter-spacing:.01em;white-space:nowrap}
+}
+
+/* Meditation palettes (t150u / t154u): inverse filter so runes and the 12-star
+ ring keep their own colours when a palette is applied. No visible picker. */
+.motif,.halo .lux{--pal-hue:0deg;--pal-sat:1;--pal-sat-inv:1}
+/* Do not put a CSS filter on any node inside the motif SVG: even an
+ identity hue-rotate, combined with the rayfield's SVG rotate, made a
+ compositor flare (dark hole + spikes) on the ring (t155u). Palette
+ shifts use an SVG feHueRotate on .pal-shift instead. */
+.rayfield .ray-bloom{animation:rayShimmer 6s ease-in-out infinite}
+@keyframes rayShimmer{0%,100%{opacity:.45}50%{opacity:.92}}
+@media (prefers-reduced-motion:reduce){.rayfield .ray-bloom{animation:none}}
+
+
+.rec-page{padding:0 0 2rem;color:var(--ink,#e8dcc8)}
+.rec-page > h1{font-family:var(--serif,serif);font-weight:400;letter-spacing:.04em;font-size:clamp(1.6rem,5vw,2.4rem);margin:1.2rem 0 .35rem;text-align:center;color:#f3ead6}
+.rec-sub{text-align:center;color:var(--mute,#c4b49a);margin:0 0 1.4rem;font-size:.95rem}
+.rec-credit{font-size:.8rem;color:var(--mute,#c4b49a);margin:.6rem 0 1rem}
+.rec-bots-top{text-align:center;margin:0 0 1.5rem}
+.rec-bots-top .rec-credit{margin:.15rem 0 .55rem}
+.rec-bot-names{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .7rem;margin:0;padding:0;list-style:none}
+.rec-bot-names a{color:var(--gold2,#f5e6a8);text-decoration:none;font-size:.82rem;letter-spacing:.02em;line-height:1.5}
+.rec-bot-names a:hover,.rec-bot-names a:focus-visible{color:#ffe6a6;border-bottom:1px solid rgba(217,178,95,.65)}
+.rec-bots-top .to-credits{display:inline-block;margin-top:.55rem;font-size:.78rem;color:var(--gold,#d9b25f);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.rec-bots-top .to-credits:hover,.rec-bots-top .to-credits:focus-visible{color:#ffe6a6}
+.rec-credits{list-style:none;margin:1rem 0 0;padding:0}
+.rec-credits li{margin:0 0 1.05rem;padding:0;scroll-margin-top:72px}
+.rec-credits .name{color:var(--gold2,#f5e6a8);font-family:var(--serif,serif);font-size:1.15rem;font-weight:400}
+.rec-credits .role{color:#f4ecda;font-size:.95rem;line-height:1.5;margin:.2rem 0 0}
+
+.rec-page h2,.rec-sec h2{font-family:var(--serif,serif);font-weight:400;font-size:clamp(1.35rem,3.5vw,1.85rem);margin:2.2rem 0 .4rem}
+.rec-kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal,#2fb8ac);margin:0 0 .8rem}
+.rec-legend{margin:1.2rem 0 1.8rem;padding:1rem 1rem 1.1rem;border:1px solid rgba(217,178,95,.28);border-radius:10px;background:rgba(0,0,0,.22)}
+.rec-caps{margin:0}
+.rec-cap{margin:0 0 .7rem}
+.rec-cap dt{margin:0 0 .2rem}
+.rec-cap dd{margin:0;font-size:.88rem;line-height:1.45;color:var(--mute,#c4b49a)}
+details.rec-item > summary{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem}
+.rec-t{flex:1 1 12rem}
+.rec-body{padding:0 14px 14px}
+.rec-compare{display:grid;grid-template-columns:1fr;gap:.55rem;margin:.2rem 0 .5rem}
+@media(min-width:640px){.rec-compare{grid-template-columns:1fr 1fr}}
+.rec-compare .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#d9b25f);margin:0 0 .15rem}
+.rec-compare p{margin:0;font-size:.95rem;line-height:1.5}
+.rec-note{font-size:.95rem;line-height:1.55;margin:.45rem 0}
+.rec-cite{font-size:.8rem;color:var(--mute,#c4b49a);margin:.5rem 0 0;line-height:1.45}
+.rec-cannot,.rec-sources{margin:.4rem 0 1rem;padding-left:1.15rem;line-height:1.55}
+.rec-cannot li,.rec-sources li{margin:.35rem 0}
+.badges{display:inline-flex;flex-wrap:wrap;gap:.28rem;vertical-align:middle}
+.badge{display:inline-block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .45rem;border-radius:999px;border:1px solid rgba(217,178,95,.45);color:#f0e6c8;background:rgba(0,0,0,.35);cursor:help;font-family:var(--sans,sans-serif)}
+.badge.b-restored{border-color:#d9b25f;color:#f5e6a8;background:rgba(217,178,95,.16)}
+.badge.b-partial{border-color:#c4a35a;color:#e8d9a0}
+.badge.b-unrecoverable{border-color:#8a7a62;color:#cbbfa6;background:rgba(80,70,50,.25)}
+.badge.b-speculative{border-color:#b08850;color:#e6c98a;border-style:dashed}
+.badge.b-pending,.badge.b-prince-only{border-color:#c07050;color:#f0c8b0;background:rgba(160,70,40,.18)}
+.badge.b-leaked{border-color:#c07050;color:#f0c8b0;background:rgba(160,70,40,.18);border-style:dashed}
+.badge.b-church-history,.badge.b-church-policy{border-color:#7aa0c4;color:#cfe0f0}
+.badge.b-well,.badge.b-documented,.badge.b-consensus{border-color:#8fbf88;color:#d4edd0}
+.badge.b-plausible,.badge.b-debated,.badge.b-contested,.badge.b-reported{border-color:#b8a46a;color:#e8d9a0}
+.rec-cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+@media(min-width:560px){.rec-cards{grid-template-columns:1fr 1fr}}
+.rec-card{display:block;padding:.85rem 1rem;border:1px solid rgba(217,178,95,.3);border-radius:8px;background:rgba(0,0,0,.22);color:inherit;text-decoration:none}
+.rec-card:hover,.rec-card:focus{border-color:#d9b25f;background:rgba(217,178,95,.1)}
+.rec-card strong{display:block;margin:0 0 .3rem;color:#f5e6a8;font-family:var(--serif,serif);font-weight:500}
+.rec-card span{display:block;font-size:.88rem;line-height:1.45;color:var(--mute,#c4b49a)}
+
+
+.rrec{max-width:860px;margin:0 auto;padding:28px 22px 72px}
+.rrec .back{display:inline-block;margin-bottom:18px;color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:.8rem}
+.rrec .kick{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.rrec h1{letter-spacing:.02em;text-align:left;padding:0;text-indent:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5vw,2.2rem);color:var(--gold2);margin:.3rem 0 .6rem;line-height:1.2}
+.rrec .rsub{color:var(--mute);font-size:1.05rem;font-family:var(--serif);font-style:italic;margin:0 0 1.2rem}
+.rrec .rcredit{color:var(--mute);font-size:.88rem;margin:0 0 1.4rem}
+.rrec .text{font-family:var(--serif);font-size:1.08rem;line-height:1.7;color:#f4ecda;overflow-wrap:anywhere}
+.rrec .text h1,.rrec .text h2,.rrec .text h3,.rrec .text h4{font-family:var(--serif);font-weight:400;color:var(--gold);margin:2rem 0 .6rem;line-height:1.3}
+.rrec .text h1{font-size:1.7rem;color:var(--gold2)}
+.rrec .text h2{font-size:1.35rem}
+.rrec .text h3{font-size:1.15rem;color:var(--gold2)}
+.rrec .text p{margin:0 0 1rem}
+.rrec .text a{color:var(--gold2)}
+.rrec .text ul,.rrec .text ol{margin:0 0 1rem;padding-left:1.3rem}
+.rrec .text li{margin:.2rem 0}
+.rrec .text blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--gold);color:#e8dcc4}
+.rrec .text hr{border:0;border-top:1px solid rgba(217,178,95,.35);margin:2rem 0}
+.rrec .text code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#e8dcc4}
+.rrec .text pre{overflow:auto;padding:12px 14px;background:rgba(0,0,0,.28);border:1px solid rgba(217,178,95,.25);border-radius:6px;margin:0 0 1rem}
+.rrec .tablewrap{overflow-x:auto;margin:0 0 1.2rem;-webkit-overflow-scrolling:touch}
+.rrec table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.45;min-width:28rem}
+.rrec th,.rrec td{border:1px solid rgba(217,178,95,.28);padding:.45rem .55rem;vertical-align:top;text-align:left}
+.rrec th{color:var(--gold2);font-weight:500;background:rgba(217,178,95,.08)}
+.leaked-label{display:block;margin:.55rem 0 1rem;padding:.6rem .85rem;border:1px dashed #c07050;color:#f0c8b0;background:rgba(160,70,40,.18);font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.02em}
+.rrec figure.scan{margin:0 0 1.6rem;padding:0}
+.rrec figure.scan img{display:block;width:100%;height:auto;background:#111;border:1px solid rgba(217,178,95,.3)}
+.rrec figure.scan figcaption{margin-top:.45rem;color:var(--mute);font-size:.88rem}
+.rrec .scan-pdf{margin:0 0 1.4rem;padding:.8rem 1rem;border:1px solid rgba(217,178,95,.35);border-radius:6px;background:rgba(0,0,0,.22)}
+.rrec .rgroups{display:flex;flex-direction:column;gap:1.6rem;margin:1.6rem 0 2rem}
+.rrec .rgroup h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold);margin:0 0 .6rem}
+.rrec .rgroup ul{list-style:none;margin:0;padding:0}
+.rrec .rgroup li{margin:0 0 .35rem}
+.rrec .rgroup a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(217,178,95,.35)}
+.rrec .rgroup a:hover,.rrec .rgroup a:focus-visible{color:#ffe6a6;border-color:var(--gold2)}
+.rrec .more{margin:2.2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(217,178,95,.35)}
+.rrec .more .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
+.rrec .more a{color:var(--gold2);text-decoration:none}
+.rrec-note{color:var(--mute);font-size:.95rem;margin:0 0 1rem}
+.res-cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+@media(min-width:560px){.res-cards{grid-template-columns:1fr 1fr}}
+.res-card{display:block;padding:.85rem 1rem;border:1px solid rgba(212,175,55,.3);border-radius:.5rem;background:rgba(0,0,0,.22);color:inherit;text-decoration:none}
+.res-card:hover,.res-card:focus{border-color:#d4af37;background:rgba(212,175,55,.1)}
+.res-card strong{display:block;margin:0 0 .3rem;color:#f5e6a8;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.res-card span{color:var(--mute);font-size:.88rem}
+/* Six top-bar items: Music, Articles, Record, Research, Mandalas, Contents */
+@media (max-width:440px){
+ .mbar button,.mbar .mbtn{padding:5px 4px;font-size:.58rem;letter-spacing:.03em}
+}
+@media (max-width:320px){
+ .mbar{padding:6px 2px}
+ .mbtns{gap:2px}
+ .mbar button,.mbar .mbtn{padding:4px 3px;font-size:.52rem;letter-spacing:.01em}
+}
+
+
+.rrec{max-width:860px;margin:0 auto;padding:28px 22px 72px}
+.rrec .back{display:inline-block;margin-bottom:18px;color:var(--gold);text-decoration:none;letter-spacing:.18em;font-size:.8rem}
+.rrec .kick{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.rrec h1{letter-spacing:.02em;text-align:left;padding:0;text-indent:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,5vw,2.2rem);color:var(--gold2);margin:.3rem 0 .6rem;line-height:1.2}
+.rrec .rsub{color:var(--mute);font-size:1.05rem;font-family:var(--serif);font-style:italic;margin:0 0 1.2rem}
+.rrec .rcredit{color:var(--mute);font-size:.88rem;margin:0 0 1.4rem}
+.rrec .text{font-family:var(--serif);font-size:1.08rem;line-height:1.7;color:#f4ecda;overflow-wrap:anywhere}
+.rrec .text h1,.rrec .text h2,.rrec .text h3,.rrec .text h4{font-family:var(--serif);font-weight:400;color:var(--gold);margin:2rem 0 .6rem;line-height:1.3}
+.rrec .text h1{font-size:1.7rem;color:var(--gold2)}
+.rrec .text h2{font-size:1.35rem}
+.rrec .text h3{font-size:1.15rem;color:var(--gold2)}
+.rrec .text p{margin:0 0 1rem}
+.rrec .text a{color:var(--gold2)}
+.rrec .text ul,.rrec .text ol{margin:0 0 1rem;padding-left:1.3rem}
+.rrec .text li{margin:.2rem 0}
+.rrec .text blockquote{margin:0 0 1rem;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--gold);color:#e8dcc4}
+.rrec .text hr{border:0;border-top:1px solid rgba(217,178,95,.35);margin:2rem 0}
+.rrec .text code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#e8dcc4}
+.rrec .text pre{overflow:auto;padding:12px 14px;background:rgba(0,0,0,.28);border:1px solid rgba(217,178,95,.25);border-radius:6px;margin:0 0 1rem}
+.rrec .tablewrap{overflow-x:auto;margin:0 0 1.2rem;-webkit-overflow-scrolling:touch}
+.rrec table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.45;min-width:28rem}
+.rrec th,.rrec td{border:1px solid rgba(217,178,95,.28);padding:.45rem .55rem;vertical-align:top;text-align:left}
+.rrec th{color:var(--gold2);font-weight:500;background:rgba(217,178,95,.08)}
+.leaked-label{display:block;margin:.55rem 0 1rem;padding:.6rem .85rem;border:1px dashed #c07050;color:#f0c8b0;background:rgba(160,70,40,.18);font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.02em}
+.rrec figure.scan{margin:0 0 1.6rem;padding:0}
+.rrec figure.scan img{display:block;width:100%;height:auto;background:#111;border:1px solid rgba(217,178,95,.3)}
+.rrec figure.scan figcaption{margin-top:.45rem;color:var(--mute);font-size:.88rem}
+.rrec .scan-pdf{margin:0 0 1.4rem;padding:.8rem 1rem;border:1px solid rgba(217,178,95,.35);border-radius:6px;background:rgba(0,0,0,.22)}
+.rrec .rgroups{display:flex;flex-direction:column;gap:1.6rem;margin:1.6rem 0 2rem}
+.rrec .rgroup h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold);margin:0 0 .6rem}
+.rrec .rgroup ul{list-style:none;margin:0;padding:0}
+.rrec .rgroup li{margin:0 0 .35rem}
+.rrec .rgroup a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(217,178,95,.35)}
+.rrec .rgroup a:hover,.rrec .rgroup a:focus-visible{color:#ffe6a6;border-color:var(--gold2)}
+.rrec .more{margin:2.2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(217,178,95,.35)}
+.rrec .more .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem}
+.rrec .more a{color:var(--gold2);text-decoration:none}
+.rrec-note{color:var(--mute);font-size:.95rem;margin:0 0 1rem}
+.res-cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin:1rem 0 1.5rem}
+@media(min-width:560px){.res-cards{grid-template-columns:1fr 1fr}}
+.res-card{display:block;padding:.85rem 1rem;border:1px solid rgba(212,175,55,.3);border-radius:.5rem;background:rgba(0,0,0,.22);color:inherit;text-decoration:none}
+.res-card:hover,.res-card:focus{border-color:#d4af37;background:rgba(212,175,55,.1)}
+.res-card strong{display:block;margin:0 0 .3rem;color:#f5e6a8;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.res-card span{color:var(--mute);font-size:.88rem}
+/* Six top-bar items: Music, Articles, Record, Research, Mandalas, Contents */
+@media (max-width:440px){
+ .mbar button,.mbar .mbtn{padding:5px 4px;font-size:.58rem;letter-spacing:.03em}
+}
+@media (max-width:320px){
+ .mbar{padding:6px 2px}
+ .mbtns{gap:2px}
+ .mbar button,.mbar .mbtn{padding:4px 3px;font-size:.52rem;letter-spacing:.01em}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mbar"><a href="../index.html#top" class="mtitle">THE SEED</a><div class="mbtns"><a class="mbtn" href="../index.html#music">Music</a><a class="mbtn" href="../index.html#articles">Articles</a><a class="mbtn" href="../record.html">Record</a><a class="mbtn" href="index.html" aria-current="page">Research</a><a class="mbtn" href="../grievances.html">Grievances</a><a class="mbtn" href="../index.html#mandalas">Mandalas</a><button id="tocBtn" aria-expanded="false" aria-controls="toc">Contents</button></div></div>
+<div class="layout">
+<nav id="toc" class="toc" aria-label="Table of contents"><div class="toc-h">Contents</div><ol><li><a href="../index.html#top"><span class="k">THE SEED</span>Back to the record</a></li><li><a href="../record.html"><span class="k">Record</span>The Record Through Time</a></li><li><a href="index.html"><span class="k">Research</span>The Research Record</a></li><li><a href="../grievances.html"><span class="k">the author’s views</span>Grievances</a></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Scripture and symbols</a><ol><li><a href="scripture-textual-history.html">Scripture Textual History</a></li><li><a href="symbolic-motifs.html">Symbolic Motifs</a></li><li><a href="symbolic-motifs-factcheck.html">Symbolic Motifs Fact-check</a></li><li><a href="seed-crosslinks.html">Seed Crosslinks</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>The restored record and church history</a><ol><li><a href="restored-record.html">The Restored Record</a></li><li><a href="record-church-history-intro.html">Church History Introduction</a></li><li><a href="history-rewritten.html">History Rewritten by the Victors?</a></li><li><a href="early-church-polygamy-and-same-sex.html">The Early Church: Plural Marriage and Same-Sex Relationships</a></li><li><a href="js-wives-table.html">Joseph Smith&#x27;s Plural Wives</a></li><li><a href="post-1890-plural-marriage-counts.html">Post-1890 Plural Marriage Counts</a></li><li><a href="lds-history-and-rockefeller-research.html">LDS History and the Rockefeller Hypothesis</a></li><li><a href="healthcare-history.html">American Healthcare History and Rockefeller Philanthropy</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Policy and public record</a><ol><li><a href="homosexuality-deep-history.html">The LDS Church and Homosexuality: A Chronological History</a></li><li><a href="lgbt-policy-history.html">LDS Teachings and Policies on Homosexuality and Same-Sex Marriage</a></li><li><a href="lgbt-policy-history-deep-dive.html">LDS LGBT Policy History — Deep Dive</a></li><li><a href="dallin-oaks-record.html">Dallin H. Oaks: Public Record</a></li><li><a href="source-verification.html">Source Verification</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Money and media</a><ol><li><a href="money-misuse.html">How Money Is Misused</a></li><li><a href="media-monetization.html">The Business of LDS-Controversy Media</a></li><li><a href="mediation.html">Both Sides of the LDS Media World: A Mediation</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Findings, open questions, and a family guide</a><ol><li><a href="final-findings-and-proposals.html">Final Findings and Reform Proposals</a></li><li><a href="followups.html">Follow-ups and Open Research Questions</a></li><li><a href="talking-about-findings.html">Talking About What You&#x27;ve Found, Without Losing the People You Love</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>Health and medical record</a><ol><li><a href="gender-surgery-funding.html">Who Pays for Gender-Transition Surgery, and What the Public Record Shows About Billing Disputes</a></li><li><a href="conversion-therapy-record-gaps.html">Conversion / Aversion Therapy: Gaps and Mixed Evidence</a></li><li><a href="mcbride-followup-hunt.html">McBride Follow-up Hunt</a></li><li><a href="lds-healthcare-history-gaps.html">LDS Church Healthcare History: Gaps and Contested Points</a></li><li><a href="intermountain-1975-transfer-hunt.html">Intermountain 1975 Transfer Hunt</a></li><li><a href="word-of-wisdom-vs-nutrition-science.html">Word of Wisdom vs. Nutrition Science</a></li><li><a href="utah-mental-health-data-gaps.html">Mental Health in Utah: Data and Contested Claims</a></li><li><a href="open-records-roadmap.html">Open-Records Roadmap</a></li></ol></li><li class="toc-group"><a href="index.html"><span class="k">Research</span>A framework and a faithful study guide</a><ol><li><a href="scaffolding-framework.html">Scaffolding for a Glorious Future: A Framework for Latter-day Saints</a></li><li><a href="faithful-study-guide.html">Questions and Primary Sources: A Faithful Study Guide for Latter-day Saints</a></li></ol></li><li class="toc-group"><a href="scans/index.html"><span class="k">Scans</span>Leaked document scans</a><ol><li><a href="scans/mormongate.html">Mormongate / Hawaii leaked documents (1995–98)</a></li><li><a href="scans/dunn1997.html">Dunn to Ballard, 4 March 1997 (excerpts)</a></li><li><a href="scans/oaks1984.html">1984 Oaks memo: Principles to Govern Possible Public Statement on Legislation Affecting Rights of Homosexuals (7 August 1984)</a></li><li><a href="scans/prop8.html">2008 Proposition 8 local-leader handout</a></li></ol></li><li><a href="https://archive.org/details/Oaks_Criminalize_Homosexuality"><span class="k">Publisher</span>1974 Oaks lecture (Internet Archive)</a></li></ol></nav>
+<main id="main" class="rrec">
+<a class="back" href="index.html">← The Research Record</a><div class="kick">The Research Record</div><h1 class="wake" tabindex="0">The Restored Record</h1><p class="rcredit">Research by the author’s research bots, compiled November 28, 2026. This is not the author’s own writing. Quoted wording is taken exactly from the Seed research compilation and the published sources it cites. A Restored or Documented label describes the documents, not doctrine.</p><div class="text"><h1>The Restored Record</h1>
+<blockquote>
+<p><strong>On leaked documents in this file.</strong> Quotations and images from internal Church memos and handouts (the 1995–98 Hawaii set, the 4 March 1997 Dunn-to-Ballard memo, the 1984 Oaks memo, and the 2008 Prop 8 handout) are <strong>Leaked; the Church has not authenticated this.</strong></p>
+</blockquote>
+<p><em>Compiled for the author, November 28, 2026, about 7:00 PM PT (America/Los_Angeles); updated about 7:20 PM PT with later verifications and tables. Built from the research files in this collection, plus the source-verification notes and the Church's "Race and the Priesthood" essay (https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/race-and-the-priesthood).</em></p>
+<h2>How to read this</h2>
+<p>For each item:
+- <strong>Earliest:</strong> the earliest recoverable text or teaching, quoted exactly from the source files.
+- <strong>Later / current:</strong> the later or current version.
+- <strong>Change:</strong> what changed, when, and who changed it.
+- <strong>Evidence:</strong> where the record comes from.
+- <strong>Status:</strong> one of the three below.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RESTORED</strong></td>
+<td>The earliest wording survives in documents and can be read today.</td>
+</tr>
+<tr>
+<td><strong>PARTIAL</strong></td>
+<td>Some of the original survives, or the earliest form is known only in part or second-hand.</td>
+</tr>
+<tr>
+<td><strong>UNRECOVERABLE</strong></td>
+<td>No original survives. Nothing is reconstructed here by guesswork.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Evidence labels from the source files are kept: DOCUMENTED, CONSENSUS, REPORTED, CONTESTED or DEBATED, and SPECULATIVE.</p>
+<p>Three ground rules:
+1. Text is quoted only where a source file quotes it.
+2. "Restored" means the older wording can be read again. It does <strong>not</strong> mean the older wording is correct doctrine; that is a question of faith.
+3. Pattern-matching across traditions (<a href="symbolic-motifs.html"><code>symbolic-motifs</code></a>, <a href="scripture-textual-history.html"><code>scripture-textual-history</code></a> Part 3) can show shared themes. It <strong>cannot</strong> recover lost wording (scripture file, "Can the original state be restored?").</p>
+<hr>
+<h2>1. Bible (Dead Sea Scrolls and other manuscript evidence)</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Passage</th>
+<th>Earliest recoverable</th>
+<th>Later / current</th>
+<th>Change and who</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><strong>Deut 32:8</strong></td>
+<td>4QDeutʲ: "according to the number of the <strong>sons of God</strong>" (<em>bny ʾlwhym</em>); LXX: "angels of God"</td>
+<td>MT and KJV: "according to the number of the <strong>sons of Israel</strong>"</td>
+<td>A scribal change before the medieval MT, likely theologically motivated to remove a divine council. ESV, NRSV and NET now print "sons of God." [CONSENSUS]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><strong>Ps 145:13b</strong> (missing <em>nun</em> line)</td>
+<td>11QPsᵃ: "God is faithful in his words, and gracious in all his deeds"</td>
+<td>MT and KJV lack it</td>
+<td>Accidental omission. NRSV, NIV and ESV restore it. [CONSENSUS]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><strong>1 Sam 10:27–11:1</strong> (Nahash)</td>
+<td>4QSamᵃ preserves a paragraph on Nahash gouging out the right eyes of the Gadites and Reubenites (also known to Josephus)</td>
+<td>Absent from MT and KJV</td>
+<td>Lost in copying (Cross, Ulrich); some see it as an addition (Rofé). NRSV 1989 restored it. [DEBATED]</td>
+<td><strong>RESTORED</strong> (text); originality DEBATED</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><strong>1 Sam 17:4</strong> (Goliath)</td>
+<td>4QSamᵃ, LXX, Josephus: "four cubits and a span" (about 6′9″)</td>
+<td>MT and KJV: "six cubits and a span" (about 9′9″)</td>
+<td>The shorter height is widely held to be earlier. [CONSENSUS]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>1.5</td>
+<td><strong>Isa 53:11</strong></td>
+<td>1QIsaᵃ, 1QIsaᵇ, 4QIsaᵈ, LXX: "he shall see <strong>light</strong>"</td>
+<td>MT: "he shall see"</td>
+<td>NRSV and NIV adopt "light." [DOCUMENTED]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>1.6</td>
+<td><strong>Jeremiah</strong> (whole book)</td>
+<td>Short edition (4QJerᵇ,ᵈ, LXX): about one-seventh shorter, different order</td>
+<td>Long MT edition (KJV), adding e.g. 33:14–26</td>
+<td>Later expansion by unknown editors. [CONSENSUS that the short form is earlier; DEBATED by a minority]</td>
+<td><strong>PARTIAL</strong>: both editions survive, but there may never have been one "original" (Tov, Ulrich)</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td><strong>Isaiah</strong> (whole book)</td>
+<td>1QIsaᵃ, about 150–100 BCE</td>
+<td>MT</td>
+<td>Spelling and word-level variants only; no missing or added chapters. [CONSENSUS]</td>
+<td><strong>RESTORED</strong>, and largely unchanged</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td><strong>Mark 16:9–20</strong></td>
+<td>Ends at 16:8 in Sinaiticus and Vaticanus</td>
+<td>Longer ending in KJV</td>
+<td>A 2nd-century addition. Mormon 9:22–24 parallels it. [CONSENSUS]</td>
+<td><strong>RESTORED</strong> (short form); whether Mark's own ending was lost is UNRECOVERABLE</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td><strong>John 7:53–8:11</strong></td>
+<td>Absent from P66, P75, Sinaiticus, Vaticanus</td>
+<td>Present in KJV</td>
+<td>Added later. Whether it preserves an early tradition is DEBATED.</td>
+<td><strong>RESTORED</strong> (John without it)</td>
+</tr>
+<tr>
+<td>1.10</td>
+<td><strong>1 John 5:7–8</strong> (Comma)</td>
+<td>No Greek manuscript before late medieval times; Erasmus omitted it in 1516 and 1519</td>
+<td>KJV: "the Father, the Word, and the Holy Ghost: and these three are one"</td>
+<td>Latin origin (Priscillian, 4th c.); added by Erasmus in 1522, then the Textus Receptus and KJV. [DOCUMENTED]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>1.11</td>
+<td><strong>1 Tim 3:16</strong></td>
+<td>Earlier manuscripts: "<strong>who</strong> was manifest in the flesh"</td>
+<td>Later: "<strong>God</strong> was manifest"</td>
+<td>Scribal; Ehrman counts it as theologically motivated. [DOCUMENTED/DEBATED]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>1.12</td>
+<td><strong>Lost books the Bible itself names</strong></td>
+<td>Book of Jasher (Josh 10:13), Wars of the LORD (Num 21:14), Nathan and Gad (1 Chr 29:29), Paul's earlier letter to Corinth (1 Cor 5:9)</td>
+<td>—</td>
+<td>Lost before any surviving manuscript. [DOCUMENTED]</td>
+<td><strong>UNRECOVERABLE</strong></td>
+</tr>
+<tr>
+<td>1.13</td>
+<td><strong>"Plain and precious things"</strong> (1 Ne 13)</td>
+<td>—</td>
+<td>—</td>
+<td>The manuscripts show change, mostly <em>expansion</em>, and no large removed blocks or covenants. A claim that a particular doctrine was cut out before our earliest copies can't be tested. [CONSENSUS / SPECULATIVE]</td>
+<td><strong>UNRECOVERABLE</strong> (any pre-manuscript losses)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verses on homosexuality (Lev 18:22, 20:13; Gen 19; Rom 1:26–27; 1 Cor 6:9; 1 Tim 1:10):</strong> the Hebrew and Greek are <strong>textually stable</strong>, with no corruption to undo. What changed is <strong>translation</strong>:
+- KJV (1611): "abusers of themselves with mankind."
+- RSV (1946): "<strong>homosexuals</strong>," the first English Bible to use the word.
+- RSV (1971): "sexual perverts."
+- NRSV (1989): "male prostitutes, sodomites."
+- NRSV Updated (2021): "men who engage in illicit sex."
+- Ezek 16:49 names Sodom's guilt as "pride, excess of food, and prosperous ease, but did not aid the poor and needy."</p>
+<p>Status: <strong>RESTORED</strong> (the original-language text is secure). Meaning is DEBATED.</p>
+<hr>
+<h2>2. Book of Mormon (1830 vs. current, per Royal Skousen's Critical Text Project)</h2>
+<p>Skousen's <em>The Book of Mormon: The Earliest Text</em> (Yale 2009; 2nd ed. 2022) is the best available restoration of the text as dictated.
+- About 28% of the Original Manuscript survives. The Printer's Manuscript survives whole (the LDS Church bought it in 2017).
+- Most changes since 1830 are grammar (Tanner count: "3,913").</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Passage</th>
+<th>1830 (earliest)</th>
+<th>Current</th>
+<th>Change and who</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>1 Ne 11:18</td>
+<td>"the mother of God"</td>
+<td>"the mother of the Son of God"</td>
+<td>1837, Joseph Smith (Kirtland edition)</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>1 Ne 11:21</td>
+<td>"the Lamb of God, yea, even the Eternal Father"</td>
+<td>"…even the Son of the Eternal Father"</td>
+<td>1837, Joseph Smith</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>1 Ne 11:32</td>
+<td>"the everlasting God, was judged"</td>
+<td>"the Son of the everlasting God"</td>
+<td>1837, Joseph Smith</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>1 Ne 13:40</td>
+<td>"the Lamb of God is the Eternal Father and the Savior"</td>
+<td>"is the Son of the Eternal Father"</td>
+<td>1837, Joseph Smith</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Mosiah 21:28; Ether 4:1</td>
+<td>"king Benjamin"</td>
+<td>"king Mosiah"</td>
+<td>1837 (fixes chronology)</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>2 Ne 30:6</td>
+<td>"white and a delightsome people" (1830, 1837)</td>
+<td>"pure and a delightsome people"</td>
+<td>1840 Nauvoo edition first reads "pure" (Joseph Smith). The 1841 Liverpool edition was reset from 1837, so it and 1852, 1879 and 1920 read "white." 1981 restored "pure" (kept in 2013). Skousen judges "white" the likelier original [DOCUMENTED, a later source check round 2]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Introduction</td>
+<td>"the principal ancestors of the American Indians"</td>
+<td>"among the ancestors of the American Indians"</td>
+<td>2006 Doubleday edition; 2013 LDS edition</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>Lost 116 pages (Book of Lehi)</td>
+<td>—</td>
+<td>—</td>
+<td>Lost in 1828</td>
+<td><strong>UNRECOVERABLE</strong> (no text survives; not in the source files beyond this fact)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the 1 Nephi edits mean is DEBATED. Critics see a shift from a more modalist Godhead in 1830; LDS scholars see clarification. Skousen's <em>Earliest Text</em> prints the 1830 readings as original.</p>
+<hr>
+<h2>3. Revelations (Book of Commandments 1833, manuscript books, D&amp;C)</h2>
+<p>The earliest manuscripts survive in <strong>Revelation Book 1</strong>, published in <em>Joseph Smith Papers, Revelations and Translations</em> vol. 1 (2009). It shows edits in the hands of Joseph Smith, Sidney Rigdon and Oliver Cowdery. Only partial copies of the Book of Commandments survive (65 chapters); a mob destroyed the press on 20 July 1833.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Earliest (1833)</th>
+<th>Later (1835 D&amp;C onward)</th>
+<th>Change and who</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>BoC 4:2 → D&amp;C 5:4</td>
+<td>Joseph "has a gift to translate the book, and I have commanded him that he shall pretend to no other gift, <strong>for I will grant him no other gift</strong>"</td>
+<td>"…<strong>and I will grant unto you no other gift until it is finished</strong>"</td>
+<td>1835, Joseph Smith and the revelation editors</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>BoC 7:3 → D&amp;C 8:6–8</td>
+<td>Cowdery's "<strong>gift of working with the rod</strong>"</td>
+<td>"<strong>gift of Aaron</strong>"</td>
+<td>1835</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>BoC 28 → D&amp;C 27</td>
+<td>A short revelation on the sacrament</td>
+<td>Expanded with Moroni, Elias, John the Baptist, Peter, James and John, and "whole armor of God"</td>
+<td>1835; adds support for the priesthood-restoration narrative</td>
+<td><strong>RESTORED</strong> (both texts survive)</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>D&amp;C 20, 42 and others</td>
+<td>Original wording</td>
+<td>Edited to include offices that developed later (high priests, bishops)</td>
+<td>1835</td>
+<td><strong>RESTORED</strong> (via JSP manuscripts)</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>1835 "Article on Marriage" (D&amp;C 101/109)</td>
+<td>"one man should have one wife; and one woman, but one husband, except in case of death"</td>
+<td>Removed; D&amp;C 132 added</td>
+<td>1876 edition, under Brigham Young's administration</td>
+<td><strong>RESTORED</strong> (see 5.3)</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>D&amp;C 132 original manuscript (12 July 1843)</td>
+<td>Original dictated to William Clayton</td>
+<td>All texts descend from the Joseph C. Kingsbury copy</td>
+<td>Clayton (affidavit 1874) and Elizabeth Ann Whitney say Emma Smith destroyed the original</td>
+<td><strong>PARTIAL</strong>: the original is gone, a contemporary copy survives</td>
+</tr>
+</tbody>
+</table></div>
+<p>The LDS framing is "continuing revelation"; critics call it retroactive alteration. "Both agree on the facts; they disagree on the meaning." [CONSENSUS]</p>
+<p><strong>Joseph Smith Translation:</strong> about 3,400 verses were changed (1830–33). There is <strong>no manuscript basis</strong> in any DSS, Hebrew or Greek witness for its major additions (Moses 1, Moses 6–7, JST Gen 14), and it does not make the corrections the DSS support (1.1–1.5). Wayment and Wilson-Lemmón find 200–300 changes matching Adam Clarke's commentary. As a <em>restoration of ancient wording</em> it is <strong>UNRECOVERABLE / untestable</strong>. As a text, it is RESTORED (the original manuscripts are published, Faulring et al. 2004).</p>
+<hr>
+<h2>4. Joseph Smith's history and the First Vision accounts</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Earliest</th>
+<th>Later / official</th>
+<th>Change and who</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td><strong>1832 First Vision</strong> (the only account in Joseph's own hand)</td>
+<td>"the Lord opened the heavens upon me and I saw the Lord"</td>
+<td>1838 canonized account (two personages)</td>
+<td>Pages cut from the letterbook in the mid-1900s (cellophane tape, invented 1930); "certainly… removed by 1965"; restored to the volume "apparently in the 1990s" (JSP). Likely kept in Church Historian Joseph Fielding Smith's safe (Church FAQ). Who cut them and why is <strong>not documented</strong> [motive SPECULATIVE].</td>
+<td><strong>RESTORED</strong>. "Eight leaves have been cut from the final gathering… have not been located": those eight are <strong>UNRECOVERABLE</strong></td>
+</tr>
+<tr>
+<td>4.2</td>
+<td><strong>1835 account</strong> (9 Nov 1835, told to "Joshua, the Jewish Minister")</td>
+<td>Journal, 1835–36, pp. 23–24: Joseph "commenced giving him a relation of the circumstances connected with the coming forth of the book of Mormon, <em>as follows</em>—" and then the vision (a "silent grove," a pillar of fire, two personages, "many angels")</td>
+<td>HC 2:304 (1904): "…<em>as recorded in the former part of this history</em>"; the vision is dropped</td>
+<td><strong>CONFIRMED [DOCUMENTED]</strong> (a later source check): the cut was already in Manuscript History B-1, p. 637 (19th-century compilers); Roberts carried it forward. First published by Dean Jessee, <em>BYU Studies</em> 9:3 (1969)</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>The four accounts generally</td>
+<td>1832, 1835, 1838, 1842</td>
+<td>The two unpublished ones "were generally forgotten until historians working for The Church… rediscovered and published them in the 1960s" (essay)</td>
+<td>—</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>4.4</td>
+<td><strong><em>History of the Church</em> as "autobiography"</strong></td>
+<td>Scattered notes; only 157 pages written by Dec 1842; the narrative reached 5 Aug 1838 when Joseph died (Jessee)</td>
+<td>Completed Aug 1856 by George A. Smith and clerks; third-person accounts "converted to the first person, as if JS were directly relating the account" (JSP)</td>
+<td>"Carefully revised under the strict inspection of President Brigham Young." Sermons "filled up… from minutes or sketches… two or three words… to a sentence" (George A. Smith)</td>
+<td><strong>PARTIAL</strong>: the source notes survive in the JSP; sermons reconstructed from fragments are <strong>UNRECOVERABLE</strong> in full wording</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Passage on <strong>Hyrum leading the Church</strong></td>
+<td>Existed in the manuscript (Woodruff diary, 11 July 1856)</td>
+<td>Omitted: Young said "it was not essential to be inserted in the History &amp; had better be omitted"</td>
+<td>1856, Brigham Young</td>
+<td><strong>UNRECOVERABLE</strong>: wording not found in the source files</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td><strong>"Drank a glass of beer at Moessers"</strong> (1 June 1844)</td>
+<td>Manuscript history (JSP, History F-1 p. 68); <em>Millennial Star</em> 1861</td>
+<td>Absent from HC 6:424</td>
+<td><strong>CONFIRMED [DOCUMENTED]</strong> (a later source check): in JSP Journal ("Moissers"), MS History F-1 p. 68, and <em>Millennial Star</em> 23:720 (9 Nov 1861): "Drank a glass of beer at Moessers." HC 6:424 (vol. 6, 1912) goes straight from "paid him and another brother $200" to "Called at William Clayton's," with no ellipsis</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>4.7</td>
+<td><strong>"Mantle of Joseph"</strong> (8 Aug 1844)</td>
+<td>Diaries that day of Young, Kimball, Richards and Woodruff "make no reference to an epiphany" (Van Wagoner, "The Making of a Mormon Myth," <em>Dialogue</em> 28, no. 4 (Winter 1995): 1–24; confirmed by a later source check; the vol. 34 listing is a reprint)</td>
+<td>Detailed accounts from 1869 (Hyde) and 1870 (Cannon)</td>
+<td>A later legend [CONTESTED: Jorgensen sees a real collective witness written down later]</td>
+<td><strong>RESTORED</strong>: the earliest record is that there is no same-day account</td>
+</tr>
+<tr>
+<td>4.8</td>
+<td><strong>Mountain Meadows</strong> (1857)</td>
+<td>—</td>
+<td>"Indians did it" story</td>
+<td>Repudiated: "these stories are not accurate"; "plans to pin the massacre on the Paiutes" (Turley, Ensign 2007). Only John D. Lee was executed.</td>
+<td><strong>RESTORED</strong> (Church opened "every Church record," 2008)</td>
+</tr>
+<tr>
+<td>4.10</td>
+<td><strong>1997 Brigham Young manual</strong></td>
+<td>JD 15:229 (1872): "Set that example before your <strong>wives</strong> and your children"; JD 9:256 (1862): "instruct his <strong>wives</strong> and children"</td>
+<td>Manual p. 165, ch. 23: "your <strong>[wife]</strong>" and "his <strong>[wife]</strong>"; Historical Summary lists two wives</td>
+<td><strong>CONFIRMED [DOCUMENTED]</strong> (a later source check). The brackets are visible, and one "wives" on p. 166 was left. The claim that a "plurality of wives" paragraph was cut is still REPORTED</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>4.11</td>
+<td><strong>McLellin journals</strong></td>
+<td>Bought for the Church in 1908, then "the existence of the papers in the Church's possession eventually was forgotten" (Turley)</td>
+<td>"Located in the vault of the First Presidency… in March 1986" (Shipps &amp; Welch, 1994)</td>
+<td><strong>CONFIRMED [DOCUMENTED]</strong> (a later source check). Continuous vault storage 1908–86 is not itemized [SPECULATIVE]. Published 1994 (Shipps &amp; Welch); the 2007 Signature volume is Larson &amp; Passey, a different collection</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>4.12</td>
+<td><strong>Adam–God after 1976</strong></td>
+<td>—</td>
+<td>McConkie to Eugene England, <strong>19 Feb 1981</strong> (scan, Eugene England papers): Adam–God "totally false," while acknowledging "plain and clear quotations" from Brigham Young "in our literature"</td>
+<td><strong>CONFIRMED</strong> date and text (a later source check)</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>4.9</td>
+<td><strong>Seer stone</strong></td>
+<td>Emma: "sitting with his face buried in his hat, with the stone in it"</td>
+<td>Art showing open plates, no hat</td>
+<td>Photos published 4 Aug 2015; essay 2013</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>5. Doctrines added or removed</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Doctrine</th>
+<th>Earliest</th>
+<th>Later / current</th>
+<th>Change and who</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td><strong>Lectures on Faith</strong></td>
+<td>Canonized 1835 as the "Doctrine" in <em>Doctrine and Covenants</em>. Lecture 5: the Father is "a personage of spirit, glory and power"; the Son "a personage of tabernacle"</td>
+<td>D&amp;C 130:22 (1843): "The Father has a body of flesh and bones as tangible as man's."</td>
+<td>Removed in 1921 by a committee led by James E. Talmage (with Widtsoe and Joseph Fielding Smith), which said they "were never presented to nor accepted by the Church as being otherwise than theological lectures." That claim conflicts with the 1835 vote [CONTESTED: "decanonization"]</td>
+<td><strong>RESTORED</strong>: the full 1835 text survives</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td><strong>Adam–God</strong></td>
+<td>Brigham Young, 9 Apr 1852 (JD 1:50): "He is MICHAEL, the Archangel, the ANCIENT OF DAYS!… He is our FATHER and our GOD, and the only God with whom WE have to do." In the temple veil lecture by 1877 [REPORTED]</td>
+<td>Kimball, Oct 1976: "doctrines… alleged to have been taught by some of the General Authorities of past generations. Such, for instance, is the Adam-God theory. We denounce that theory."</td>
+<td>Privately dropped around 1892 [REPORTED]; denounced in 1976. The JD itself was later called "not an official publication."</td>
+<td><strong>RESTORED</strong> (the wording survives; JD transcription accuracy is CONTESTED per Carruth)</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><strong>Monogamy article</strong></td>
+<td>1835: "one man should have one wife; and one woman, but one husband, except in case of death." Adopted 17 Aug 1835 while Joseph Smith was absent; attributed to Cowdery</td>
+<td>Removed in 1876; D&amp;C 132 added</td>
+<td>Under Brigham Young</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>5.4</td>
+<td><strong>Priesthood restriction</strong></td>
+<td>Under Joseph Smith a few Black men were ordained, including Elijah Abel. "There is no reliable evidence that any black men were denied the priesthood during Joseph Smith's lifetime." Young (1847) of Q. Walker Lewis: "We have one of the best Elders, an African."</td>
+<td>1852: Brigham Young "announced a policy restricting men of black African descent from priesthood ordination"; later presidents added temple restrictions. Lifted 1 June 1978 (OD 2): "by revelation has confirmed that the long-promised day has come." Today the Church "disavows the theories advanced in the past that black skin is a sign of divine disfavor or curse."</td>
+<td>Added 1852 (Young, before the territorial legislature); lifted 1978 (Kimball). The essay records <strong>no revelation</strong> for the start of the restriction.</td>
+<td><strong>RESTORED</strong>: the pre-1852 practice is documented in the Church's own essay. The earlier explanations (curse of Cain, "less than fully valiant") are now disavowed.</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td><strong>Word of Wisdom</strong> (related)</td>
+<td>D&amp;C 89 (1833): "not by commandment or constraint"</td>
+<td>8 Oct 1919 First Presidency letter applied it to mission presidents' recommends only; general temple-recommend requirement 1921 under Heber J. Grant; explicit handbook wording 1933/34</td>
+<td>[DOCUMENTED, a later source check round 2: Alexander, <em>Dialogue</em> 14:3, p. 82; Church history topic]</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>6. The polygamy record</h2>
+<p>(Full detail in <a href="early-church-polygamy-and-same-sex.html"><code>early-church-polygamy-and-same-sex</code></a>, Part B.)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Earliest record</th>
+<th>What was said publicly or later</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Origin</td>
+<td>Essay: the revelation's early verses suggest it "emerged from Joseph Smith's study of the Old Testament in 1831"; the angel came "three times between 1834 and 1842," the last time "with a drawn sword"</td>
+<td>Not written down until 1843</td>
+<td><strong>PARTIAL</strong>: no 1831 text survives</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Fanny Alger</td>
+<td>Cowdery, 21 Jan 1838: "A dirty, nasty, filthy affair of his and Fanny Alger's"; JSP: "Kirtland Mormons, including Alger's family, viewed the relationship as an early plural marriage"</td>
+<td>Essay: "Fragmentary evidence suggests… marrying a plural wife, Fanny Alger"</td>
+<td><strong>PARTIAL</strong>: no contemporary record of a ceremony [CONTESTED: marriage or affair]</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>D&amp;C 132</td>
+<td>Dictated 12 July 1843; v. 54: "if she will not abide this commandment she shall be destroyed"</td>
+<td>Read publicly 29 Aug 1852; canonized 1876</td>
+<td><strong>PARTIAL</strong> (Kingsbury copy; original destroyed)</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Joseph's wives</td>
+<td>Compton: 33. Hales: 34 (2012 article, adding Esther Dutcher) or 35 (current index, adding Mary Heron). <strong>Both agree on the same 33 names</strong>; the two extra names rest on thin single statements [CONTESTED] (<a href="js-wives-table.html"><code>js-wives-table</code></a>). Already married: Compton 11, Hales 13–14. The main dispute is meaning (Compton: real marriages that could be sexual; Hales: many "eternity only"). Fanny Alger: about 16 (1833) or about 19 (1835–36), depending on date. Rhoda Richards, 58, was the oldest (both scholars). Nancy Winchester was possibly 14. Helen Mar Kimball sealed "several months before her 15th birthday… inappropriate by today's standards" (essay); 11–14 already married to living husbands</td>
+<td>Hidden from manuals for generations; the 1997 Brigham Young manual listed two wives and changed "wives" to "[wife]"</td>
+<td><strong>RESTORED</strong> in substance; exact count <strong>UNRECOVERABLE</strong> ("unknown… fragmentary," essay)</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>Public denials</td>
+<td>26 May 1844: "accused of… having seven wives, when I can only find one." Essay: "carefully worded denials"</td>
+<td>—</td>
+<td><strong>RESTORED</strong> (the conflict between denials and practice is DOCUMENTED; intent CONTESTED)</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>Nauvoo Expositor</td>
+<td>7 June 1844; Law affidavit: "authorized certain men to have more wives than one"</td>
+<td>Press destroyed 10 June; Joseph killed 27 June</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>6.7</td>
+<td>Exaltation teaching</td>
+<td>Young, JD 11:269 (1866): "The only men who become Gods… are those who enter into polygamy."</td>
+<td>Today: "any person who practices plural marriage cannot become or remain a member"</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>6.8</td>
+<td>Post-Manifesto</td>
+<td>Essay ledger: 25 plural among 315 total marriages, 17 Oct 1890–8 Sep 1903, "not comprehensive." The essay's own footnote says 8 of 19 apostles serving 1890–1904 took new plural wives, and those marriages are <strong>not on the ledger</strong>. Cannon (1983): 150 documented plus at least 75 more. Quinn: "about 250" (in his <strong>1998</strong> <em>Dialogue</em> article, not 1985); "at least 325" through 1907 (2021, REPORTED). Hardy: 262 through <strong>1910</strong> (REPORTED). The figures measure different windows and are not rival counts (<a href="post-1890-plural-marriage-counts.html"><code>post-1890-plural-marriage-counts</code></a>)</td>
+<td>Joseph F. Smith, 1904: "never has been a plural marriage by the consent or sanction… of the church since the manifesto"</td>
+<td><strong>PARTIAL</strong>: full count unknown</td>
+</tr>
+<tr>
+<td>6.9</td>
+<td>1886 John Taylor revelation</td>
+<td>Manuscript dated 27 Sept 1886</td>
+<td>1933: "pretended revelation"; the Church obtained the original in July 1933 and published it in June 2025 as "a private writing"</td>
+<td><strong>RESTORED</strong> (2025)</td>
+</tr>
+<tr>
+<td>6.10</td>
+<td>Emma's testimony</td>
+<td>1879: "He had no other wife but me"</td>
+<td>Contradicted by the Clayton and Whitney accounts and the Church essay; Community of Christ now accepts that Joseph practiced it</td>
+<td><strong>RESTORED</strong> (both sides documented)</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>7. Church teaching on homosexuality: early silence → cure era → now</h2>
+<p>(Full detail in <a href="homosexuality-deep-history.html"><code>homosexuality-deep-history</code></a> and <a href="dallin-oaks-record.html"><code>dallin-oaks-record</code></a>, both corrected tonight per <a href="source-verification.html"><code>source-verification</code></a>.)</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Period</th>
+<th>Earliest recoverable teaching (exact)</th>
+<th>Later / current</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.1</td>
+<td>1830–1900</td>
+<td>Little explicit teaching. Deseret penal code (1851): "any sexual intercourse with any of the male creation… guilty of Sodomy." Joseph F. Smith (1882): "Get the names of all of them &amp; cut them off from the church." Quinn's "tolerance" thesis is CONTESTED and his named-person readings SPECULATIVE</td>
+<td>—</td>
+<td><strong>PARTIAL</strong>: the record is sparse; no Joseph Smith teaching on the subject survives</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>1946</td>
+<td>Patriarch Joseph F. Smith II publicly released for "ill health"</td>
+<td>Actual reason: same-sex relationships [REPORTED, scholarly consensus]</td>
+<td><strong>RESTORED</strong> (via George Albert Smith's journal, as quoted)</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td>1959–64</td>
+<td>McKay (1959): "worse than immorality… a filthy and unnatural habit." Kimball (1964): a "malady"; "the cure for this malady lies in self mastery"</td>
+<td>—</td>
+<td><strong>RESTORED</strong> (via Prince)</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>1970</td>
+<td><em>Hope for Transgressors</em>: "REMEMBER: Homosexuality CAN be cured, if the battle is well organized and pursued vigorously and continuously." "Marriage and normal life can follow."</td>
+<td>Current handbook: no position on causes; leaders must not recommend marriage as a treatment</td>
+<td><strong>RESTORED</strong> (via Prince)</td>
+</tr>
+<tr>
+<td>7.5</td>
+<td>1971</td>
+<td>Kimball, <em>New Horizons</em>: "born 'that way'" is "a base lie"; "God did not make men evil. He did not make people 'that way.'"</td>
+<td>Handbook 38.6.15: "Feeling same-sex attraction is not a sin."</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>7.6</td>
+<td>1976</td>
+<td>Packer, "To Young Men Only": "Well, somebody had to do it" (on a missionary who "floored" his companion)</td>
+<td>Pamphlet retired 2016</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>7.7</td>
+<td>1984</td>
+<td>Oaks, "Principles to Govern Possible Public Statement…," 7 Aug 1984. This is an <strong>internal memo</strong>; a header word on p. 1 is cropped and can't be read, so it is not called "confidential." Quotes: "One generation of homosexual 'marriages' would depopulate a nation…"; "a devilish perversion of the procreative purposes of God"; and, quoting Kimball in full, "Homosexuality can be cured if the battle is well organized and pursued vigorously and continuously."</td>
+<td>Oaks 2006: "The Church does not have a position on the causes"</td>
+<td><strong>RESTORED</strong> (scan-verified, reliability A)</td>
+</tr>
+<tr>
+<td>7.8</td>
+<td>1987</td>
+<td>Hinckley: "Marriage should not be viewed as a therapeutic step to solve problems such as homosexual inclinations"</td>
+<td>Retracts marriage-as-cure (stated 1970)</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+<tr>
+<td>7.9</td>
+<td>1995–96 Hawaii</td>
+<td>Dunn, 21 Nov 1995: "The coalition plans to work quietly with key groups"; "it is likely most of the contributions can be kept from disclosure." Dunn, 6 Mar 1996: "The ideas are introduced but the Church is not visible."</td>
+<td>Public posture: an interfaith coalition</td>
+<td><strong>RESTORED</strong>: six 1995–96 memos match leaked scans (the Church has declined to confirm authenticity)</td>
+</tr>
+<tr>
+<td>7.9b</td>
+<td>20 Dec 1995 Dunn to Maxwell</td>
+<td>"In this way, we have distanced the Church from the coalition itself but still have input where necessary through our local source."</td>
+<td>—</td>
+<td><strong>RESTORED</strong> (scan-verified, leaked Mormongate set, reliability A−; Church has not confirmed authenticity)</td>
+</tr>
+<tr>
+<td>7.9c</td>
+<td>1996–98 Hawaii (Dunn to Maxwell 5 Jun 1996; to Eyring 19 Nov 1996; to Hinckley 11 Feb 1997; Dunn and Wirthlin to Jensen 8 Jan 1998)</td>
+<td>"We have organized things so the Church contribution was used in an area of coalition activity that does not have to be reported" (5 Jun 1996). "...President Hinckley told us to go to Hawaii and get the coalition organized" and "without appearing to dominate" (19 Nov 1996). "...the coalition has been able to exert great influence without the Church being singled out" (11 Feb 1997). "$50,000 of the already budgeted allowance... The funds are in an account in the Public Affairs Department" (8 Jan 1998)</td>
+<td>Public posture: an interfaith coalition</td>
+<td><strong>RESTORED</strong>: all four scan-confirmed (Karger Docs 7, 8, 9, 11); leaked, Church has not confirmed authenticity</td>
+</tr>
+<tr>
+<td>7.10</td>
+<td>1995 Oaks sheet</td>
+<td>The signed cover letter to Dunn (31 Oct 1995) says "without any danger of attribution to me." The unsigned sheet rejects domestic-partnership registration and points to "private agreements."</td>
+<td>—</td>
+<td><strong>PARTIAL</strong>: via Prince only, no public scan</td>
+</tr>
+<tr>
+<td>7.11</td>
+<td>1997 multi-state</td>
+<td>Jensen reports to Area Presidents: "Ten Targeted States" (7 Feb) and "Same-Gender Marriage Legislation" (19 Mar). The "twenty-one of the remaining twenty-four states" line is from Jensen's 9 Oct 1997 memo to the <strong>Public Affairs Committee</strong></td>
+<td>—</td>
+<td><strong>PARTIAL</strong>: via Prince only, no scan</td>
+</tr>
+<tr>
+<td>7.11b</td>
+<td>4 Mar 1997 Dunn to M. Russell Ballard</td>
+<td>"Elder Oaks was the first to recognize that in the political process that in order to win this battle, there may have to be certain legal rights recognized for unmarried people such as hospital visitation so opponents in the <strong>legislature</strong> will come away with something. This is proving to be the case."</td>
+<td>—</td>
+<td><strong>RESTORED</strong>: leaked scan, two independent copies agree (echols.info 2008 PDF; Karger Doc 10a–g), reliability A−; Prince's "legislation" corrected to "legislature"; Church has not confirmed authenticity</td>
+</tr>
+<tr>
+<td>7.12</td>
+<td>1998 money</td>
+<td>$600,000 to Hawaii, backed by 1998 press (<em>Deseret News</em>, <em>Star-Bulletin</em>). The $400,000 + $200,000 split by corporation rests only on Dunn's 17 Feb 1999 memo via Prince (still Prince only; not in the leaked scan sets) and is <strong>not verified against filings</strong> (the 1998 Hawaii campaign report isn't online; the database starts in 2015)</td>
+<td>—</td>
+<td><strong>RESTORED</strong> (total) / <strong>PARTIAL</strong> (split)</td>
+</tr>
+<tr>
+<td>7.13</td>
+<td>2008 Prop 8</td>
+<td>Leaked, unsigned local-leader handout (scan-verified): "The work depends on us." The handwritten "driven by church headquarters through coalition" is an annotator's note, <strong>not Church text</strong></td>
+<td>Official Church filing: $189,903.58, all in-kind</td>
+<td><strong>RESTORED</strong> (handout text); Church authorship not authenticated</td>
+</tr>
+<tr>
+<td>7.14</td>
+<td>2010</td>
+<td>Packer <strong>spoken</strong>: "inborn tendencies… Not so! Why would our Heavenly Father do that to anyone?"</td>
+<td>Published: "inborn temptations… Not so! Remember, God is our Heavenly Father."</td>
+<td><strong>RESTORED</strong> (video and transcripts)</td>
+</tr>
+<tr>
+<td>7.15</td>
+<td>2015 → 2019</td>
+<td>Nov 2015: same-sex marriage = "apostasy"; children's ordinances restricted. Nelson (Jan 2016): the Lord inspired Monson "to declare the mind of the Lord"</td>
+<td>Apr 2019: reversed; "do not represent a shift in Church doctrine"</td>
+<td><strong>RESTORED</strong> (both texts documented)</td>
+</tr>
+<tr>
+<td>7.16</td>
+<td>Causes</td>
+<td>O'Donovan counts 48 statements naming more than 30 causes (1879–2006) [advocate's compilation]</td>
+<td>2020– Handbook: "does not take a position on the causes"</td>
+<td><strong>RESTORED</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Constant through every period: sexual relations belong only in marriage between a man and a woman (Family Proclamation, 1995). What changed was what leaders said about cause, cure, marriage as a remedy, and how members and their children were treated. [DOCUMENTED]</p>
+<hr>
+<h2>8. What cannot be restored (stated plainly)</h2>
+<ul>
+<li>Any text lost <strong>before</strong> our earliest manuscripts: books the Bible names but doesn't contain, and any "plain and precious" parts. No manuscript evidence; nothing reconstructed here.</li>
+<li>The <strong>original D&amp;C 132</strong> manuscript (destroyed, per Clayton and Whitney).</li>
+<li>The <strong>eight missing letterbook leaves</strong> (1832 history volume).</li>
+<li>The <strong>Hyrum succession passage</strong> omitted in 1856: wording not located.</li>
+<li>The <strong>exact number</strong> of Joseph Smith's plural wives (33 agreed, 35 maximum among careful scholars), and the full count of post-1890 plural marriages (clearly in the hundreds).</li>
+<li>The <strong>116 lost pages</strong> of the Book of Mormon manuscript.</li>
+<li>Full wording of Joseph Smith's sermons reconstructed from "two or three words… to a sentence."</li>
+<li>Restricted archive holdings (First Presidency vault, Prince Box 80 originals): not seen, so not used.</li>
+</ul>
+<h2>9. Sources</h2>
+<p>All research files in this collection:
+- <a href="scripture-textual-history.html"><code>scripture-textual-history</code></a>
+- <a href="history-rewritten.html"><code>history-rewritten</code></a>
+- <a href="early-church-polygamy-and-same-sex.html"><code>early-church-polygamy-and-same-sex</code></a>
+- <a href="homosexuality-deep-history.html"><code>homosexuality-deep-history</code></a>
+- <a href="dallin-oaks-record.html"><code>dallin-oaks-record</code></a>
+- <code>lgbt-policy-history*.md</code>
+- <a href="lds-history-and-rockefeller-research.html"><code>lds-history-and-rockefeller-research</code></a>
+- <a href="source-verification.html"><code>source-verification</code></a> (the source-verification notes)
+- <a href="history-rewritten.html"><code>history-rewritten</code></a> § Verification (a later source check)
+- <a href="js-wives-table.html"><code>js-wives-table</code></a> and <a href="post-1890-plural-marriage-counts.html"><code>post-1890-plural-marriage-counts</code></a> (the reform-framework notes)
+- <a href="symbolic-motifs.html"><code>symbolic-motifs</code></a> (the companion research)
+- Church essay, "Race and the Priesthood," https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/race-and-the-priesthood</p>
+<p>No Rockefeller or other outside hand appears in any of these changes. Every change traces to named Church leaders, clerks, scribes or translators. [NO EVIDENCE FOUND of outside control]</p></div><nav class="more" aria-label="The Research Record"><div class="k">The Research Record</div><p><a href="index.html">All 34 reports</a> · <a href="scans/index.html">Scans</a> · <a href="../record.html">The Record Through Time</a></p></nav>
+<a class="totop-inline" href="#main">Back to top ↑</a>
+</main>
+</div>
+<footer class="foot"><svg viewBox="0 0 40 40" class="fmark" aria-hidden="true"><polygon points="20,4 34,28 6,28" fill="none" stroke="#d9b25f"/><polygon points="20,36 34,12 6,12" fill="none" stroke="#d9b25f"/></svg><p><strong>This is a personal record. It is not affiliated with, endorsed by, or an official publication of any church or organization.</strong></p><p>Assembled November 2026.</p></footer>
+<a id="toTop" class="totop" href="#main" aria-label="Back to top">↑</a>
+<script>
+(function(){
+ var mb=document.querySelector('.mbar');function mh(){if(mb)document.documentElement.style.setProperty('--mbar-h',mb.getBoundingClientRect().height+'px');}mh();window.addEventListener('resize',mh);
+ var btn=document.getElementById('tocBtn'),toc=document.getElementById('toc');
+ function close(){toc.classList.remove('open');document.documentElement.classList.remove('toc-lock');btn.setAttribute('aria-expanded','false');}
+ btn.addEventListener('click',function(){if(window.innerWidth>=1000){var f=toc.querySelector('a.active')||toc.querySelector('a');toc.scrollTop=0;if(f)f.focus();return;}var o=toc.classList.toggle('open');document.documentElement.classList.toggle('toc-lock',o);if(o)toc.scrollTop=0;btn.setAttribute('aria-expanded',o?'true':'false');});
+ toc.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ var top=document.getElementById('toTop');
+ window.addEventListener('scroll',function(){top.classList.toggle('show',window.scrollY>700);},{passive:true});
+ var links={};toc.querySelectorAll('a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+ if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){for(var k in links)links[k].classList.remove('active');var a=links[en.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-30% 0px -60% 0px'});
+ document.querySelectorAll('section.layer').forEach(function(s){io.observe(s);});
+ }
+ var fi=document.getElementById('fImg'),fs=document.getElementById('fSeed'),cnt=document.getElementById('fCount');
+ if(fi&&fs){
+ var rows=[].slice.call(document.querySelectorAll('#visTable tbody tr'));
+ function apply(){var a=fi.value,b=fs.value,n=0;rows.forEach(function(r){var ok=(a==='all'||r.dataset.img.split(' ').indexOf(a)>-1)&&(b==='all'||r.dataset.seed.split(' ').indexOf(b)>-1);r.hidden=!ok;if(ok)n++;});cnt.textContent=n+' of '+rows.length+' visions shown';}
+ fi.addEventListener('change',apply);fs.addEventListener('change',apply);apply();
+ }
+})();
+
+/* the author's images: click or tap to enlarge */
+(function(){
+ var btns = document.querySelectorAll('.seed-img-btn');
+ if (!btns.length) return;
+ var lb = document.createElement('div');
+ lb.className = 'lb'; lb.hidden = true;
+ lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged image');
+ lb.innerHTML = '<button type="button" class="lb-x" aria-label="Close">×</button><img alt=""><p></p>';
+ document.body.appendChild(lb);
+ var big = lb.querySelector('img'), cap = lb.querySelector('p'), x = lb.querySelector('.lb-x'), last = null;
+ function close(){ lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+ btns.forEach(function(b){
+ b.addEventListener('click', function(){
+ var im = b.querySelector('img'), fc = b.parentNode.querySelector('figcaption');
+ big.src = im.src; big.alt = im.alt;
+ cap.textContent = fc ? fc.lastChild.textContent : '';
+ last = b; lb.hidden = false; document.body.style.overflow = 'hidden'; x.focus();
+ });
+ });
+ lb.addEventListener('click', function(e){ if (e.target !== big) close(); });
+ document.addEventListener('keydown', function(e){ if (!lb.hidden && e.key === 'Escape') close(); });
+})();
+
+
+// Top-bar buttons: gold glow on touch (iOS does not always apply :active)
+(function(){
+ document.querySelectorAll('.mbar button, .mbar .mbtn').forEach(function(el){
+ var t;
+ function on(){ el.classList.remove('glow'); void el.offsetWidth; el.classList.add('glow'); clearTimeout(t); t = setTimeout(function(){ el.classList.remove('glow'); }, 1400); }
+ el.addEventListener('touchstart', on, {passive:true});
+ el.addEventListener('pointerdown', on);
+ });
+})();
+
+// Article titles: wake with light on touch
+(function(){
+ document.querySelectorAll('.art-card,.trk,.pl-head').forEach(function(card){
+ var w = card.querySelector('.wake'); if (!w) return; var t;
+ function on(){ w.classList.remove('woke'); void w.offsetWidth; w.classList.add('woke'); clearTimeout(t); t = setTimeout(function(){ w.classList.remove('woke'); }, 2200); }
+ card.addEventListener('touchstart', on, {passive:true}); card.addEventListener('pointerdown', on);
+ });
+})();
+
+// Music: tapping a track plays it in the playlist player
+(function(){
+ var fr = document.getElementById('plframe'); if (!fr) return;
+ document.querySelectorAll('.trk').forEach(function(a){
+ a.addEventListener('click', function(e){
+ e.preventDefault();
+ document.querySelectorAll('.trk.on').forEach(function(x){ x.classList.remove('on'); x.removeAttribute('aria-current'); });
+ a.classList.add('on'); a.setAttribute('aria-current','true');
+ fr.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.vid + '?autoplay=1';
+ document.getElementById('plplayer').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
+ });
+ });
+})();
+
+</script>
+</body>
+</html>
